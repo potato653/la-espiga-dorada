@@ -1,0 +1,11 @@
+[
+ {"categoria":"Pan dulce","nombre":"Concha","descripcion":"Vainilla o chocolate","precio":12},
+ {"categoria":"Pan dulce","nombre":"Cuerno","precio":14},
+ {"categoria":"Pan dulce","nombre":"Oreja","precio":16},
+ {"categoria":"Pan dulce","nombre":"Polvorón","precio":10},
+ {"categoria":"Pan salado","nombre":"Bolillo","descripcion":"Horneado cada hora","precio":4},
+ {"categoria":"Pan salado","nombre":"Telera","precio":5},
+ {"categoria":"Pasteles (rebanada)","nombre":"Pastel de tres leches","precio":45},
+ {"categoria":"Pasteles (rebanada)","nombre":"Pastel de chocolate","precio":45},
+ {"categoria":"Pasteles completos","nombre":"Tres leches mediano","descripcion":"15 personas, por encargo","precio":520}
+]
