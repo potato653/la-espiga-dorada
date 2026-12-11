@@ -147,6 +147,7 @@ function configurarFormulario() {
     // Validación 2: Mínimo 48 horas de anticipación
     const fechaSeleccionada = new Date(fechaStr);
     const ahora = new Date();
+    // Convierte la diferencia de milisegundos a horas para validar mínimo 48h de anticipación
     const diferenciaHoras = (fechaSeleccionada - ahora) / (1000 * 60 * 60);
 
     if (isNaN(fechaSeleccionada.getTime()) || diferenciaHoras < 48) {
