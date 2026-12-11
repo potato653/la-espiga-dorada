@@ -1,0 +1,23 @@
+html {
+  scroll-behavior: smooth;
+}
+
+/* Foco claro para navegación por teclado (Accesibilidad Lighthouse) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #d97706;
+  outline-offset: 2px;
+}
+
+/* Animación sutil del botón flotante */
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.whatsapp-float {
+  animation: pulse-soft 3s infinite;
+}

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panadería La Espiga Dorada | Pan Dulce Artesanal y Pasteles por Encargo</title>
+  <meta name="description" content="15 años horneando el mejor pan dulce, bolillo recién salido y pasteles por encargo. Consulta precios, horarios y haz tu pedido directo por WhatsApp." />
+  
+  <!-- Favicon SVG inline (no falla nunca) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥐</text></svg>" />
+
+  <!-- Open Graph para compartir en WhatsApp / Facebook -->
+  <meta property="og:title" content="Panadería La Espiga Dorada | Pan Artesanal y Pasteles" />
+  <meta property="og:description" content="Pan recién horneado todos los días y pasteles personalizados por encargo. ¡Haz tu pedido por WhatsApp!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80&fm=webp" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'media', // Extra: Respeta modo oscuro del sistema operativo automáticamente
+      theme: {
+        extend: {
+          colors: {
+            trigo: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              600: '#d97706',
+              700: '#b45309',
+              800: '#92400e',
+              900: '#78350f',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Datos Estructurados JSON-LD tipo Bakery -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Panadería La Espiga Dorada",
+    "description": "Panadería artesanal con 15 años de tradición. Venta de pan dulce, bolillo y pasteles por encargo.",
+    "telephone": "+52-797-976-0526",
+    "priceRange": "$",
+    "servesCuisine": "Panadería Mexicana",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle 71 Ote. 1413",
+      "addressLocality": "Loma Linda",
+      "addressRegion": "PUE",
+      "addressCountry": "MX"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "07:00", "closes": "21:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday"], "opens": "07:00", "closes": "21:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "07:30", "closes": "21:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "08:00", "closes": "15:00" }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-amber-50/40 text-stone-800 dark:bg-stone-900 dark:text-stone-100 antialiased">
+
+  <!-- Barra de Navegación -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-stone-900/95 backdrop-blur border-b border-amber-200 dark:border-stone-700">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <a href="#inicio" class="flex items-center gap-2 font-bold text-lg sm:text-xl text-trigo-800 dark:text-amber-400">
+        <span aria-hidden="true">🥐</span>
+        <span>La Espiga Dorada</span>
+      </a>
+
+      <!-- Indicador dinámico Abierto / Cerrado -->
+      <div id="estado-negocio" class="text-xs sm:text-sm font-semibold px-3 py-1 rounded-full bg-stone-200 dark:bg-stone-800" aria-live="polite">
+        Verificando horario...
+      </div>
+
+      <nav aria-label="Navegación principal" class="w-full sm:w-auto flex justify-around sm:gap-5 text-sm font-medium pt-2 sm:pt-0 border-t sm:border-0 border-amber-100 dark:border-stone-800">
+        <a href="#productos" class="hover:text-trigo-700 dark:hover:text-amber-400">Productos</a>
+        <a href="#pasteles" class="hover:text-trigo-700 dark:hover:text-amber-400">Pasteles</a>
+        <a href="#nosotros" class="hover:text-trigo-700 dark:hover:text-amber-400">Nosotros</a>
+        <a href="#ubicacion" class="hover:text-trigo-700 dark:hover:text-amber-400">Ubicación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO / INICIO -->
+    <section id="inicio" class="max-w-6xl mx-auto px-4 py-10 sm:py-16 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <span class="inline-block bg-amber-100 text-trigo-900 dark:bg-amber-900/50 dark:text-amber-300 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+          15 años horneando tradición
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-stone-900 dark:text-white leading-tight mb-4">
+          El pan recién horneado de tu colonia, todos los días.
+        </h1>
+        <p class="text-base sm:text-lg text-stone-700 dark:text-stone-300 mb-6">
+          Pan dulce artesanal, bolillo calientito cada hora y pasteles personalizados hechos con recetas familiares.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="#pasteles" class="text-center bg-trigo-700 hover:bg-trigo-800 text-white font-bold px-6 py-3 rounded-xl shadow transition">
+            Encargar un Pastel
+          </a>
+          <a href="#productos" class="text-center bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-600 hover:bg-amber-50 dark:hover:bg-stone-700 font-semibold px-6 py-3 rounded-xl transition">
+            Ver Menú y Precios
+          </a>
+        </div>
+      </div>
+      <div>
+        <img
+          src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80&fm=webp"
+          alt="Cesta con pan artesanal recién horneado en Panadería La Espiga Dorada"
+          width="800"
+          height="533"
+          class="rounded-2xl shadow-lg w-full h-64 sm:h-80 object-cover"
+        />
+      </div>
+    </section>
+
+    <!-- 2. PRODUCTOS CON PRECIOS (Cargados desde JSON) -->
+    <section id="productos" class="max-w-6xl mx-auto px-4 py-12 border-t border-amber-200/60 dark:border-stone-800">
+      <div class="mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white">Nuestros Productos</h2>
+        <p class="text-stone-600 dark:text-stone-400 mt-1">Precios actualizados diariamente en mostrador.</p>
+      </div>
+
+      <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Se llena dinámicamente con JS desde data/productos.json -->
+      </div>
+    </section>
+
+    <!-- 3. PASTELES POR ENCARGO (Formulario + Validación 48h + WhatsApp) -->
+    <section id="pasteles" class="bg-amber-100/60 dark:bg-stone-800/60 py-12 px-4">
+      <div class="max-w-3xl mx-auto bg-white dark:bg-stone-900 rounded-2xl shadow-md p-6 sm:p-8 border border-amber-200 dark:border-stone-700">
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white">Pasteles por Encargo</h2>
+        <p class="text-stone-600 dark:text-stone-300 mt-1 mb-6">
+          Arma tu pedido aquí y envíalo directo a nuestro WhatsApp. <strong>Nota:</strong> Requerimos al menos <strong>48 horas de anticipación</strong>.
+        </p>
+
+        <form id="form-pastel" novalidate class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cliente-nombre" class="block text-sm font-semibold mb-1">Tu Nombre *</label>
+              <input type="text" id="cliente-nombre" required placeholder="Ej. María López"
+                class="w-full rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 px-3 py-2" />
+            </div>
+
+            <div>
+              <label for="fecha-entrega" class="block text-sm font-semibold mb-1">Fecha y Hora de Entrega *</label>
+              <input type="datetime-local" id="fecha-entrega" required
+                class="w-full rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 px-3 py-2" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="pastel-sabor" class="block text-sm font-semibold mb-1">Sabor del Pastel *</label>
+              <select id="pastel-sabor" required
+                class="w-full rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 px-3 py-2">
+                <option value="">Selecciona un sabor...</option>
+                <option value="Tres Leches Clásico ($320 - $580)">Tres Leches Clásico</option>
+                <option value="Chocolate Belga ($350 - $620)">Chocolate Belga</option>
+                <option value="Zanahoria con Nueces ($340 - $600)">Zanahoria con Nueces</option>
+                <option value="Fresa con Crema ($330 - $590)">Fresa con Crema</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pastel-tamano" class="block text-sm font-semibold mb-1">Tamaño / Porciones *</label>
+              <select id="pastel-tamano" required
+                class="w-full rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 px-3 py-2">
+                <option value="">Selecciona un tamaño...</option>
+                <option value="Chico (10 personas)">Chico (10 personas)</option>
+                <option value="Mediano (20 personas)">Mediano (20 personas)</option>
+                <option value="Grande (30 personas)">Grande (30 personas)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="pastel-notas" class="block text-sm font-semibold mb-1">Notas o dedicatoria (Opcional)</label>
+            <textarea id="pastel-notas" rows="2" placeholder="Ej. Que diga 'Feliz Cumpleaños Abuela', sin nuez..."
+              class="w-full rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 px-3 py-2"></textarea>
+          </div>
+
+          <!-- Mensaje de error accesible -->
+          <div id="form-error" role="alert" class="hidden p-3 rounded-lg bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200 text-sm font-medium"></div>
+
+          <button type="submit"
+            class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-6 rounded-xl shadow transition flex items-center justify-center gap-2">
+            <span>Enviar Pedido por WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. NOSOTROS -->
+    <section id="nosotros" class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8 items-center">
+      <img
+        src="https://images.unsplash.com/photo-1556217477-d325251ece38?auto=format&fit=crop&w=800&q=80&fm=webp"
+        alt="Panadero amasando masa artesanal en el taller"
+        loading="lazy"
+        width="800"
+        height="533"
+        class="rounded-2xl shadow w-full h-64 object-cover"
+      />
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white mb-3">Nuestra Historia</h2>
+        <p class="text-stone-700 dark:text-stone-300 mb-3">
+          Desde hace <strong>15 años</strong>, en <em>Panadería La Espiga Dorada</em> comenzamos nuestras madrugadas a las 4:00 a. m. para que encuentres bolillo calientito y pan dulce recién salido del horno.
+        </p>
+        <p class="text-stone-700 dark:text-stone-300">
+          Somos una familia comprometida con mantener el sabor tradicional de barrio usando ingredientes frescos, sin conservadores artificiales y con el cariño de siempre.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. HORARIOS Y UBICACIÓN -->
+    <section id="ubicacion" class="max-w-6xl mx-auto px-4 py-12 border-t border-amber-200/60 dark:border-stone-800">
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Horarios dinámicos desde JSON -->
+        <div>
+          <h2 class="text-2xl font-bold text-stone-900 dark:text-white mb-4">Horarios de Atención</h2>
+          <ul id="lista-horarios" class="divide-y divide-stone-200 dark:divide-stone-700 bg-white dark:bg-stone-800 rounded-xl p-4 shadow-sm">
+            <!-- Se llena dinámicamente desde data/productos.json -->
+          </ul>
+          <p id="texto-direccion" class="mt-4 font-medium text-stone-700 dark:text-stone-300"></p>
+        </div>
+
+        <!-- Mapa de Google Embebido -->
+        <div>
+          <h2 class="text-2xl font-bold text-stone-900 dark:text-white mb-4">¿Dónde estamos?</h2>
+          <div class="rounded-xl overflow-hidden shadow-sm border border-stone-200 dark:border-stone-700 h-72">
+            <iframe
+              title="Mapa de ubicación de Panadería La Espiga Dorada"
+              src="https://maps.google.com/maps?q=Calle%2071%20Ote.%201413%2C%20Loma%20Linda%2C%20Puebla&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. PIE DE PÁGINA -->
+  <footer class="bg-stone-900 text-stone-300 py-8 px-4 mt-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+      <p>© 2026 Panadería La Espiga Dorada. Todos los derechos reservados.</p>
+      <div class="flex gap-5">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 underline">Facebook</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 underline">Instagram</a>
+        <a id="footer-wa" href="https://wa.me/527979760526?text=Hola%20Panader%C3%ADa%20La%20Espiga%20Dorada,%20me%20gustar%C3%ADa%20hacer%20una%20consulta](https://wa.me/527979760526?text=Hola%20Panader%C3%ADa%20La%20Espiga%20Dorada,%20me%20gustar%C3%ADa%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 underline">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a
+    id="btn-whatsapp-flotante"
+    href="https://wa.me/527979760526?text=Hola%20Panader%C3%ADa%20La%20Espiga%20Dorada,%20me%20gustar%C3%ADa%20hacer%20una%20consulta](https://wa.me/527979760526?text=Hola%20Panader%C3%ADa%20La%20Espiga%20Dorada,%20me%20gustar%C3%ADa%20hacer%20una%20consulta"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chatear por WhatsApp con Panadería La Espiga Dorada"
+    class="whatsapp-float fixed bottom-5 right-5 z-50 bg-green-600 hover:bg-green-700 text-white font-bold px-4 py-3 rounded-full shadow-xl flex items-center gap-2"
+  >
+    <span aria-hidden="true">💬</span>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

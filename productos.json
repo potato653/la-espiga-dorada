@@ -1,0 +1,66 @@
+{
+  "negocio": {
+    "nombre": "Panadería La Espiga Dorada",
+    "telefonoWhatsApp": "527979760526",
+    "direccion": "Calle 71 Ote. 1413, Loma Linda, Puebla",
+    "horarios": {
+      "0": { "dia": "Domingo", "apertura": "08:00", "cierre": "15:00", "abierto": true },
+      "1": { "dia": "Lunes", "apertura": "07:00", "cierre": "21:00", "abierto": true },
+      "2": { "dia": "Martes", "apertura": "07:00", "cierre": "21:00", "abierto": true },
+      "3": { "dia": "Miércoles", "apertura": "07:00", "cierre": "21:00", "abierto": true },
+      "4": { "dia": "Jueves", "apertura": "07:00", "cierre": "21:00", "abierto": true },
+      "5": { "dia": "Viernes", "apertura": "07:00", "cierre": "21:30", "abierto": true },
+      "6": { "dia": "Sábado", "apertura": "07:30", "cierre": "21:30", "abierto": true }
+    }
+  },
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Concha Tradicional (Vainilla / Chocolate)",
+      "categoria": "Pan Dulce",
+      "precio": 14,
+      "descripcion": "Pan esponjoso artesanal con costra crujiente recién horneado.",
+      "imagen": "https://images.unsplash.com/photo-1621236378699-8597faf6a176?auto=format&fit=crop&w=600&q=80&fm=webp"
+    },
+    {
+      "id": 2,
+      "nombre": "Bolillo Crujiente",
+      "categoria": "Pan Salado",
+      "precio": 4,
+      "descripcion": "Horneado cada hora, dorado por fuera y suave por dentro.",
+      "imagen": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80&fm=webp"
+    },
+    {
+      "id": 3,
+      "nombre": "Cuernito de Mantequilla",
+      "categoria": "Pan Dulce",
+      "precio": 18,
+      "descripcion": "Hojaldre fino elaborado con mantequilla 100% pura.",
+      "imagen": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80&fm=webp"
+    },
+    {
+      "id": 4,
+      "nombre": "Pastel de Tres Leches (Rebanada)",
+      "categoria": "Repostería",
+      "precio": 48,
+      "descripcion": "Bizcocho húmedo bañado en tres leches con crema batida y durazno.",
+      "imagen": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80&fm=webp"
+    },
+    {
+      "id": 5,
+      "nombre": "Oreja Caramelizada",
+      "categoria": "Pan Dulce",
+      "precio": 15,
+      "descripcion": "Crujiente hojaldre cubierto con azúcar caramelizada.",
+      "imagen": "https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=600&q=80&fm=webp"
+    },
+    {
+      "id": 6,
+      "nombre": "Dona Glaseada de Chocolate",
+      "categoria": "Pan Dulce",
+      "precio": 16,
+      "descripcion": "Esponjosa dona cubierta con ganache de chocolate semiamargo.",
+      "imagen": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80&fm=webp"
+    }
+  ]
+}
