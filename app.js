@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 // 1. Cargar productos y horarios desde el archivo JSON
 async function cargarDatos() {
   try {
-    const respuesta = await fetch("data/productos.json");
+    const respuesta = await fetch("productos.json");
     if (!respuesta.ok) throw new Error("No se pudo cargar productos.json");
     const data = await respuesta.json();
 
