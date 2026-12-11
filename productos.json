@@ -61,6 +61,14 @@
       "precio": 16,
       "descripcion": "Esponjosa dona cubierta con ganache de chocolate semiamargo.",
       "imagen": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80&fm=webp"
-    }
+    },
+    {
+    "id": 7,
+    "nombre": "Rol de Canela",
+    "categoria": "Pan Dulce",
+    "precio": 20,
+    "descripcion": "Suave pan enrollado con canela y toque dulce.",
+    "imagen": "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80&fm=webp"
+  }
   ]
 }
