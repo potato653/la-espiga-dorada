@@ -9,3 +9,7 @@ Dado que el proyecto carga los productos dinámicamente mediante `fetch("data/pr
 1. Clona este repositorio:
    ```bash
    git clone [https://github.com/potato653/la-espiga-dorada.git](https://github.com/potato653/la-espiga-dorada.git)
+
+   ## 🌐 Sitio publicado
+- URL: https://potato653.github.io/la-espiga-dorada/
+- Extra incluido: Modo oscuro automático según la preferencia del sistema.
