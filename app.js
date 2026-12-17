@@ -151,7 +151,7 @@ function configurarFormulario() {
     const diferenciaHoras = (fechaSeleccionada - ahora) / (1000 * 60 * 60);
 
     if (isNaN(fechaSeleccionada.getTime()) || diferenciaHoras < 48) {
-      mostrarError("Los pedidos de pasteles requieren al menos 48 horas de anticipación.");
+      mostrarError("Por favor elige una fecha con al menos 2 días de anticipación para poder preparar tu pastel a tiempo.");
       return;
     }
 
