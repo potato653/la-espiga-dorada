@@ -21,3 +21,39 @@ textarea:focus-visible {
 .whatsapp-float {
   animation: pulse-soft 3s infinite;
 }
+:root {
+  --bg-piedra: #f7f5f0;
+  --bg-tarjeta: #ffffff;
+  --texto-principal: #1c1917;
+  --texto-suave: #57534e;
+  --borde-sutil: #e7e2d9;
+  --acento-madera: #8c6a43;
+}
+
+body {
+  background-color: var(--bg-piedra);
+  color: var(--texto-principal);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+.card-editorial {
+  background: var(--bg-tarjeta);
+  border: 1px solid var(--borde-sutil);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card-editorial:hover {
+  transform: translateY(-2px);
+  border-color: var(--acento-madera);
+}
+
+.btn-minimal {
+  background-color: var(--texto-principal);
+  color: #f7f5f0;
+  transition: opacity 0.2s ease;
+}
+
+.btn-minimal:hover {
+  opacity: 0.85;
+}
