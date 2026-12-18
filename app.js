@@ -1,8 +1,18 @@
 let datosNegocio = null;
 let catalogoProductos = [];
-let carritoPickUp = [];
+let carritoPedido = [];
 
-const HORARIOS_PICKUP_DEFAULT = [
+const HORARIOS_DEFAULT = {
+  "1": { "dia": "Lunes", "abierto": true, "apertura": "07:00", "cierre": "21:00" },
+  "2": { "dia": "Martes", "abierto": true, "apertura": "07:00", "cierre": "21:00" },
+  "3": { "dia": "Miércoles", "abierto": true, "apertura": "07:00", "cierre": "21:00" },
+  "4": { "dia": "Jueves", "abierto": true, "apertura": "07:00", "cierre": "21:00" },
+  "5": { "dia": "Viernes", "abierto": true, "apertura": "07:00", "cierre": "21:30" },
+  "6": { "dia": "Sábado", "abierto": true, "apertura": "07:30", "cierre": "21:30" },
+  "0": { "dia": "Domingo", "abierto": true, "apertura": "08:00", "cierre": "15:00" }
+};
+
+const HORARIOS_RECOLECCION_DEFAULT = [
   "08:30 - 09:00",
   "09:30 - 10:00",
   "11:30 - 12:00",
@@ -14,11 +24,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   await cargarDatos();
   configurarFechaMinima();
   configurarFormulario();
-  configurarPickUp();
-  renderizarCarritoPickUp();
+  configurarPedidoBarra();
+  renderizarCarritoPedido();
 });
 
-// 1. Cargar productos, horarios y franjas de Pick-Up desde el JSON
+// 1. Cargar productos, horarios y horarios de recolección desde el JSON
 async function cargarDatos() {
   try {
     const respuesta = await fetch("productos.json");
@@ -33,12 +43,12 @@ async function cargarDatos() {
 
     renderizarProductos(catalogoProductos);
 
-    if (datosNegocio.horarios) {
-      renderizarHorarios(datosNegocio.horarios, datosNegocio.direccion || "");
-      actualizarEstadoAbierto(datosNegocio.horarios);
-    }
+    const horariosActivos = datosNegocio.horarios || HORARIOS_DEFAULT;
+    const direccionActiva = datosNegocio.direccion || "Calle 71 Ote. 1413, Loma Linda, Puebla";
 
-    cargarHorariosPickUp(data.horariosPickUp || HORARIOS_PICKUP_DEFAULT);
+    renderizarHorarios(horariosActivos, direccionActiva);
+    actualizarEstadoAbierto(horariosActivos);
+    cargarHorariosRecoleccion(data.horariosRecoleccion || data.horariosPickUp || HORARIOS_RECOLECCION_DEFAULT);
     actualizarEnlacesWhatsApp(telefono);
   } catch (error) {
     console.error("Error cargando datos:", error);
@@ -46,12 +56,14 @@ async function cargarDatos() {
     if (grid) {
       grid.innerHTML = `<p class="text-red-600">No se pudieron cargar los productos. Recarga la página.</p>`;
     }
-    cargarHorariosPickUp(HORARIOS_PICKUP_DEFAULT);
+    renderizarHorarios(HORARIOS_DEFAULT, "Calle 71 Ote. 1413, Loma Linda, Puebla");
+    actualizarEstadoAbierto(HORARIOS_DEFAULT);
+    cargarHorariosRecoleccion(HORARIOS_RECOLECCION_DEFAULT);
     actualizarEnlacesWhatsApp("527979760526");
   }
 }
 
-// 2. Renderizar tarjetas de productos con estética sobria + botón para Pick-Up
+// 2. Renderizar tarjetas de productos
 function renderizarProductos(productos) {
   const contenedor = document.getElementById("grid-productos");
   if (!contenedor) return;
@@ -108,7 +120,7 @@ function renderizarProductos(productos) {
     btn.addEventListener("click", () => {
       const id = Number(btn.getAttribute("data-add-id"));
       const producto = catalogoProductos.find((p) => Number(p.id) === id);
-      if (producto) agregarAlCarritoPickUp(producto);
+      if (producto) agregarAlCarritoPedido(producto);
     });
   });
 }
@@ -184,7 +196,7 @@ function configurarFechaMinima() {
   inputFecha.min = localISO;
 }
 
-// 6. Validar formulario de pasteles (mensaje accesible para adultos mayores) y abrir WhatsApp
+// 6. Validar formulario de pasteles y abrir WhatsApp
 function configurarFormulario() {
   const form = document.getElementById("form-pastel");
   const cajaError = document.getElementById("form-error");
@@ -207,7 +219,6 @@ function configurarFormulario() {
 
     const fechaSeleccionada = new Date(fechaStr);
     const ahora = new Date();
-    // Convierte la diferencia de milisegundos a horas para validar mínimo 2 días (48h)
     const diferenciaHoras = (fechaSeleccionada - ahora) / (1000 * 60 * 60);
 
     if (isNaN(fechaSeleccionada.getTime()) || diferenciaHoras < 48) {
@@ -241,38 +252,38 @@ function configurarFormulario() {
   }
 }
 
-// 7. Carrito y confirmación de Pick-Up por franja horaria
-function agregarAlCarritoPickUp(producto) {
-  const existente = carritoPickUp.find((item) => Number(item.id) === Number(producto.id));
+// 7. Carrito y confirmación para recoger en barra
+function agregarAlCarritoPedido(producto) {
+  const existente = carritoPedido.find((item) => Number(item.id) === Number(producto.id));
   if (existente) {
     existente.cantidad += 1;
   } else {
-    carritoPickUp.push({ ...producto, cantidad: 1 });
+    carritoPedido.push({ ...producto, cantidad: 1 });
   }
-  renderizarCarritoPickUp();
+  renderizarCarritoPedido();
 }
 
-function cambiarCantidadPickUp(id, delta) {
-  carritoPickUp = carritoPickUp
+function cambiarCantidadPedido(id, delta) {
+  carritoPedido = carritoPedido
     .map((item) => Number(item.id) === Number(id) ? { ...item, cantidad: item.cantidad + delta } : item)
     .filter((item) => item.cantidad > 0);
-  renderizarCarritoPickUp();
+  renderizarCarritoPedido();
 }
 
-function renderizarCarritoPickUp() {
+function renderizarCarritoPedido() {
   const contenedor = document.getElementById("resumen-carrito");
   if (!contenedor) return;
 
-  if (carritoPickUp.length === 0) {
+  if (carritoPedido.length === 0) {
     contenedor.innerHTML = `<p class="text-stone-500 text-sm">Aún no has agregado piezas del catálogo. Usa "+ Apartar" en cualquier pan.</p>`;
     return;
   }
 
-  const total = carritoPickUp.reduce((sum, item) => sum + Number(item.precio) * item.cantidad, 0);
+  const total = carritoPedido.reduce((sum, item) => sum + Number(item.precio) * item.cantidad, 0);
 
   contenedor.innerHTML = `
     <ul class="divide-y divide-stone-100 dark:divide-stone-700 mb-4">
-      ${carritoPickUp.map((item) => `
+      ${carritoPedido.map((item) => `
         <li class="py-2 flex items-center justify-between gap-3 text-sm">
           <div>
             <span class="font-medium">${item.nombre}</span>
@@ -296,20 +307,20 @@ function renderizarCarritoPickUp() {
     btn.addEventListener("click", () => {
       const id = Number(btn.getAttribute("data-id"));
       const delta = Number(btn.getAttribute("data-delta"));
-      cambiarCantidadPickUp(id, delta);
+      cambiarCantidadPedido(id, delta);
     });
   });
 }
 
-function cargarHorariosPickUp(horarios = []) {
+function cargarHorariosRecoleccion(horarios = []) {
   const select = document.getElementById("hora-pickup");
   if (!select) return;
 
-  const lista = Array.isArray(horarios) && horarios.length ? horarios : HORARIOS_PICKUP_DEFAULT;
+  const lista = Array.isArray(horarios) && horarios.length ? horarios : HORARIOS_RECOLECCION_DEFAULT;
   select.innerHTML = lista.map((h) => `<option value="${h}">${h}</option>`).join("");
 }
 
-function configurarPickUp() {
+function configurarPedidoBarra() {
   const btn = document.getElementById("btn-confirmar-pickup");
   if (!btn) return;
 
@@ -317,8 +328,8 @@ function configurarPickUp() {
     const fecha = document.getElementById("fecha-pickup")?.value || "";
     const hora = document.getElementById("hora-pickup")?.value || "";
 
-    if (carritoPickUp.length === 0) {
-      alert("Agrega al menos una pieza del catálogo para apartar tu pedido Pick-Up.");
+    if (carritoPedido.length === 0) {
+      alert("Agrega al menos una pieza del catálogo para apartar tu pedido.");
       return;
     }
     if (!fecha) {
@@ -326,19 +337,19 @@ function configurarPickUp() {
       return;
     }
 
-    const total = carritoPickUp.reduce((sum, item) => sum + Number(item.precio) * item.cantidad, 0);
-    const detalle = carritoPickUp
+    const total = carritoPedido.reduce((sum, item) => sum + Number(item.precio) * item.cantidad, 0);
+    const detalle = carritoPedido
       .map((item) => `• ${item.cantidad}× ${item.nombre} ($${Number(item.precio) * item.cantidad} MXN)`)
       .join("\n");
 
     const mensaje = [
-      "Hola *La Espiga Dorada*, quiero confirmar un pedido *Pick-Up*:",
+      "Hola *La Espiga Dorada*, quiero apartar un pedido para recoger en barra:",
       "",
       detalle,
       "",
       `*Total estimado:* $${total} MXN`,
-      `*Día de recolección:* ${fecha}`,
-      `*Franja horaria:* ${hora}`
+      `*Día para pasar:* ${fecha}`,
+      `*Horario para pasar:* ${hora}`
     ].join("\n");
 
     const telefono = datosNegocio?.telefonoWhatsApp || "527979760526";
