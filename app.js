@@ -23,11 +23,21 @@ const HORARIOS_RECOLECCION_DEFAULT = [
 document.addEventListener("DOMContentLoaded", async () => {
   await cargarDatos();
   configurarFechaMinima();
+  configurarFechaRecoleccionMinima();
   configurarFormulario();
   configurarPedidoBarra();
   renderizarCarritoPedido();
   activarAnimacionesTaller();
 });
+
+function escaparHTML(texto) {
+  return String(texto ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 // 1. Cargar productos, horarios y horarios de recolección desde el JSON
 async function cargarDatos() {
@@ -39,7 +49,7 @@ async function cargarDatos() {
     datosNegocio = data.negocio || {};
     catalogoProductos = Array.isArray(data.productos) ? data.productos : [];
 
-    const telefono = datosNegocio.telefonoWhatsApp || datosNegocio.whatsapp || "527979760526";
+    const telefono = String(datosNegocio.telefonoWhatsApp || datosNegocio.whatsapp || "527979760526").replace(/\D/g, "") || "527979760526";
     datosNegocio.telefonoWhatsApp = telefono;
 
     renderizarProductos(catalogoProductos);
@@ -72,6 +82,11 @@ function renderizarProductos(productos) {
   const telefono = datosNegocio?.telefonoWhatsApp || "527979760526";
 
   contenedor.innerHTML = productos.map((prod) => {
+    const nombreSeguro = escaparHTML(prod.nombre);
+    const categoriaSegura = escaparHTML(prod.categoria);
+    const descripcionSegura = escaparHTML(prod.descripcion);
+    const imagenSegura = escaparHTML(prod.imagen);
+    const precioNum = Number(prod.precio) || 0;
     const mensajeDirecto = encodeURIComponent(
       `Hola, me gustaría preguntar disponibilidad de: ${prod.nombre}`
     );
@@ -79,26 +94,26 @@ function renderizarProductos(productos) {
     return `
       <article class="card-editorial bg-white dark:bg-stone-800 rounded-2xl shadow-sm border border-amber-100 dark:border-stone-700 overflow-hidden flex flex-col">
         <img
-  src="${prod.imagen}"
-  alt="${prod.nombre}"
-  width="600"
-  height="400"
-  referrerpolicy="no-referrer"
-  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23ebe6dc%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%234a3723%22 font-family=%22sans-serif%22 font-size=%2224%22>La Espiga Dorada</text></svg>';"
-  class="w-full h-48 object-cover"
-/>
+          src="${imagenSegura}"
+          alt="${nombreSeguro}"
+          width="600"
+          height="400"
+          referrerpolicy="no-referrer"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23ebe6dc%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%234a3723%22 font-family=%22sans-serif%22 font-size=%2224%22>La Espiga Dorada</text></svg>';"
+          class="w-full h-48 object-cover"
+        />
         <div class="p-5 flex-1 flex flex-col justify-between">
           <div>
-            <span class="text-xs font-semibold text-trigo-700 dark:text-amber-400 uppercase tracking-wide">${prod.categoria}</span>
-            <h3 class="text-lg font-bold text-stone-900 dark:text-white mt-1">${prod.nombre}</h3>
-            <p class="text-sm text-stone-600 dark:text-stone-300 mt-1">${prod.descripcion}</p>
+            <span class="text-xs font-semibold text-trigo-700 dark:text-amber-400 uppercase tracking-wide">${categoriaSegura}</span>
+            <h3 class="text-lg font-bold text-stone-900 dark:text-white mt-1">${nombreSeguro}</h3>
+            <p class="text-sm text-stone-600 dark:text-stone-300 mt-1">${descripcionSegura}</p>
           </div>
           <div class="mt-4 pt-3 border-t border-stone-100 dark:border-stone-700 flex items-center justify-between gap-2">
-            <span class="text-xl font-extrabold text-trigo-800 dark:text-amber-300">$${prod.precio} MXN</span>
+            <span class="text-xl font-extrabold text-trigo-800 dark:text-amber-300">$${precioNum} MXN</span>
             <div class="flex items-center gap-3">
               <button
                 type="button"
-                data-add-id="${prod.id}"
+                data-add-id="${Number(prod.id)}"
                 class="btn-minimal text-xs font-semibold px-3 py-1.5 rounded-lg"
               >
                 + Apartar
@@ -136,10 +151,10 @@ function renderizarHorarios(horarios, direccion) {
     lista.innerHTML = ordenDias.map((clave) => {
       const h = horarios[clave];
       if (!h) return "";
-      const textoHorario = h.abierto ? `${h.apertura} - ${h.cierre}` : "Cerrado";
+      const textoHorario = h.abierto ? `${escaparHTML(h.apertura)} - ${escaparHTML(h.cierre)}` : "Cerrado";
       return `
         <li class="py-2 flex justify-between text-sm">
-          <span class="font-semibold">${h.dia}</span>
+          <span class="font-semibold">${escaparHTML(h.dia)}</span>
           <span>${textoHorario}</span>
         </li>
       `;
@@ -166,8 +181,8 @@ function actualizarEstadoAbierto(horarios) {
     return;
   }
 
-  const [horaAp, minAp] = horarioHoy.apertura.split(":").map(Number);
-  const [horaCi, minCi] = horarioHoy.cierre.split(":").map(Number);
+  const [horaAp, minAp] = String(horarioHoy.apertura || "07:00").split(":").map(Number);
+  const [horaCi, minCi] = String(horarioHoy.cierre || "21:00").split(":").map(Number);
 
   const minutosActuales = ahora.getHours() * 60 + ahora.getMinutes();
   const minutosApertura = horaAp * 60 + minAp;
@@ -196,6 +211,18 @@ function configurarFechaMinima() {
     .toISOString()
     .slice(0, 16);
   inputFecha.min = localISO;
+}
+
+// 5b. Configurar fecha mínima para recoger en barra (hoy)
+function configurarFechaRecoleccionMinima() {
+  const inputRecoleccion = document.getElementById("fecha-pickup");
+  if (!inputRecoleccion) return;
+
+  const hoy = new Date();
+  const hoyISO = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10);
+  inputRecoleccion.min = hoyISO;
 }
 
 // 6. Validar formulario de pasteles y abrir WhatsApp
@@ -281,23 +308,26 @@ function renderizarCarritoPedido() {
     return;
   }
 
-  const total = carritoPedido.reduce((sum, item) => sum + Number(item.precio) * item.cantidad, 0);
+  const total = carritoPedido.reduce((sum, item) => sum + (Number(item.precio) || 0) * item.cantidad, 0);
 
   contenedor.innerHTML = `
     <ul class="divide-y divide-stone-100 dark:divide-stone-700 mb-4">
-      ${carritoPedido.map((item) => `
-        <li class="py-2 flex items-center justify-between gap-3 text-sm">
-          <div>
-            <span class="font-medium">${item.nombre}</span>
-            <span class="text-stone-500 ml-1">($${item.precio} c/u)</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" data-delta="-1" data-id="${item.id}" class="px-2 py-0.5 border rounded">−</button>
-            <span class="w-5 text-center font-semibold">${item.cantidad}</span>
-            <button type="button" data-delta="1" data-id="${item.id}" class="px-2 py-0.5 border rounded">+</button>
-          </div>
-        </li>
-      `).join("")}
+      ${carritoPedido.map((item) => {
+        const precioNum = Number(item.precio) || 0;
+        return `
+          <li class="py-2 flex items-center justify-between gap-3 text-sm">
+            <div>
+              <span class="font-medium">${escaparHTML(item.nombre)}</span>
+              <span class="text-stone-500 ml-1">($${precioNum} c/u)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-delta="-1" data-id="${Number(item.id)}" class="px-2 py-0.5 border rounded">−</button>
+              <span class="w-5 text-center font-semibold">${item.cantidad}</span>
+              <button type="button" data-delta="1" data-id="${Number(item.id)}" class="px-2 py-0.5 border rounded">+</button>
+            </div>
+          </li>
+        `;
+      }).join("")}
     </ul>
     <div class="flex justify-between font-semibold text-base border-t border-stone-200 dark:border-stone-700 pt-3">
       <span>Total estimado</span>
@@ -319,7 +349,9 @@ function cargarHorariosRecoleccion(horarios = []) {
   if (!select) return;
 
   const lista = Array.isArray(horarios) && horarios.length ? horarios : HORARIOS_RECOLECCION_DEFAULT;
-  select.innerHTML = lista.map((h) => `<option value="${h}">${h}</option>`).join("");
+  select.innerHTML = lista
+    .map((h) => `<option value="${escaparHTML(h)}">${escaparHTML(h)}</option>`)
+    .join("");
 }
 
 function configurarPedidoBarra() {
@@ -339,9 +371,9 @@ function configurarPedidoBarra() {
       return;
     }
 
-    const total = carritoPedido.reduce((sum, item) => sum + Number(item.precio) * item.cantidad, 0);
+    const total = carritoPedido.reduce((sum, item) => sum + (Number(item.precio) || 0) * item.cantidad, 0);
     const detalle = carritoPedido
-      .map((item) => `• ${item.cantidad}× ${item.nombre} ($${Number(item.precio) * item.cantidad} MXN)`)
+      .map((item) => `• ${item.cantidad}× ${item.nombre} ($${(Number(item.precio) || 0) * item.cantidad} MXN)`)
       .join("\n");
 
     const mensaje = [
@@ -365,7 +397,7 @@ function configurarPedidoBarra() {
 
 // 8. Actualizar enlaces globales de WhatsApp
 function actualizarEnlacesWhatsApp(telefono) {
-  const numeroLimpio = String(telefono || "527979760526").replace(/\D/g, "");
+  const numeroLimpio = String(telefono || "527979760526").replace(/\D/g, "") || "527979760526";
   const texto = encodeURIComponent("Hola Panadería La Espiga Dorada, me gustaría hacer una consulta.");
   const url = `https://wa.me/${numeroLimpio}?text=${texto}`;
 
@@ -374,15 +406,28 @@ function actualizarEnlacesWhatsApp(telefono) {
   if (flotante) flotante.href = url;
   if (footerWa) footerWa.href = url;
 }
+
+// 9. Activar aparición suave de las tarjetas del taller al entrar en pantalla
 function activarAnimacionesTaller() {
   const piezas = document.querySelectorAll("#taller .card-editorial");
-  if (!piezas.length || !("IntersectionObserver" in window)) return;
+  if (!piezas.length) return;
+
+  if (!("IntersectionObserver" in window)) {
+    piezas.forEach((el) => el.classList.add("opacity-100"));
+    return;
+  }
+
+  piezas.forEach((el) => el.classList.add("transition-opacity", "duration-700"));
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      entry.target.classList.toggle("opacity-100", entry.isIntersecting);
+      if (entry.isIntersecting) {
+        entry.target.classList.add("opacity-100");
+        entry.target.classList.remove("opacity-0");
+        observer.unobserve(entry.target);
+      }
     });
-  }, { threshold: 0.25 });
+  }, { threshold: 0.15 });
 
   piezas.forEach((el) => observer.observe(el));
 }
