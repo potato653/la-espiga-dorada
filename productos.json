@@ -1,11 +1,20 @@
 {
   "negocio": {
-    "nombre": "La Espiga Dorada",
+    "nombre": "Panadería La Espiga Dorada",
     "concepto": "Taller abierto de panadería y masa madre",
-    "whatsapp": "527979760526",
-    "direccion": "Calle 71 Ote. 1413, Loma Linda, Puebla"
+    "telefonoWhatsApp": "527979760526",
+    "direccion": "Calle 71 Ote. 1413, Loma Linda, Puebla",
+    "horarios": {
+      "1": { "dia": "Lunes", "abierto": true, "apertura": "07:00", "cierre": "21:00" },
+      "2": { "dia": "Martes", "abierto": true, "apertura": "07:00", "cierre": "21:00" },
+      "3": { "dia": "Miércoles", "abierto": true, "apertura": "07:00", "cierre": "21:00" },
+      "4": { "dia": "Jueves", "abierto": true, "apertura": "07:00", "cierre": "21:00" },
+      "5": { "dia": "Viernes", "abierto": true, "apertura": "07:00", "cierre": "21:30" },
+      "6": { "dia": "Sábado", "abierto": true, "apertura": "07:30", "cierre": "21:30" },
+      "0": { "dia": "Domingo", "abierto": true, "apertura": "08:00", "cierre": "15:00" }
+    }
   },
-  "horariosPickUp": [
+  "horariosRecoleccion": [
     "08:30 - 09:00",
     "09:30 - 10:00",
     "11:30 - 12:00",
@@ -88,7 +97,7 @@
     {
       "id": 10,
       "nombre": "Caja Degustación del Taller",
-      "categoria": "Pick-Up",
+      "categoria": "Caja del Taller",
       "precio": 260,
       "descripcion": "Selección curada de 4 piezas del día para llevar y compartir.",
       "imagen": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80&fm=webp"
