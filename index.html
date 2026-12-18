@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Panadería La Espiga Dorada | Taller Abierto, Pan Artesanal y Pasteles</title>
-  <meta name="description" content="Taller abierto de panadería y masa madre con 15 años de oficio. Consulta el catálogo, aparta tu Pick-Up por horario y haz encargos de pastel con 2 días de anticipación." />
+  <meta name="description" content="Taller abierto de panadería y masa madre con 15 años de oficio. Consulta el catálogo, aparta tu pedido para recoger en barra y haz encargos de pastel con 2 días de anticipación." />
 
   <!-- Favicon SVG inline -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥐</text></svg>" />
 
   <!-- Open Graph para compartir en WhatsApp / Facebook -->
-  <meta property="og:title" content="Panadería La Espiga Dorada | Taller Abierto y Pick-Up" />
-  <meta property="og:description" content="Proceso abierto, pan de masa madre y recolección por franja horaria en Loma Linda, Puebla." />
+  <meta property="og:title" content="Panadería La Espiga Dorada | Taller Abierto y Recolección" />
+  <meta property="og:description" content="Proceso abierto, pan de masa madre y recolección por horario en Loma Linda, Puebla." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80&fm=webp" />
 
@@ -44,7 +44,7 @@
     "@context": "https://schema.org",
     "@type": "Bakery",
     "name": "Panadería La Espiga Dorada",
-    "description": "Taller abierto de panadería artesanal, masa madre, Pick-Up programado y pasteles por encargo.",
+    "description": "Taller abierto de panadería artesanal, masa madre, recolección programada y pasteles por encargo.",
     "telephone": "+52-797-976-0526",
     "priceRange": "$$",
     "servesCuisine": "Panadería Artesanal",
@@ -82,7 +82,7 @@
       <nav aria-label="Navegación principal" class="w-full sm:w-auto flex justify-around sm:gap-6 text-sm font-medium pt-2 sm:pt-0 border-t sm:border-0 border-stone-200 dark:border-stone-800">
         <a href="#taller" class="hover:text-[#8c6a43] transition">Taller</a>
         <a href="#productos" class="hover:text-[#8c6a43] transition">Catálogo</a>
-        <a href="#pickup" class="hover:text-[#8c6a43] transition">Pick-Up</a>
+        <a href="#pickup" class="hover:text-[#8c6a43] transition">Recoger en barra</a>
         <a href="#pasteles" class="hover:text-[#8c6a43] transition">Pasteles</a>
         <a href="#ubicacion" class="hover:text-[#8c6a43] transition">Ubicación</a>
       </nav>
@@ -100,11 +100,11 @@
           El oficio del pan, <span class="font-semibold">a la vista.</span>
         </h1>
         <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 mb-7 max-w-xl">
-          Fermentación lenta, ingredientes sin atajos y vitrinas cuidadas. Explora el catálogo de 10 piezas, aparta tu horario de recolección sin filas o encarga tu pastel con calma.
+          Fermentación lenta, ingredientes sin atajos y vitrinas cuidadas. Explora el catálogo de 10 piezas, aparta tu horario para pasar sin filas o encarga tu pastel con calma.
         </p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href="#pickup" class="btn-minimal text-center font-medium px-6 py-3 rounded-xl transition">
-            Reservar Pick-Up
+            Apartar para recoger
           </a>
           <a href="#productos" class="text-center bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 hover:border-[#8c6a43] font-medium px-6 py-3 rounded-xl transition">
             Explorar catálogo
@@ -122,7 +122,7 @@
       </div>
     </section>
 
-    <!-- 2. TALLER ABIERTO (Proceso visible) -->
+    <!-- 2. TALLER ABIERTO -->
     <section id="taller" class="max-w-6xl mx-auto px-4 py-14 border-t border-stone-200 dark:border-stone-800">
       <div class="max-w-2xl mb-10">
         <p class="text-xs uppercase tracking-[0.2em] text-stone-500 mb-2">Transparencia de cocina</p>
@@ -156,14 +156,14 @@
       </div>
     </section>
 
-    <!-- 3. CATÁLOGO DE 10 PRODUCTOS (Cargado desde productos.json) -->
+    <!-- 3. CATÁLOGO DE 10 PRODUCTOS -->
     <section id="productos" class="max-w-6xl mx-auto px-4 py-14 border-t border-stone-200 dark:border-stone-800">
       <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <p class="text-xs uppercase tracking-[0.2em] text-stone-500 mb-1">Selección curada</p>
           <h2 class="text-2xl sm:text-3xl font-light text-stone-900 dark:text-white">Catálogo del <span class="font-semibold">taller</span></h2>
         </div>
-        <p class="text-sm text-stone-500">Agrega piezas con <strong>+ Apartar</strong> para armar tu Pick-Up.</p>
+        <p class="text-sm text-stone-500">Agrega piezas con <strong>+ Apartar</strong> para armar tu pedido.</p>
       </div>
 
       <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -171,15 +171,15 @@
       </div>
     </section>
 
-    <!-- 4. PICK-UP POR FRANJA HORARIA (Estilo Cédric Grolet adaptado) -->
+    <!-- 4. RECOGER EN BARRA -->
     <section id="pickup" class="max-w-4xl mx-auto px-4 py-14 border-t border-stone-200 dark:border-stone-800">
       <div class="card-editorial rounded-2xl p-6 sm:p-8">
         <p class="text-xs uppercase tracking-[0.2em] text-[#8c6a43] font-semibold mb-2">Recolección programada</p>
         <h2 class="text-2xl sm:text-3xl font-light text-stone-900 dark:text-white mb-2">
-          Aparta tu <span class="font-semibold">Pick-Up</span> y pasa sin filas
+          Aparta tu <span class="font-semibold">pedido</span> y pasa sin filas
         </h2>
         <p class="text-sm text-stone-600 dark:text-stone-300 mb-6">
-          Elige tus piezas en el catálogo, selecciona el día y la ventana de recolección para tener tu bolsa lista en barra.
+          Elige tus piezas en el catálogo, selecciona el día y la hora para pasar y ten tu bolsa lista en barra.
         </p>
 
         <div id="resumen-carrito" class="bg-[#f7f5f0] dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-5 mb-6">
@@ -188,24 +188,24 @@
 
         <div class="grid sm:grid-cols-2 gap-4 mb-6">
           <div>
-            <label for="fecha-pickup" class="block text-sm font-medium mb-1">Día para recoger</label>
+            <label for="fecha-pickup" class="block text-sm font-medium mb-1">Día para pasar</label>
             <input type="date" id="fecha-pickup"
               class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2" />
           </div>
           <div>
-            <label for="hora-pickup" class="block text-sm font-medium mb-1">Franja horaria</label>
+            <label for="hora-pickup" class="block text-sm font-medium mb-1">Horario para pasar</label>
             <select id="hora-pickup"
               class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2"></select>
           </div>
         </div>
 
         <button type="button" id="btn-confirmar-pickup" class="btn-minimal w-full sm:w-auto font-semibold px-6 py-3 rounded-xl transition">
-          Confirmar Pick-Up por WhatsApp
+          Confirmar pedido por WhatsApp
         </button>
       </div>
     </section>
 
-    <!-- 5. PASTELES POR ENCARGO (Mensaje accesible: 2 días de anticipación) -->
+    <!-- 5. PASTELES POR ENCARGO -->
     <section id="pasteles" class="bg-[#ebe6dc]/70 dark:bg-stone-900/70 py-14 px-4 border-t border-stone-200 dark:border-stone-800">
       <div class="max-w-3xl mx-auto card-editorial rounded-2xl p-6 sm:p-8">
         <h2 class="text-2xl sm:text-3xl font-light text-stone-900 dark:text-white">Pasteles por <span class="font-semibold">encargo</span></h2>
