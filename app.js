@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   configurarFormulario();
   configurarPedidoBarra();
   renderizarCarritoPedido();
+  activarAnimacionesTaller();
 });
 
 // 1. Cargar productos, horarios y horarios de recolección desde el JSON
@@ -372,4 +373,16 @@ function actualizarEnlacesWhatsApp(telefono) {
   const footerWa = document.getElementById("footer-wa");
   if (flotante) flotante.href = url;
   if (footerWa) footerWa.href = url;
+}
+function activarAnimacionesTaller() {
+  const piezas = document.querySelectorAll("#taller .card-editorial");
+  if (!piezas.length || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("opacity-100", entry.isIntersecting);
+    });
+  }, { threshold: 0.25 });
+
+  piezas.forEach((el) => observer.observe(el));
 }
