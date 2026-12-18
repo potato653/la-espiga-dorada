@@ -1,74 +1,97 @@
 {
   "negocio": {
-    "nombre": "Panadería La Espiga Dorada",
-    "telefonoWhatsApp": "527979760526",
-    "direccion": "Calle 71 Ote. 1413, Loma Linda, Puebla",
-    "horarios": {
-      "0": { "dia": "Domingo", "apertura": "08:00", "cierre": "15:00", "abierto": true },
-      "1": { "dia": "Lunes", "apertura": "07:00", "cierre": "21:00", "abierto": true },
-      "2": { "dia": "Martes", "apertura": "07:00", "cierre": "21:00", "abierto": true },
-      "3": { "dia": "Miércoles", "apertura": "07:00", "cierre": "21:00", "abierto": true },
-      "4": { "dia": "Jueves", "apertura": "07:00", "cierre": "21:00", "abierto": true },
-      "5": { "dia": "Viernes", "apertura": "07:00", "cierre": "21:30", "abierto": true },
-      "6": { "dia": "Sábado", "apertura": "07:30", "cierre": "21:30", "abierto": true }
-    }
+    "nombre": "La Espiga Dorada",
+    "concepto": "Taller abierto de panadería y masa madre",
+    "whatsapp": "527979760526",
+    "direccion": "Calle 71 Ote. 1413, Loma Linda, Puebla"
   },
+  "horariosPickUp": [
+    "08:30 - 09:00",
+    "09:30 - 10:00",
+    "11:30 - 12:00",
+    "16:30 - 17:00",
+    "17:30 - 18:00"
+  ],
   "productos": [
     {
       "id": 1,
-      "nombre": "Concha Tradicional (Vainilla / Chocolate)",
-      "categoria": "Pan Dulce",
-      "precio": 14,
-      "descripcion": "Pan esponjoso artesanal con costra crujiente recién horneado.",
-      "imagen": "https://images.unsplash.com/photo-1621236378699-8597faf6a176?auto=format&fit=crop&w=600&q=80&fm=webp"
+      "nombre": "Hogaza de Masa Madre 36h",
+      "categoria": "Masa Madre",
+      "precio": 95,
+      "descripcion": "Corteza caramelizada, miga abierta y acidez equilibrada; fermentación en frío de 36 horas.",
+      "imagen": "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=600&q=80&fm=webp"
     },
     {
       "id": 2,
-      "nombre": "Bolillo Crujiente",
-      "categoria": "Pan Salado",
-      "precio": 5,
-      "descripcion": "Horneado cada hora, dorado por fuera y suave por dentro.",
-      "imagen": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80&fm=webp"
-    },
-    {
-      "id": 3,
-      "nombre": "Cuernito de Mantequilla",
-      "categoria": "Pan Dulce",
-      "precio": 18,
-      "descripcion": "Hojaldre fino elaborado con mantequilla 100% pura.",
+      "nombre": "Croissant de Mantequilla Culturada",
+      "categoria": "Hojaldre",
+      "precio": 52,
+      "descripcion": "Laminado fino, alveolado limpio y aroma lácteo profundo.",
       "imagen": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80&fm=webp"
     },
     {
+      "id": 3,
+      "nombre": "Pain au Chocolat Doble Barra",
+      "categoria": "Hojaldre",
+      "precio": 58,
+      "descripcion": "Masa hojaldrada crujiente con doble barra de chocolate amargo de origen.",
+      "imagen": "https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=600&q=80&fm=webp"
+    },
+    {
       "id": 4,
-      "nombre": "Pastel de Tres Leches (Rebanada)",
-      "categoria": "Repostería",
+      "nombre": "Rol de Cardamomo y Naranja",
+      "categoria": "Bollería",
       "precio": 48,
-      "descripcion": "Bizcocho húmedo bañado en tres leches con crema batida y durazno.",
-      "imagen": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80&fm=webp"
+      "descripcion": "Masa suave enrollada con cardamomo recién molido y ralladura cítrica.",
+      "imagen": "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80&fm=webp"
     },
     {
       "id": 5,
-      "nombre": "Oreja Caramelizada",
-      "categoria": "Pan Dulce",
-      "precio": 15,
-      "descripcion": "Crujiente hojaldre cubierto con azúcar caramelizada.",
-      "imagen": "https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=600&q=80&fm=webp"
+      "nombre": "Baguette de Tradición",
+      "categoria": "Masa Madre",
+      "precio": 38,
+      "descripcion": "Corteza fina y crujiente, interior ligero, horneada por tandas durante el día.",
+      "imagen": "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&q=80&fm=webp"
     },
     {
       "id": 6,
-      "nombre": "Dona Glaseada de Chocolate",
-      "categoria": "Pan Dulce",
-      "precio": 16,
-      "descripcion": "Esponjosa dona cubierta con ganache de chocolate semiamargo.",
-      "imagen": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80&fm=webp"
+      "nombre": "Focaccia de Romero y Oliva",
+      "categoria": "Salado",
+      "precio": 75,
+      "descripcion": "Miga tierna con aceite de oliva extra virgen, sal en escamas y romero fresco.",
+      "imagen": "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=600&q=80&fm=webp"
     },
     {
-    "id": 7,
-    "nombre": "Rol de Canela",
-    "categoria": "Pan Dulce",
-    "precio": 20,
-    "descripcion": "Suave pan enrollado con canela y toque dulce.",
-    "imagen": "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80&fm=webp"
-  }
+      "id": 7,
+      "nombre": "Kouign-Amann Caramelizado",
+      "categoria": "Hojaldre",
+      "precio": 55,
+      "descripcion": "Bordes crujientes de mantequilla y azúcar caramelizada con un toque de sal.",
+      "imagen": "https://images.unsplash.com/photo-1517686469429-8bdb88b9051a?auto=format&fit=crop&w=600&q=80&fm=webp"
+    },
+    {
+      "id": 8,
+      "nombre": "Tarta de Temporada",
+      "categoria": "Vitrina",
+      "precio": 88,
+      "descripcion": "Creación diaria de edición limitada con fruta fresca y crema ligera.",
+      "imagen": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80&fm=webp"
+    },
+    {
+      "id": 9,
+      "nombre": "Galleta de Centeno y Cacao",
+      "categoria": "Vitrina",
+      "precio": 42,
+      "descripcion": "Textura densa y tostada con avellana y chocolate oscuro.",
+      "imagen": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80&fm=webp"
+    },
+    {
+      "id": 10,
+      "nombre": "Caja Degustación del Taller",
+      "categoria": "Pick-Up",
+      "precio": 260,
+      "descripcion": "Selección curada de 4 piezas del día para llevar y compartir.",
+      "imagen": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80&fm=webp"
+    }
   ]
 }
