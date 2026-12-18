@@ -78,13 +78,14 @@ function renderizarProductos(productos) {
     return `
       <article class="card-editorial bg-white dark:bg-stone-800 rounded-2xl shadow-sm border border-amber-100 dark:border-stone-700 overflow-hidden flex flex-col">
         <img
-          src="${prod.imagen}"
-          alt="${prod.nombre}"
-          loading="lazy"
-          width="600"
-          height="400"
-          class="w-full h-48 object-cover"
-        />
+  src="${prod.imagen}"
+  alt="${prod.nombre}"
+  width="600"
+  height="400"
+  referrerpolicy="no-referrer"
+  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23ebe6dc%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%234a3723%22 font-family=%22sans-serif%22 font-size=%2224%22>La Espiga Dorada</text></svg>';"
+  class="w-full h-48 object-cover"
+/>
         <div class="p-5 flex-1 flex flex-col justify-between">
           <div>
             <span class="text-xs font-semibold text-trigo-700 dark:text-amber-400 uppercase tracking-wide">${prod.categoria}</span>
