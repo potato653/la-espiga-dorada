@@ -287,37 +287,24 @@ function obtenerTipoEntregaPastel() {
   return marcado?.value === "domicilio" ? "domicilio" : "tienda";
 }
 
-function calcularCotizacionPastel() {
-  const sabor = document.getElementById("pastel-sabor")?.value || "";
-  const tamano = document.getElementById("pastel-tamano")?.value || "";
-  const tipoEntrega = obtenerTipoEntregaPastel();
-  const precioEl = document.getElementById("cotizacion-precio");
-  const detalleEl = document.getElementById("cotizacion-detalle");
-  if (!precioEl || !detalleEl) return null;
-
-  const infoSabor = PRECIOS_PASTEL[sabor];
-  if (!infoSabor || !infoSabor[tamano]) {
-    precioEl.textContent = "Selecciona sabor y tamaño";
-    detalleEl.textContent = `Recoger en tienda: $0 · Envío a domicilio: +$${COSTO_ENVIO_PASTEL} MXN.`;
-    return null;
-  }
-
-  const base = infoSabor[tamano];
-  const envio = tipoEntrega === "domicilio" ? COSTO_ENVIO_PASTEL : 0;
-  const total = base + envio;
-  const etiquetasTam = {
-    chico: "Chico (10 personas)",
-    mediano: "Mediano (20 personas)",
-    grande: "Grande (30 personas)"
-  };
-  const etiquetaEntrega = tipoEntrega === "domicilio" ? `Envío a domicilio (+$${envio})` : "Recoger en tienda";
-
-  precioEl.textContent = `$${total} MXN`;
-  detalleEl.textContent = `${infoSabor.label} · ${etiquetasTam[tamano]} · ${etiquetaEntrega}`;
-  return { base, envio, total, tipoEntrega, labelSabor: infoSabor.label, labelTamano: etiquetasTam[tamano] };
-}
-
 function configurarCotizadorPasteles() {
+  const panel = document.getElementById("panel-form-pastel");
+  const btnAbrir = document.getElementById("btn-abrir-pastel");
+  const btnCerrar = document.getElementById("btn-cerrar-pastel");
+
+  const alternarPanel = (forzar) => {
+    if (!panel) return;
+    const abrir = typeof forzar === "boolean" ? forzar : panel.classList.contains("hidden");
+    panel.classList.toggle("hidden", !abrir);
+    btnAbrir?.setAttribute("aria-expanded", String(abrir));
+    if (abrir) {
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  };
+
+  btnAbrir?.addEventListener("click", () => alternarPanel());
+  btnCerrar?.addEventListener("click", () => alternarPanel(false));
+
   document.getElementById("pastel-sabor")?.addEventListener("change", calcularCotizacionPastel);
   document.getElementById("pastel-tamano")?.addEventListener("change", calcularCotizacionPastel);
 
@@ -326,7 +313,7 @@ function configurarCotizadorPasteles() {
       const sel = document.getElementById("pastel-sabor");
       if (sel) sel.value = btn.getAttribute("data-elegir-sabor") || "";
       calcularCotizacionPastel();
-      document.getElementById("form-pastel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      alternarPanel(true);
     });
   });
 
