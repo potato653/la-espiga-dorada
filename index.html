@@ -6,6 +6,13 @@
   <title>Panadería La Espiga Dorada | Taller Abierto, Pan Artesanal y Pasteles</title>
   <meta name="description" content="Taller abierto de panadería y masa madre con 15 años de oficio. Consulta el catálogo, aparta tu pedido para recoger en barra y haz encargos de pastel con 2 días de anticipación." />
 
+  <script>
+    (function () { var d = document.documentElement; d.classList.add('js'); try { if (!sessionStorage.getItem('intro-vista') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('con-intro'); } catch (e) {} })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+
   <!-- Favicon SVG inline -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥐</text></svg>" />
 
@@ -66,6 +73,23 @@
 </head>
 <body class="bg-[#f7f5f0] text-stone-900 dark:bg-stone-950 dark:text-stone-100 antialiased">
 
+  <!-- ANIMACIÓN DE ENTRADA (una vez por visita) -->
+  <div id="intro" aria-hidden="true">
+    <div class="intro-centro">
+      <svg class="intro-pan" viewBox="0 0 160 120" fill="none">
+        <defs><linearGradient id="ip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99a45"/><stop offset="1" stop-color="#8a4b19"/></linearGradient></defs>
+        <g class="intro-vapor" stroke="#f7f5f0" stroke-width="3" stroke-linecap="round" opacity=".7">
+          <path d="M60 46c-8-9 8-14 0-26"/><path d="M82 42c-8-9 8-14 0-26"/><path d="M104 46c-8-9 8-14 0-26"/>
+        </g>
+        <path d="M14 92C14 62 44 50 80 50s66 12 66 42c0 10-10 14-66 14S14 102 14 92Z" fill="url(#ip)"/>
+        <path d="M46 62c8 6 12 14 12 22M72 58c8 6 12 16 12 26M98 62c8 6 12 14 12 22" stroke="#f3d79c" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <p class="intro-nombre">La Espiga Dorada</p>
+      <p class="intro-sub">Taller abierto · Loma Linda</p>
+      <span class="intro-barra"><i></i></span>
+    </div>
+  </div>
+
   <!-- Barra de Navegación -->
   <header class="sticky top-0 z-40 bg-[#f7f5f0]/95 dark:bg-stone-950/95 backdrop-blur border-b border-stone-200 dark:border-stone-800">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -87,43 +111,34 @@
         <a href="#pickup" class="hover:text-[#8c6a43] transition">Recoger en barra</a>
         <a href="#pasteles" class="hover:text-[#8c6a43] transition">Pasteles</a>
         <a href="#ubicacion" class="hover:text-[#8c6a43] transition">Ubicación</a>
+        <a href="#productos" id="nav-favs" class="hover:text-[#dc2626] transition" aria-label="Ver mis favoritos">♥ <span id="nav-favs-count">0</span></a>
       </nav>
     </div>
-    <div class="guirnalda" id="guirnalda" aria-hidden="true"></div>
   </header>
 
   <main>
-    <!-- 1. HERO / INICIO EDITORIAL -->
-    <section id="inicio" class="max-w-6xl mx-auto px-4 py-12 sm:py-20 grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <p class="text-xs uppercase tracking-[0.2em] text-[#8c6a43] font-semibold mb-3">
-          Concepto de taller abierto · Loma Linda
-        </p>
-        <h1 class="text-3xl sm:text-5xl font-light text-stone-900 dark:text-white leading-tight mb-5">
-          El oficio del pan, <span class="font-semibold">a la vista.</span>
-        </h1>
-        <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 mb-7 max-w-xl">
-          Fermentación lenta, ingredientes sin atajos y vitrinas cuidadas. Explora el catálogo de 10 piezas, aparta tu horario para pasar sin filas o encarga tu pastel con calma.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a href="#pickup" class="btn-minimal text-center font-medium px-6 py-3 rounded-xl transition">
-            Apartar para recoger
-          </a>
-          <a href="#productos" class="text-center bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 hover:border-[#8c6a43] font-medium px-6 py-3 rounded-xl transition">
-            Explorar catálogo
-          </a>
-        </div>
-      </div>
-      <div>
+    <!-- 1. HERO / INICIO -->
+    <section id="inicio" class="px-3 sm:px-4 pt-4 sm:pt-6">
+      <div class="hero">
         <img
-          src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80&fm=webp"
-          alt="Selección de pan artesanal y masa madre en La Espiga Dorada"
-          width="800"
-          height="533"
-          referrerpolicy="no-referrer"
-          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22533%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23ebe6dc%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%234a3723%22 font-family=%22sans-serif%22 font-size=%2226%22>La Espiga Dorada · Taller Abierto</text></svg>';"
-          class="rounded-2xl shadow-sm border border-stone-200 dark:border-stone-800 w-full h-64 sm:h-80 object-cover"
+          class="hero-foto"
+          src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&q=80&fm=webp"
+          alt="Pan artesanal de masa madre recién horneado"
+          width="1600" height="1067" fetchpriority="high" referrerpolicy="no-referrer"
         />
+        <div class="hero-velo" aria-hidden="true"></div>
+        <canvas id="vapor-hero" class="hero-vapor" aria-hidden="true"></canvas>
+        <div class="hero-contenido">
+          <span class="hero-tag hero-anim" style="--d:.1s">Taller abierto · Loma Linda</span>
+          <h1 class="hero-titulo hero-anim" style="--d:.25s">Recién horneado,<br /><em>servido caliente.</em></h1>
+          <p class="hero-texto hero-anim" style="--d:.45s">
+            Fermentación lenta, ingredientes sin atajos y un taller a la vista. Elige tus piezas, aparta tu horario y pasa sin filas.
+          </p>
+          <div class="hero-botones hero-anim" style="--d:.65s">
+            <a href="#pickup" class="hero-btn-claro">Apartar para recoger</a>
+            <a href="#productos" class="hero-btn-borde">Explorar catálogo</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -216,6 +231,12 @@
           <h2 class="text-2xl sm:text-3xl font-light text-stone-900 dark:text-white">Catálogo del <span class="font-semibold">taller</span></h2>
         </div>
         <p class="text-sm text-stone-500">Agrega piezas con <strong>+ Apartar</strong> para armar tu pedido.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 mb-6" role="group" aria-label="Filtrar catálogo">
+        <button type="button" id="filtro-todos" class="chip-filtro activo" aria-pressed="true">Todos</button>
+        <button type="button" id="filtro-favs" class="chip-filtro" aria-pressed="false">♥ Mis favoritos <span id="favs-count">0</span></button>
+        <button type="button" id="favs-agregar" class="chip-filtro hidden">Apartar todos mis favoritos</button>
       </div>
 
       <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -402,6 +423,26 @@
     <span>WhatsApp</span>
   </a>
 
+  <!-- VISOR DE PRODUCTO (zoom) -->
+  <div id="visor" class="visor" role="dialog" aria-modal="true" aria-labelledby="visor-nombre" aria-hidden="true">
+    <div class="visor-fondo" id="visor-fondo"></div>
+    <div class="visor-caja">
+      <button type="button" id="visor-cerrar" class="visor-x" aria-label="Cerrar">×</button>
+      <div class="visor-foto" id="visor-foto"><img id="visor-img" alt="" referrerpolicy="no-referrer" /></div>
+      <div class="visor-info">
+        <span id="visor-cat" class="text-xs font-semibold uppercase tracking-wide text-[#8c6a43]"></span>
+        <h3 id="visor-nombre" class="text-2xl font-bold"></h3>
+        <p id="visor-desc" class="text-sm text-stone-600 dark:text-stone-300"></p>
+        <p id="visor-precio" class="text-2xl font-extrabold"></p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" id="visor-add" class="btn-minimal font-semibold px-5 py-2.5 rounded-xl">+ Apartar</button>
+          <button type="button" id="visor-fav" class="chip-filtro" aria-pressed="false">♥ Favorito</button>
+        </div>
+        <p class="text-xs text-stone-500 pt-1">Toca la foto para acercar y mueve el dedo o el mouse para recorrerla.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- CARRITO: botón flotante + panel lateral -->
   <button type="button" id="btn-carrito" class="carrito-fab" aria-label="Abrir mi pedido" aria-haspopup="dialog">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
@@ -424,10 +465,5 @@
 
   <script src="app.js"></script>
   <script src="taller3d.js" defer></script>
-</body>
-</html>
-
-  <script src="app.js"></script>
-<script src="taller3d.js" defer></script>
 </body>
 </html>
