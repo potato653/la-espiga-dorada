@@ -482,29 +482,84 @@
     </section>
 
     <!-- 6. NOSOTROS -->
-    <section id="nosotros" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 md:gap-16 items-center reveal">
-      <div>
-        <img
-          class="historia-foto"
-          src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=1000&q=80&fm=webp"
-          alt="Hogazas de pan artesanal recién horneadas sobre mesa de madera"
-          width="800" height="1000" loading="lazy" referrerpolicy="no-referrer"
-          onerror="if(!this.dataset.f){this.dataset.f='1';this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80&fm=webp'}else{this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%221000%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23ebe6dc%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%234a3723%22 font-family=%22sans-serif%22 font-size=%2228%22>La Espiga Dorada · 15 años</text></svg>';}"
-        />
-      </div>
-      <div>
-        <p class="text-xs uppercase tracking-[0.2em] text-[#8c6a43] font-semibold mb-3">Historia y oficio</p>
-        <h2 class="text-3xl sm:text-4xl text-stone-900 dark:text-white mb-4">Nuestra <span class="font-semibold">historia</span></h2>
-        <p class="text-stone-600 dark:text-stone-300 mb-3">
-          Desde hace <strong>15 años</strong>, en <em>Panadería La Espiga Dorada</em> iniciamos nuestras madrugadas a las 4:00 a. m. para que encuentres piezas honestas, frescas y con carácter.
-        </p>
-        <p class="text-stone-600 dark:text-stone-300">
-          Combinamos el oficio familiar con un espacio sobrio y abierto para que disfrutes el proceso tanto como el primer bocado.
-        </p>
-        <div class="cifras">
-          <div><strong>15</strong><span>años de oficio</span></div>
-          <div><strong>4:00</strong><span>primera hornada</span></div>
-          <div><strong>36 h</strong><span>de fermentación</span></div>
+    <!-- NUESTRA HISTORIA (animación automática al llegar con scroll) -->
+    <section id="nosotros" class="py-10 px-4">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-5">
+          <div id="historia-escena" class="historia-anim-caja aspect-[4/3] max-w-sm mx-auto rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 shadow-sm">
+            <svg viewBox="0 0 400 300" class="w-full h-full block" role="img" aria-label="Animación de masa de pan espolvoreada con harina y vapor">
+              <defs>
+                <radialGradient id="luzHorno" cx="50%" cy="42%" r="60%">
+                  <stop offset="0%" stop-color="#3d2c1e" />
+                  <stop offset="100%" stop-color="#19130e" />
+                </radialGradient>
+                <linearGradient id="hogazaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#c9955b" />
+                  <stop offset="65%" stop-color="#8c5a2b" />
+                  <stop offset="100%" stop-color="#5c3818" />
+                </linearGradient>
+              </defs>
+
+              <rect width="400" height="300" fill="url(#luzHorno)" />
+              <rect x="0" y="226" width="400" height="74" fill="#2b2017" />
+
+              <!-- Vapor subiendo -->
+              <path class="vapor-hilo v1" d="M150 185 Q138 150 154 118 T148 58" fill="none" stroke="#f7f5f0" stroke-width="3" stroke-linecap="round" />
+              <path class="vapor-hilo v2" d="M200 180 Q218 142 198 110 T206 48" fill="none" stroke="#f7f5f0" stroke-width="3.5" stroke-linecap="round" />
+              <path class="vapor-hilo v3" d="M250 186 Q236 154 252 122 T246 66" fill="none" stroke="#f7f5f0" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Hogaza que crece suavemente -->
+              <g class="hogaza-grupo">
+                <ellipse cx="200" cy="232" rx="108" ry="16" fill="#120d09" opacity="0.55" />
+                <path d="M98 228 C98 164 142 132 200 132 C258 132 302 164 302 228 Z" fill="url(#hogazaGrad)" />
+                <path class="corte-pan" d="M148 162 Q170 188 156 218" fill="none" stroke="#f5e6c8" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+                <path class="corte-pan" d="M202 150 Q216 184 202 220" fill="none" stroke="#f5e6c8" stroke-width="4" stroke-linecap="round" opacity="0.75" />
+                <path class="corte-pan" d="M252 164 Q238 190 248 218" fill="none" stroke="#f5e6c8" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+              </g>
+
+              <!-- Harina cayendo -->
+              <g class="harina-polvo">
+                <circle cx="135" cy="70" r="2.5" fill="#f7f5f0" />
+                <circle cx="172" cy="45" r="3" fill="#f7f5f0" />
+                <circle cx="205" cy="82" r="2" fill="#f7f5f0" />
+                <circle cx="238" cy="54" r="2.8" fill="#f7f5f0" />
+                <circle cx="272" cy="76" r="2.2" fill="#f7f5f0" />
+                <circle cx="158" cy="105" r="2" fill="#f7f5f0" />
+                <circle cx="222" cy="102" r="2.4" fill="#f7f5f0" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 space-y-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-[#8c6a43] font-semibold mb-1.5">Historia y oficio</p>
+            <h2 class="text-3xl font-light text-stone-900 dark:text-white">
+              Nuestra <em class="italic font-serif">historia</em>
+            </h2>
+          </div>
+
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed max-w-xl">
+            Desde hace <strong>15 años</strong>, en <em>Panadería La Espiga Dorada</em> iniciamos nuestras madrugadas a las 4:00 a. m. para que encuentres piezas honestas, frescas y con carácter.
+          </p>
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed max-w-xl">
+            Combinamos el oficio familiar con un espacio sobrio y abierto para que disfrutes el proceso tanto como el primer bocado.
+          </p>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-stone-200 dark:border-stone-800 max-w-md">
+            <div>
+              <p class="text-2xl font-serif text-stone-900 dark:text-white">15</p>
+              <p class="text-[11px] text-stone-500">años de oficio</p>
+            </div>
+            <div>
+              <p class="text-2xl font-serif text-stone-900 dark:text-white">4:00</p>
+              <p class="text-[11px] text-stone-500">primera hornada</p>
+            </div>
+            <div>
+              <p class="text-2xl font-serif text-stone-900 dark:text-white">36 h</p>
+              <p class="text-[11px] text-stone-500">de fermentación</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
