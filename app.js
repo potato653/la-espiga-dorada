@@ -21,6 +21,8 @@ const HORARIOS_RECOLECCION_DEFAULT = [
 ];
 
 document.addEventListener("DOMContentLoaded", async () => {
+  activarNavidad();
+  configurarCarritoPanel();
   await cargarDatos();
   configurarFechaMinima();
   configurarFechaRecoleccionMinima();
@@ -137,7 +139,7 @@ function renderizarProductos(productos) {
     btn.addEventListener("click", () => {
       const id = Number(btn.getAttribute("data-add-id"));
       const producto = catalogoProductos.find((p) => Number(p.id) === id);
-      if (producto) agregarAlCarritoPedido(producto);
+      if (producto) agregarAlCarritoPedido(producto, btn);
     });
   });
 }
@@ -282,7 +284,7 @@ function configurarFormulario() {
 }
 
 // 7. Carrito y confirmación para recoger en barra
-function agregarAlCarritoPedido(producto) {
+function agregarAlCarritoPedido(producto, origen) {
   const existente = carritoPedido.find((item) => Number(item.id) === Number(producto.id));
   if (existente) {
     existente.cantidad += 1;
@@ -290,6 +292,8 @@ function agregarAlCarritoPedido(producto) {
     carritoPedido.push({ ...producto, cantidad: 1 });
   }
   renderizarCarritoPedido();
+  volarAlCarrito(origen);
+  mostrarToast(`${producto.nombre} agregado a tu pedido`);
 }
 
 function cambiarCantidadPedido(id, delta) {
@@ -300,6 +304,7 @@ function cambiarCantidadPedido(id, delta) {
 }
 
 function renderizarCarritoPedido() {
+  actualizarCarritoUI();
   const contenedor = document.getElementById("resumen-carrito");
   if (!contenedor) return;
 
@@ -430,4 +435,162 @@ function activarAnimacionesTaller() {
   }, { threshold: 0.15 });
 
   piezas.forEach((el) => observer.observe(el));
+}
+
+
+// 10. Modo Navidad: se activa solo del 1 de diciembre al 6 de enero
+// (para probar: agrega ?navidad=on o ?navidad=off a la URL)
+function esTemporadaNavidena(fecha = new Date()) {
+  const mes = fecha.getMonth() + 1;
+  const dia = fecha.getDate();
+  return mes === 12 || (mes === 1 && dia <= 6);
+}
+
+function activarNavidad() {
+  const forzar = new URLSearchParams(location.search).get("navidad");
+  const activo = forzar === "on" || (forzar !== "off" && esTemporadaNavidena());
+  document.body.classList.toggle("navidad", activo);
+
+  const guirnalda = document.getElementById("guirnalda");
+  if (activo && guirnalda && !guirnalda.children.length) {
+    guirnalda.innerHTML = Array.from({ length: 48 }, () => "<span></span>").join("");
+  }
+}
+
+// 11. Carrito: botón flotante, panel lateral, vuelo del producto y aviso
+const $ = (id) => document.getElementById(id);
+let ultimoFocoCarrito = null;
+
+function totalCarrito() {
+  return carritoPedido.reduce((s, i) => s + (Number(i.precio) || 0) * i.cantidad, 0);
+}
+
+function actualizarCarritoUI() {
+  const cantidad = carritoPedido.reduce((s, i) => s + i.cantidad, 0);
+  const total = totalCarrito();
+  const badge = $("carrito-badge");
+  if (!badge) return;
+
+  badge.textContent = cantidad;
+  badge.hidden = cantidad === 0;
+  $("carrito-total-fab").textContent = cantidad ? `$${total} MXN` : "Mi pedido";
+  $("carrito-total").textContent = `$${total} MXN`;
+  $("carrito-continuar").disabled = cantidad === 0;
+  $("carrito-continuar").classList.toggle("opacity-50", cantidad === 0);
+
+  const lineas = $("carrito-lineas");
+  if (!cantidad) {
+    lineas.innerHTML = `
+      <div class="text-center py-16">
+        <p class="text-4xl mb-3" aria-hidden="true">🥖</p>
+        <p class="font-semibold">Tu pedido está vacío</p>
+        <p class="text-sm text-stone-500 mt-1 mb-5">Elige tus piezas con “+ Apartar”.</p>
+        <button type="button" data-ir="productos" class="btn-minimal font-semibold px-5 py-2.5 rounded-xl">Ver catálogo</button>
+      </div>`;
+    return;
+  }
+
+  lineas.innerHTML = carritoPedido.map((item) => {
+    const precio = Number(item.precio) || 0;
+    return `
+      <div class="carrito-linea">
+        <img src="${escaparHTML(item.imagen)}" alt="" width="64" height="64" referrerpolicy="no-referrer" class="w-16 h-16 rounded-lg object-cover bg-[#ebe6dc]" />
+        <div class="flex-1 min-w-0">
+          <p class="font-semibold leading-tight">${escaparHTML(item.nombre)}</p>
+          <p class="text-sm text-stone-500">$${precio} c/u</p>
+          <div class="flex items-center gap-2 mt-2">
+            <button type="button" data-delta="-1" data-id="${Number(item.id)}" class="carrito-qty" aria-label="Quitar uno de ${escaparHTML(item.nombre)}">−</button>
+            <span class="w-6 text-center font-semibold">${item.cantidad}</span>
+            <button type="button" data-delta="1" data-id="${Number(item.id)}" class="carrito-qty" aria-label="Agregar uno de ${escaparHTML(item.nombre)}">+</button>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="font-bold">$${precio * item.cantidad}</p>
+          <button type="button" data-quitar="${Number(item.id)}" class="text-xs text-stone-500 underline mt-2">Quitar</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function abrirCarrito() {
+  ultimoFocoCarrito = document.activeElement;
+  $("carrito-overlay").classList.add("abierto");
+  $("carrito-drawer").classList.add("abierto");
+  $("carrito-drawer").setAttribute("aria-hidden", "false");
+  $("carrito-cerrar").focus();
+}
+
+function cerrarCarrito() {
+  $("carrito-overlay").classList.remove("abierto");
+  $("carrito-drawer").classList.remove("abierto");
+  $("carrito-drawer").setAttribute("aria-hidden", "true");
+  if (ultimoFocoCarrito && ultimoFocoCarrito.focus) ultimoFocoCarrito.focus();
+}
+
+function irASeccion(id) {
+  cerrarCarrito();
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
+
+function configurarCarritoPanel() {
+  $("btn-carrito")?.addEventListener("click", abrirCarrito);
+  $("carrito-cerrar")?.addEventListener("click", cerrarCarrito);
+  $("carrito-overlay")?.addEventListener("click", cerrarCarrito);
+  $("carrito-continuar")?.addEventListener("click", () => irASeccion("pickup"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && $("carrito-drawer")?.classList.contains("abierto")) cerrarCarrito();
+  });
+
+  $("carrito-lineas")?.addEventListener("click", (e) => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    if (t.dataset.delta) cambiarCantidadPedido(Number(t.dataset.id), Number(t.dataset.delta));
+    else if (t.dataset.quitar) {
+      carritoPedido = carritoPedido.filter((i) => Number(i.id) !== Number(t.dataset.quitar));
+      renderizarCarritoPedido();
+    } else if (t.dataset.ir) irASeccion(t.dataset.ir);
+  });
+}
+
+function rebotarCarrito() {
+  const fab = $("btn-carrito");
+  if (!fab) return;
+  fab.classList.remove("bump");
+  void fab.offsetWidth;
+  fab.classList.add("bump");
+}
+
+function volarAlCarrito(origen) {
+  const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const img = origen?.closest("article")?.querySelector("img");
+  const fab = $("btn-carrito");
+  if (reducido || !img || !fab) return rebotarCarrito();
+
+  const a = img.getBoundingClientRect();
+  const b = fab.getBoundingClientRect();
+  const vuelo = document.createElement("img");
+  vuelo.src = img.currentSrc || img.src;
+  vuelo.alt = "";
+  vuelo.className = "vuelo-producto";
+  Object.assign(vuelo.style, { left: a.left + "px", top: a.top + "px", width: a.width + "px", height: a.height + "px" });
+  document.body.appendChild(vuelo);
+
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  const anim = vuelo.animate([
+    { transform: "translate(0,0) scale(1)", opacity: 1, borderRadius: "1rem" },
+    { transform: `translate(${dx * 0.55}px,${dy * 0.35 - 70}px) scale(.3)`, opacity: 0.95, offset: 0.5 },
+    { transform: `translate(${dx}px,${dy}px) scale(.04)`, opacity: 0.2, borderRadius: "50%" }
+  ], { duration: 750, easing: "cubic-bezier(.5,0,.75,.4)" });
+  anim.onfinish = () => { vuelo.remove(); rebotarCarrito(); };
+}
+
+let temporizadorToast;
+function mostrarToast(texto) {
+  const t = $("toast-carrito");
+  if (!t) return;
+  t.textContent = texto;
+  t.classList.add("visible");
+  clearTimeout(temporizadorToast);
+  temporizadorToast = setTimeout(() => t.classList.remove("visible"), 2200);
 }
