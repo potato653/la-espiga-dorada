@@ -336,3 +336,33 @@ html.reveal-on .reveal.visible { opacity: 1; transform: none; }
   color: #f7f5f0;
   border-color: #1c1917;
 }
+/* Hero más bajito y panorámico */
+#inicio {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hero {
+  min-height: 410px !important;
+  max-height: 460px !important;
+}
+
+.hero-contenido {
+  padding: 2.2rem 2.8rem !important;
+  max-width: 560px !important;
+}
+
+.hero-titulo {
+  font-size: clamp(2.1rem, 4.2vw, 3.3rem) !important;
+  line-height: 1.05 !important;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 440px !important;
+    max-height: none !important;
+  }
+  .hero-contenido {
+    padding: 1.8rem 1.4rem !important;
+  }
+}
