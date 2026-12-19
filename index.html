@@ -366,19 +366,93 @@
           </article>
         </div>
 
-        <div class="max-w-3xl mx-auto card-editorial rounded-2xl p-6 sm:p-8 bg-white/95 dark:bg-stone-900">
-          <form id="form-pastel" novalidate class="space-y-4">
-            <div class="grid sm:grid-cols-2 gap-4">
+   <div class="max-w-2xl mx-auto card-editorial rounded-2xl p-5 bg-white/95 dark:bg-stone-900">
+          <form id="form-pastel" novalidate class="space-y-3">
+            <div class="grid sm:grid-cols-2 gap-3">
               <div>
-                <label for="cliente-nombre" class="block text-sm font-semibold mb-1">Tu Nombre *</label>
-                <input type="text" id="cliente-nombre" required placeholder="Ej. María López" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-2" />
+                <label for="cliente-nombre" class="block text-xs font-semibold mb-1">Tu Nombre *</label>
+                <input type="text" id="cliente-nombre" required placeholder="Ej. María López" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-1.5 text-sm" />
               </div>
               <div>
-                <label for="fecha-entrega" class="block text-sm font-semibold mb-1">Fecha y Hora de Entrega *</label>
-                <input type="datetime-local" id="fecha-entrega" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-2" />
-                <p class="text-xs text-stone-500 mt-1">Mínimo <strong>2 días de anticipación</strong>.</p>
+                <label for="fecha-entrega" class="block text-xs font-semibold mb-1">Fecha y Hora de Entrega *</label>
+                <input type="datetime-local" id="fecha-entrega" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-1.5 text-sm" />
+                <p class="text-[11px] text-stone-500 mt-0.5">Mínimo <strong>2 días</strong> de anticipación.</p>
               </div>
             </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label for="pastel-sabor" class="block text-xs font-semibold mb-1">Sabor del Pastel *</label>
+                <select id="pastel-sabor" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-1.5 text-sm">
+                  <option value="">Selecciona un sabor...</option>
+                  <option value="tres-leches">Tres Leches Clásico</option>
+                  <option value="chocolate-belga">Chocolate Belga</option>
+                  <option value="zanahoria-nuez">Zanahoria con Nueces</option>
+                  <option value="fresa-crema">Fresa con Crema</option>
+                </select>
+              </div>
+              <div>
+                <label for="pastel-tamano" class="block text-xs font-semibold mb-1">Tamaño / Porciones *</label>
+                <select id="pastel-tamano" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-1.5 text-sm">
+                  <option value="">Selecciona un tamaño...</option>
+                  <option value="chico">Chico (10 personas)</option>
+                  <option value="mediano">Mediano (20 personas)</option>
+                  <option value="grande">Grande (30 personas)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Entrega compacta -->
+            <div>
+              <p class="text-xs font-semibold mb-1">Tipo de entrega *</p>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 cursor-pointer text-xs">
+                  <input type="radio" name="tipo-entrega-pastel" value="tienda" checked class="accent-[#8c6a43]" />
+                  <span><strong>Recoger en tienda</strong> ($0)</span>
+                </label>
+                <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 cursor-pointer text-xs">
+                  <input type="radio" name="tipo-entrega-pastel" value="domicilio" class="accent-[#8c6a43]" />
+                  <span><strong>Envío a domicilio</strong> (+$45)</span>
+                </label>
+              </div>
+              <div id="campo-direccion-pastel" class="hidden mt-2">
+                <input
+                  type="text"
+                  id="direccion-entrega-pastel"
+                  placeholder="Dirección: calle, número, colonia y referencias..."
+                  class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-1.5 text-sm"
+                />
+              </div>
+            </div>
+
+            <!-- Cotización en una sola franja -->
+            <div id="cotizador-pastel" class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 dark:border-stone-700 bg-[#f7f5f0] dark:bg-stone-950 px-3.5 py-2.5">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider font-semibold text-[#8c6a43]">Cotización estimada</span>
+                <p id="cotizacion-detalle" class="text-[11px] text-stone-600 dark:text-stone-400">
+                  Recoger en tienda: $0 · Envío a domicilio: +$45 MXN.
+                </p>
+              </div>
+              <strong id="cotizacion-precio" class="text-base font-extrabold text-stone-900 dark:text-amber-300">Selecciona sabor y tamaño</strong>
+            </div>
+
+            <div>
+              <label for="pastel-notas" class="block text-xs font-semibold mb-1">Notas o dedicatoria (Opcional)</label>
+              <input type="text" id="pastel-notas" placeholder="Ej. 'Feliz Cumpleaños Abuela', sin nuez..." class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-1.5 text-sm" />
+            </div>
+
+            <div id="form-error" role="alert" class="hidden px-3 py-2 rounded-lg bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200 text-xs font-medium"></div>
+
+            <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
+              <button type="button" id="btn-cotizar-pastel" class="btn-minimal text-sm font-semibold py-2.5 px-4 rounded-xl transition">
+                Solo cotizar precio
+              </button>
+              <button type="submit" class="bg-green-700 hover:bg-green-800 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition">
+                Enviar Pedido por WhatsApp
+              </button>
+            </div>
+          </form>
+        </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
