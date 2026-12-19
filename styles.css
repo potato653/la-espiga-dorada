@@ -212,12 +212,6 @@ html.con-intro #intro { display: grid; }
 html.con-intro body { overflow: hidden; }
 #intro.salir { animation: introSalir 0.95s cubic-bezier(0.75, 0, 0.2, 1) forwards; }
 @keyframes introSalir { to { transform: translateY(-102%); border-radius: 0 0 50% 50% / 0 0 12% 12%; } }
-.intro-pan { width: 150px; height: auto; margin: 0 auto; animation: introPan 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-@keyframes introPan { from { opacity: 0; transform: translateY(18px) scale(0.85); } to { opacity: 1; transform: none; } }
-.intro-vapor path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: introVapor 2.2s ease-in-out 0.6s infinite; }
-.intro-vapor path:nth-child(2) { animation-delay: 0.9s; }
-.intro-vapor path:nth-child(3) { animation-delay: 1.2s; }
-@keyframes introVapor { 0% { stroke-dashoffset: 40; opacity: 0; } 40% { opacity: 0.8; } 100% { stroke-dashoffset: -40; opacity: 0; } }
 .intro-nombre { font-family: "Playfair Display", Georgia, serif; font-size: clamp(1.8rem, 5vw, 2.6rem); margin-top: 1rem; animation: introTexto 0.9s 0.45s both; }
 .intro-sub { font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(247, 245, 240, 0.65); margin-top: 0.3rem; animation: introTexto 0.9s 0.7s both; }
 @keyframes introTexto { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
