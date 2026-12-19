@@ -70,8 +70,10 @@
   <header class="sticky top-0 z-40 bg-[#f7f5f0]/95 dark:bg-stone-950/95 backdrop-blur border-b border-stone-200 dark:border-stone-800">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <a href="#inicio" class="flex items-center gap-2 font-semibold text-lg sm:text-xl tracking-tight text-stone-900 dark:text-stone-100">
-        <span aria-hidden="true">🥐</span>
+        <span class="sin-navidad" aria-hidden="true">🥐</span>
+        <span class="solo-navidad" aria-hidden="true">🎄</span>
         <span>La Espiga Dorada</span>
+        <span class="chip-navidad">¡Felices fiestas!</span>
       </a>
 
       <!-- Indicador dinámico Abierto / Cerrado -->
@@ -87,6 +89,7 @@
         <a href="#ubicacion" class="hover:text-[#8c6a43] transition">Ubicación</a>
       </nav>
     </div>
+    <div class="guirnalda" id="guirnalda" aria-hidden="true"></div>
   </header>
 
   <main>
@@ -135,8 +138,18 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="card-editorial rounded-2xl p-6">
-          <div class="h-14 flex items-center justify-start mb-3">
-            <span class="anim-fermentar shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#ebe6dc] text-2xl" aria-hidden="true">🫧</span>
+          <div class="escena-wrap">
+            <svg class="escena" viewBox="0 0 240 160" role="img" aria-label="Masa creciendo lentamente dentro de un tazón">
+              <rect width="240" height="160" fill="#e9dcc3"/>
+              <rect y="126" width="240" height="34" fill="#c9b48f"/>
+              <g class="e-masa"><path d="M64 92C64 44 176 44 176 92Z" fill="#f8ecd0"/><path d="M84 72q10-8 22-4M128 64q12-4 22 6" stroke="#e8d3a6" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+              <circle class="e-burbuja b1" cx="98" cy="86" r="4" fill="#fff" opacity="0"/>
+              <circle class="e-burbuja b2" cx="124" cy="82" r="5" fill="#fff" opacity="0"/>
+              <circle class="e-burbuja b3" cx="150" cy="88" r="3.5" fill="#fff" opacity="0"/>
+              <path d="M58 90H182C182 130 152 144 120 144C88 144 58 130 58 90Z" fill="#8c6a43"/>
+              <path d="M58 90H182" stroke="#6e5233" stroke-width="5" stroke-linecap="round"/>
+              <path d="M74 106q12 22 34 28" stroke="#a98458" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+            </svg>
           </div>
           <p class="text-xs uppercase tracking-widest text-[#8c6a43] font-semibold mb-1">01 · Fermentación</p>
           <h3 class="text-lg font-semibold mb-2">Maduración en frío</h3>
@@ -146,8 +159,17 @@
         </div>
 
         <div class="card-editorial rounded-2xl p-6">
-          <div class="h-14 flex items-center justify-start mb-3">
-            <span class="anim-amasar shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#ebe6dc] text-2xl" aria-hidden="true">🥖</span>
+          <div class="escena-wrap">
+            <svg class="escena" viewBox="0 0 240 160" role="img" aria-label="Manos amasando y aplastando la masa sobre la mesa">
+              <rect width="240" height="160" fill="#e9dcc3"/>
+              <rect y="118" width="240" height="42" fill="#a07a4f"/>
+              <rect y="118" width="240" height="5" fill="#845f37"/>
+              <g class="e-polvo p1"><circle cx="92" cy="112" r="3" fill="#fff"/><circle cx="100" cy="108" r="2" fill="#fff"/></g>
+              <g class="e-polvo p2"><circle cx="146" cy="110" r="3" fill="#fff"/><circle cx="154" cy="114" r="2" fill="#fff"/></g>
+              <ellipse class="e-aplastar" cx="120" cy="108" rx="30" ry="22" fill="#f8ecd0"/>
+              <g transform="translate(82 72) rotate(35)"><g class="e-mano"><rect x="-52" y="-10" width="34" height="20" fill="#6e5233"/><rect x="-22" y="-10" width="52" height="20" rx="10" fill="#e2b88f"/><ellipse cx="14" cy="-9" rx="12" ry="5" fill="#d9a87c"/></g></g>
+              <g transform="translate(158 72) rotate(145)"><g class="e-mano"><rect x="-52" y="-10" width="34" height="20" fill="#6e5233"/><rect x="-22" y="-10" width="52" height="20" rx="10" fill="#e2b88f"/><ellipse cx="14" cy="-9" rx="12" ry="5" fill="#d9a87c"/></g></g>
+            </svg>
           </div>
           <p class="text-xs uppercase tracking-widest text-[#8c6a43] font-semibold mb-1">02 · Mesa a la vista</p>
           <h3 class="text-lg font-semibold mb-2">Formado y laminado</h3>
@@ -157,8 +179,25 @@
         </div>
 
         <div class="card-editorial rounded-2xl p-6">
-          <div class="h-14 flex items-center justify-start mb-3">
-            <span class="anim-vapor shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#ebe6dc] text-2xl" aria-hidden="true">🔥</span>
+          <div class="escena-wrap">
+            <svg class="escena" viewBox="0 0 240 160" role="img" aria-label="Charola de pan recién salido del horno, con vapor">
+              <defs><linearGradient id="brasa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#c2410c"/></linearGradient></defs>
+              <rect width="240" height="160" fill="#e9dcc3"/>
+              <rect y="134" width="240" height="26" fill="#c9b48f"/>
+              <rect x="12" y="24" width="130" height="112" rx="10" fill="#3b312a"/>
+              <rect x="22" y="36" width="110" height="72" rx="6" fill="url(#brasa)"/>
+              <rect class="e-brillo" x="22" y="36" width="110" height="72" rx="6" fill="#fff3c4"/>
+              <circle cx="40" cy="122" r="5" fill="#d6c7ae"/><circle cx="62" cy="122" r="5" fill="#d6c7ae"/><rect x="88" y="119" width="36" height="6" rx="3" fill="#d6c7ae"/>
+              <g class="e-bandeja">
+                <path class="e-vapor v1" d="M52 74c-7-9 7-14 0-24" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <path class="e-vapor v2" d="M84 70c-7-9 7-14 0-24" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <path class="e-vapor v3" d="M116 74c-7-9 7-14 0-24" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <g fill="#c8832f"><ellipse cx="52" cy="90" rx="17" ry="11"/><ellipse cx="84" cy="90" rx="17" ry="11"/><ellipse cx="116" cy="90" rx="17" ry="11"/></g>
+                <g stroke="#f0c27a" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M44 84l8 12M52 82l8 12"/><path d="M76 84l8 12M84 82l8 12"/><path d="M108 84l8 12M116 82l8 12"/></g>
+                <rect x="28" y="99" width="116" height="7" rx="3.5" fill="#8a8f98"/>
+              </g>
+            </svg>
+            <span class="e-etiqueta">¡Recién salido!</span>
           </div>
           <p class="text-xs uppercase tracking-widest text-[#8c6a43] font-semibold mb-1">03 · Salida por tandas</p>
           <h3 class="text-lg font-semibold mb-2">Horneado por bloques</h3>
@@ -362,6 +401,31 @@
     <span aria-hidden="true">💬</span>
     <span>WhatsApp</span>
   </a>
+
+  <!-- CARRITO: botón flotante + panel lateral -->
+  <button type="button" id="btn-carrito" class="carrito-fab" aria-label="Abrir mi pedido" aria-haspopup="dialog">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+    <span id="carrito-total-fab">Mi pedido</span>
+    <span id="carrito-badge" class="carrito-badge" hidden>0</span>
+  </button>
+  <div id="carrito-overlay" class="carrito-overlay"></div>
+  <aside id="carrito-drawer" class="carrito-drawer" role="dialog" aria-modal="true" aria-labelledby="carrito-titulo" aria-hidden="true">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-stone-200 dark:border-stone-800">
+      <h2 id="carrito-titulo" class="text-lg font-semibold">Tu pedido</h2>
+      <button type="button" id="carrito-cerrar" class="w-9 h-9 rounded-full hover:bg-stone-200 dark:hover:bg-stone-800 text-xl" aria-label="Cerrar pedido">×</button>
+    </div>
+    <div id="carrito-lineas" class="flex-1 overflow-y-auto px-5 py-3"></div>
+    <div class="px-5 py-4 border-t border-stone-200 dark:border-stone-800">
+      <div class="flex justify-between font-semibold mb-3"><span>Total estimado</span><span id="carrito-total">$0 MXN</span></div>
+      <button type="button" id="carrito-continuar" class="btn-minimal w-full font-semibold py-3 rounded-xl">Elegir día y horario</button>
+    </div>
+  </aside>
+  <div id="toast-carrito" class="toast-carrito" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script src="taller3d.js" defer></script>
+</body>
+</html>
 
   <script src="app.js"></script>
 </body>
