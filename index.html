@@ -301,72 +301,88 @@
       </div>
     </section>
 
-    <!-- 5. PASTELES POR ENCARGO + GALERÍA + COTIZADOR + ENTREGA -->
+   <!-- 5. PASTELES POR ENCARGO + SOBREPEDIDO + COTIZADOR -->
     <section id="pasteles" class="bg-[#ebe6dc]/70 dark:bg-stone-900/70 py-14 px-4 border-t border-stone-200 dark:border-stone-800">
-      <div class="max-w-5xl mx-auto space-y-8">
+      <div class="max-w-5xl mx-auto space-y-6">
         <div class="text-center max-w-2xl mx-auto">
           <p class="text-xs uppercase tracking-[0.22em] text-[#8c6a43] font-semibold mb-2">Conoce nuestros productos sobre pedido</p>
           <h2 class="text-2xl sm:text-3xl font-light text-stone-900 dark:text-white">Pasteles por <span class="font-semibold">encargo</span></h2>
-          <p class="text-stone-600 dark:text-stone-300 mt-2 text-sm sm:text-base">
-            Elige un estilo, cotiza el precio estimado antes de pedir y envíalo a WhatsApp. <strong>Nota:</strong> mínimo <strong>2 días de anticipación</strong>.
+          <p class="text-stone-600 dark:text-stone-300 mt-1.5 text-sm">
+            Elige un estilo, cotiza el precio estimado y envíalo por WhatsApp. Mínimo <strong>2 días de anticipación</strong>.
           </p>
         </div>
 
-        <div id="galeria-pasteles" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Tarjetas de pasteles + tarjeta de sobrepedido arriba -->
+        <div id="galeria-pasteles" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
           <article class="card-editorial rounded-2xl p-3 flex flex-col justify-between bg-white dark:bg-stone-900">
             <div>
-              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#f7f5f0] mb-3">
+              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#f7f5f0] mb-2.5">
                 <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80&fm=webp" alt="Pastel tres leches clásico" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               </div>
-              <p class="text-[11px] uppercase tracking-wider text-[#8c6a43] font-semibold">Celebración</p>
-              <h3 class="font-semibold text-sm sm:text-base">Tres Leches Clásico</h3>
+              <p class="text-[10px] uppercase tracking-wider text-[#8c6a43] font-semibold">Celebración</p>
+              <h3 class="font-semibold text-sm leading-snug">Tres Leches Clásico</h3>
             </div>
-            <button type="button" data-elegir-sabor="tres-leches" class="mt-3 w-full text-xs font-semibold py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-900 hover:text-white transition">
+            <button type="button" data-elegir-sabor="tres-leches" class="mt-2.5 w-full text-xs font-semibold py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-900 hover:text-white transition">
               Cotizar modelo
             </button>
           </article>
 
           <article class="card-editorial rounded-2xl p-3 flex flex-col justify-between bg-white dark:bg-stone-900">
             <div>
-              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#f7f5f0] mb-3">
+              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#f7f5f0] mb-2.5">
                 <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=700&q=80&fm=webp" alt="Pastel de chocolate belga" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               </div>
-              <p class="text-[11px] uppercase tracking-wider text-[#8c6a43] font-semibold">Cacao</p>
-              <h3 class="font-semibold text-sm sm:text-base">Chocolate Belga</h3>
+              <p class="text-[10px] uppercase tracking-wider text-[#8c6a43] font-semibold">Cacao</p>
+              <h3 class="font-semibold text-sm leading-snug">Chocolate Belga</h3>
             </div>
-            <button type="button" data-elegir-sabor="chocolate-belga" class="mt-3 w-full text-xs font-semibold py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-900 hover:text-white transition">
+            <button type="button" data-elegir-sabor="chocolate-belga" class="mt-2.5 w-full text-xs font-semibold py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-900 hover:text-white transition">
               Cotizar modelo
             </button>
           </article>
 
           <article class="card-editorial rounded-2xl p-3 flex flex-col justify-between bg-white dark:bg-stone-900">
             <div>
-              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#f7f5f0] mb-3">
+              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#f7f5f0] mb-2.5">
                 <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=700&q=80&fm=webp" alt="Pastel de zanahoria con nueces" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               </div>
-              <p class="text-[11px] uppercase tracking-wider text-[#8c6a43] font-semibold">Especiado</p>
-              <h3 class="font-semibold text-sm sm:text-base">Zanahoria y Nueces</h3>
+              <p class="text-[10px] uppercase tracking-wider text-[#8c6a43] font-semibold">Especiado</p>
+              <h3 class="font-semibold text-sm leading-snug">Zanahoria y Nueces</h3>
             </div>
-            <button type="button" data-elegir-sabor="zanahoria-nuez" class="mt-3 w-full text-xs font-semibold py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-900 hover:text-white transition">
+            <button type="button" data-elegir-sabor="zanahoria-nuez" class="mt-2.5 w-full text-xs font-semibold py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-900 hover:text-white transition">
               Cotizar modelo
             </button>
           </article>
 
           <article class="card-editorial rounded-2xl p-3 flex flex-col justify-between bg-white dark:bg-stone-900">
             <div>
-              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#f7f5f0] mb-3">
+              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#f7f5f0] mb-2.5">
                 <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80&fm=webp" alt="Pastel de fresa con crema" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               </div>
-              <p class="text-[11px] uppercase tracking-wider text-[#8c6a43] font-semibold">Frutal</p>
-              <h3 class="font-semibold text-sm sm:text-base">Fresa con Crema</h3>
+              <p class="text-[10px] uppercase tracking-wider text-[#8c6a43] font-semibold">Frutal</p>
+              <h3 class="font-semibold text-sm leading-snug">Fresa con Crema</h3>
             </div>
-            <button type="button" data-elegir-sabor="fresa-crema" class="mt-3 w-full text-xs font-semibold py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-900 hover:text-white transition">
+            <button type="button" data-elegir-sabor="fresa-crema" class="mt-2.5 w-full text-xs font-semibold py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-900 hover:text-white transition">
               Cotizar modelo
             </button>
+          </article>
+
+          <!-- Cuadro extra de sobrepedido arriba -->
+          <article class="col-span-2 md:col-span-1 rounded-2xl p-4 flex flex-col justify-between bg-[#291f14] text-[#f7f5f0] border border-[#8c6a43]/50">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-[#f1d9a8] font-semibold">Sobrepedido</p>
+              <h3 class="font-semibold text-base mt-1.5 leading-snug">Haz tu sobrepedido aquí</h3>
+              <p class="text-xs text-stone-300 mt-1.5">
+                Diseño especial, dedicatoria o porciones extra con 48 h de anticipación.
+              </p>
+            </div>
+            <a href="#form-pastel" class="mt-3 inline-flex items-center justify-center w-full text-xs font-semibold py-2 px-3 rounded-lg bg-[#f7f5f0] text-[#1c1611] hover:bg-[#ebe6dc] transition">
+              Ir al cotizador ↓
+            </a>
           </article>
         </div>
 
-   <div class="max-w-2xl mx-auto card-editorial rounded-2xl p-5 bg-white/95 dark:bg-stone-900">
+        <!-- Formulario único y compacto -->
+        <div class="max-w-2xl mx-auto card-editorial rounded-2xl p-5 bg-white/95 dark:bg-stone-900">
           <form id="form-pastel" novalidate class="space-y-3">
             <div class="grid sm:grid-cols-2 gap-3">
               <div>
@@ -402,7 +418,6 @@
               </div>
             </div>
 
-            <!-- Entrega compacta -->
             <div>
               <p class="text-xs font-semibold mb-1">Tipo de entrega *</p>
               <div class="grid grid-cols-2 gap-2">
@@ -425,7 +440,6 @@
               </div>
             </div>
 
-            <!-- Cotización en una sola franja -->
             <div id="cotizador-pastel" class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 dark:border-stone-700 bg-[#f7f5f0] dark:bg-stone-950 px-3.5 py-2.5">
               <div>
                 <span class="text-[11px] uppercase tracking-wider font-semibold text-[#8c6a43]">Cotización estimada</span>
@@ -448,82 +462,6 @@
                 Solo cotizar precio
               </button>
               <button type="submit" class="bg-green-700 hover:bg-green-800 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition">
-                Enviar Pedido por WhatsApp
-              </button>
-            </div>
-          </form>
-        </div>
-
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label for="pastel-sabor" class="block text-sm font-semibold mb-1">Sabor del Pastel *</label>
-                <select id="pastel-sabor" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-2">
-                  <option value="">Selecciona un sabor...</option>
-                  <option value="tres-leches">Tres Leches Clásico</option>
-                  <option value="chocolate-belga">Chocolate Belga</option>
-                  <option value="zanahoria-nuez">Zanahoria con Nueces</option>
-                  <option value="fresa-crema">Fresa con Crema</option>
-                </select>
-              </div>
-              <div>
-                <label for="pastel-tamano" class="block text-sm font-semibold mb-1">Tamaño / Porciones *</label>
-                <select id="pastel-tamano" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-2">
-                  <option value="">Selecciona un tamaño...</option>
-                  <option value="chico">Chico (10 personas)</option>
-                  <option value="mediano">Mediano (20 personas)</option>
-                  <option value="grande">Grande (30 personas)</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Caja de cotización en vivo -->
-            <div id="cotizador-pastel" class="rounded-xl border border-amber-200 dark:border-stone-700 bg-[#f7f5f0] dark:bg-stone-950 p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs uppercase tracking-wider font-semibold text-[#8c6a43]">Cotización estimada</span>
-                <strong id="cotizacion-precio" class="text-xl font-extrabold text-stone-900 dark:text-amber-300">Selecciona sabor y tamaño</strong>
-              </div>
-              <p id="cotizacion-detalle" class="text-xs text-stone-600 dark:text-stone-400 mt-1">
-                Recoger en tienda: $0 · Envío a domicilio: +$45 MXN.
-              </p>
-            </div>
-
-            <!-- Entrega: tienda o domicilio -->
-            <div class="rounded-xl border border-stone-200 dark:border-stone-700 bg-white/80 dark:bg-stone-950/70 p-4 space-y-3">
-              <p class="text-sm font-semibold">Tipo de entrega *</p>
-              <div class="grid sm:grid-cols-2 gap-2.5">
-                <label class="flex items-center gap-2.5 p-3 rounded-lg border border-stone-300 dark:border-stone-700 cursor-pointer">
-                  <input type="radio" name="tipo-entrega-pastel" value="tienda" checked class="accent-[#8c6a43]" />
-                  <span class="text-sm"><strong>Recoger en tienda</strong> <span class="text-stone-500">($0)</span></span>
-                </label>
-                <label class="flex items-center gap-2.5 p-3 rounded-lg border border-stone-300 dark:border-stone-700 cursor-pointer">
-                  <input type="radio" name="tipo-entrega-pastel" value="domicilio" class="accent-[#8c6a43]" />
-                  <span class="text-sm"><strong>Envío a domicilio</strong> <span class="text-stone-500">(+$45)</span></span>
-                </label>
-              </div>
-
-              <div id="campo-direccion-pastel" class="hidden pt-1">
-                <label for="direccion-entrega-pastel" class="block text-xs font-semibold mb-1">Dirección de envío *</label>
-                <input
-                  type="text"
-                  id="direccion-entrega-pastel"
-                  placeholder="Calle, número, colonia y referencias..."
-                  class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2 text-sm"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="pastel-notas" class="block text-sm font-semibold mb-1">Notas o dedicatoria (Opcional)</label>
-              <textarea id="pastel-notas" rows="2" placeholder="Ej. Que diga 'Feliz Cumpleaños Abuela', sin nuez..." class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-2"></textarea>
-            </div>
-
-            <div id="form-error" role="alert" class="hidden p-3 rounded-lg bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200 text-sm font-medium"></div>
-
-            <div class="grid sm:grid-cols-2 gap-3">
-              <button type="button" id="btn-cotizar-pastel" class="btn-minimal font-semibold py-3 px-5 rounded-xl transition">
-                Solo cotizar precio
-              </button>
-              <button type="submit" class="bg-green-700 hover:bg-green-800 text-white font-semibold py-3 px-6 rounded-xl transition">
                 Enviar Pedido por WhatsApp
               </button>
             </div>
