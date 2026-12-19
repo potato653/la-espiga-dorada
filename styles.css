@@ -544,3 +544,129 @@ html.reveal-on .reveal.visible { opacity: 1; transform: none; }
   .carrito-drawer, .carrito-overlay, .foto-img, .visor-foto img, .resena { transition: none; }
   html.reveal-on .reveal { opacity: 1; transform: none; transition: none; }
 }
+/* ===== Carrusel 3D de panes en portada (pegar al final de styles.css) ===== */
+.hero-tarjetas-3d {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(56%, 640px);
+  z-index: -1;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  perspective: 1200px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 92%, transparent 100%);
+}
+
+.hero-carrusel-pista {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding-inline: 1.5rem;
+  width: max-content;
+  transform-style: preserve-3d;
+  animation: desfilarPanes3D 26s linear infinite;
+  will-change: transform;
+}
+
+.hero-tarjetas-3d:hover .hero-carrusel-pista,
+.hero-tarjetas-3d:focus-within .hero-carrusel-pista {
+  animation-play-state: paused;
+}
+
+.tarjeta-pan-3d {
+  flex: 0 0 clamp(148px, 16vw, 196px);
+  aspect-ratio: 2 / 3;
+  border-radius: 1.05rem;
+  overflow: hidden;
+  position: relative;
+  background: #f7f5f0;
+  color: #1c1917;
+  border: 1px solid rgba(247, 245, 240, 0.45);
+  box-shadow: 0 22px 42px rgba(12, 8, 5, 0.48);
+  transform-style: preserve-3d;
+  transform: rotateY(-18deg) rotateX(4deg) translateZ(0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  animation: flotarTarjeta 4.6s ease-in-out var(--delay, 0s) infinite;
+  cursor: pointer;
+}
+
+.tarjeta-pan-3d:nth-child(even) {
+  transform: rotateY(14deg) rotateX(-3deg) translateY(-10px);
+}
+
+.tarjeta-pan-3d:hover,
+.tarjeta-pan-3d:focus-visible {
+  transform: rotateY(0deg) rotateX(0deg) translateY(-14px) scale(1.06);
+  box-shadow: 0 28px 54px rgba(12, 8, 5, 0.65);
+  z-index: 5;
+}
+
+.tarjeta-pan-3d img {
+  width: 100%;
+  height: 68%;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta-pan-3d__cuerpo {
+  height: 32%;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #faf7f2 0%, #efe8da 100%);
+}
+
+.tarjeta-pan-3d__cat {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8c6a43;
+  font-weight: 700;
+}
+
+.tarjeta-pan-3d__titulo {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.tarjeta-pan-3d__precio {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #57534e;
+}
+
+@keyframes desfilarPanes3D {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes flotarTarjeta {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -10px; }
+}
+
+@media (max-width: 768px) {
+  .hero-tarjetas-3d {
+    width: 100%;
+    height: 54%;
+    top: 0;
+    bottom: auto;
+    opacity: 0.42;
+    -webkit-mask-image: linear-gradient(180deg, #000 15%, transparent 95%);
+    mask-image: linear-gradient(180deg, #000 15%, transparent 95%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-carrusel-pista,
+  .tarjeta-pan-3d {
+    animation: none;
+    transform: none;
+  }
+}
