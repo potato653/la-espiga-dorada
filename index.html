@@ -1,42 +1,171 @@
-<div class="text-center">
-          <button
-            type="button"
-            id="btn-toggle-comentario"
-            class="chip-filtro inline-flex items-center gap-2"
-            aria-expanded="false"
-            aria-controls="form-comentario"
-          >
-            <span>Dejar un comentario</span>
-            <span aria-hidden="true">▾</span>
-          </button>
-        </div>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panadería La Espiga Dorada | Taller Abierto, Pan Artesanal y Pasteles</title>
+  <meta name="description" content="Taller abierto de panadería y masa madre con 15 años de oficio. Consulta el catálogo, aparta tu pedido para recoger en barra y haz encargos de pastel con 2 días de anticipación." />
 
-        <form id="form-comentario" class="card-editorial rounded-2xl p-5 sm:p-6 space-y-3 text-left mt-4 hidden" novalidate>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-semibold text-base text-stone-900 dark:text-white">Escribe tu comentario aquí</h3>
-            <span class="text-xs text-stone-500">Se guarda en tu navegador</span>
+  <script>
+    (function () { var d = document.documentElement; d.classList.add('js'); try { if (!sessionStorage.getItem('intro-vista') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('con-intro'); } catch (e) {} setTimeout(function () { if (document.body) document.body.classList.add('hero-lista'); }, 6500); })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥐</text></svg>" />
+
+  <meta property="og:title" content="Panadería La Espiga Dorada | Taller Abierto y Recolección" />
+  <meta property="og:description" content="Proceso abierto, pan de masa madre y recolección por horario en Loma Linda, Puebla." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80&fm=webp" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          colors: {
+            trigo: {
+              50: '#f7f5f0',
+              100: '#ebe6dc',
+              600: '#8c6a43',
+              700: '#6e5233',
+              800: '#4a3723',
+              900: '#291f14',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>#intro{display:none}</style>
+  <link rel="stylesheet" href="styles.css?v=4" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Panadería La Espiga Dorada",
+    "description": "Taller abierto de panadería artesanal, masa madre, recolección programada y pasteles por encargo.",
+    "telephone": "+52-797-976-0526",
+    "priceRange": "$$",
+    "servesCuisine": "Panadería Artesanal",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle 71 Ote. 1413",
+      "addressLocality": "Loma Linda",
+      "addressRegion": "PUE",
+      "addressCountry": "MX"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "07:00", "closes": "21:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday"], "opens": "07:00", "closes": "21:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "07:30", "closes": "21:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "08:00", "closes": "15:00" }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-[#f7f5f0] text-stone-900 dark:bg-stone-950 dark:text-stone-100 antialiased">
+
+  <div id="intro" aria-hidden="true">
+    <div class="intro-centro">
+      <p class="intro-nombre">La Espiga Dorada</p>
+      <p class="intro-sub">Taller abierto · Loma Linda</p>
+      <span class="intro-barra"><i></i></span>
+    </div>
+  </div>
+
+  <!-- Barra de Navegación compacta y estética -->
+  <header class="sticky top-0 z-40 bg-[#f7f5f0]/92 dark:bg-stone-950/92 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <a href="#inicio" class="flex items-center gap-2 font-semibold text-base sm:text-lg tracking-tight text-stone-900 dark:text-stone-100">
+          <span class="sin-navidad" aria-hidden="true">🥐</span>
+          <span class="solo-navidad" aria-hidden="true">🎄</span>
+          <span style="font-family:'Playfair Display',Georgia,serif;">La Espiga Dorada</span>
+          <span class="chip-navidad">¡Felices fiestas!</span>
+        </a>
+        <div id="estado-negocio" class="hidden sm:inline-flex text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-200/90 dark:bg-stone-800" aria-live="polite">
+          Verificando horario...
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal" class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-300">
+        <a href="#taller" class="hover:text-[#8c6a43] transition">Taller</a>
+        <a href="#productos" class="hover:text-[#8c6a43] transition">Catálogo</a>
+        <a href="#pickup" class="hover:text-[#8c6a43] transition">Recoger en barra</a>
+        <a href="#pasteles" class="hover:text-[#8c6a43] transition">Pasteles</a>
+        <a href="#ubicacion" class="hidden md:inline hover:text-[#8c6a43] transition">Ubicación</a>
+        <a href="#productos" id="nav-favs" class="px-2.5 py-1 rounded-full bg-[#ebe6dc] dark:bg-stone-800 hover:text-[#dc2626] transition" aria-label="Ver mis favoritos">♥ <span id="nav-favs-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO / INICIO -->
+    <section id="inicio" class="px-3 sm:px-4 pt-4 sm:pt-6">
+      <div class="hero">
+        <img
+          class="hero-foto"
+          src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&q=80&fm=webp"
+          alt="Pan artesanal de masa madre recién horneado"
+          width="1600" height="1067" fetchpriority="high" referrerpolicy="no-referrer"
+        />
+        <div class="hero-velo" aria-hidden="true"></div>
+        <canvas id="vapor-hero" class="hero-vapor" aria-hidden="true"></canvas>
+        <div class="hero-contenido">
+          <span class="hero-tag hero-anim" style="--d:.1s">Taller abierto · Loma Linda</span>
+          <h1 class="hero-titulo hero-anim" style="--d:.25s">Recién horneado,<br /><em>servido caliente.</em></h1>
+          <p class="hero-texto hero-anim" style="--d:.45s">
+            Fermentación lenta, ingredientes sin atajos y un taller a la vista. Elige tus piezas, aparta tu horario y pasa sin filas.
+          </p>
+          <div class="hero-botones hero-anim" style="--d:.65s">
+            <a href="#pickup" class="hero-btn-claro">Apartar para recoger</a>
+            <a href="#productos" class="hero-btn-borde">Explorar catálogo</a>
           </div>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div>
-              <label for="comentario-nombre" class="block text-xs font-semibold mb-1">Nombre *</label>
-              <input type="text" id="comentario-nombre" required placeholder="Ej. Sofía M." class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label for="comentario-estrellas" class="block text-xs font-semibold mb-1">Calificación</label>
-              <select id="comentario-estrellas" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2 text-sm">
-                <option value="5">★★★★★ (5 estrellas)</option>
-                <option value="4">★★★★☆ (4 estrellas)</option>
-                <option value="3">★★★☆☆ (3 estrellas)</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label for="comentario-texto" class="block text-xs font-semibold mb-1">Tu opinión *</label>
-            <textarea id="comentario-texto" rows="2" required placeholder="Cuéntanos qué pan o pastel te gustó más..." class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2 text-sm"></textarea>
-          </div>
-          <p id="comentario-error" class="hidden text-xs font-medium text-red-700 dark:text-red-300"></p>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="submit" class="btn-minimal text-sm font-semibold px-5 py-2.5 rounded-xl">Publicar comentario</button>
-            <button type="button" id="btn-cancelar-comentario" class="text-xs font-medium text-stone-500 hover:underline px-2 py-2">Cerrar</button>
-          </div>
-        </form>
+          <p id="hero-hornada" class="hero-hornada hero-anim" style="--d:.85s" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RASGOS -->
+    <section class="max-w-5xl mx-auto px-4 pt-12 pb-2 reveal" aria-label="Lo que nos distingue">
+      <ul class="rasgos">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 9c-2.5-.6-3.5-2.6-3.5-5 2.5.6 3.5 2.6 3.5 5Z"/><path d="M12 9c2.5-.6 3.5-2.6 3.5-5-2.5.6-3.5 2.6-3.5 5Z"/><path d="M12 15c-2.5-.6-3.5-2.6-3.5-5"/><path d="M12 15c2.5-.6 3.5-2.6 3.5-5"/></svg><span>Masa madre de 36 h</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.2 1.8 1 2.8 2 3 .4-3-.8-5.2 1-8.8Z"/></svg><span>Horneado cada día</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 20 5c0 10-5 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></svg><span>Ingredientes sin atajos</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Taller a la vista</span></li>
+      </ul>
+    </section>
+
+    <!-- FAVORITOS DE LA CASA -->
+    <section id="destacados" class="max-w-6xl mx-auto px-4 py-14 reveal">
+      <div class="grid lg:grid-cols-[1fr_2.3fr] gap-10 items-center">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-[#8c6a43] font-semibold mb-3">Lo más pedido</p>
+          <h2 class="text-3xl sm:text-4xl text-stone-900 dark:text-white leading-tight">Favoritos <span class="font-semibold">de la casa</span></h2>
+          <p class="text-stone-600 dark:text-stone-300 mt-3 mb-6 max-w-sm">Tres piezas para empezar. Aparta la tuya y pasa por ella recién salida.</p>
+          <a href="#productos" class="btn-minimal inline-block font-medium px-6 py-3 rounded-full transition">Ver todo el catálogo →</a>
+        </div>
+        <div id="grid-destacados" class="grid grid-cols-3 gap-3 sm:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="max-w-6xl mx-auto px-4 pb-6 reveal">
+      <div id="banner-pan" class="banner-pan">
+        <div class="banner-texto">
+          <p class="text-xs uppercase tracking-[0.25em] text-[#f1d9a8] mb-3">Panes artesanales</p>
+          <h2 class="banner-titulo">Recién horneado,<br /><span class="font-semibold">todos los días</span></h2>
+          <span class="banner-linea" aria-hidden="true"></span>
+          <p class="banner-p">Masa madre, hojaldres y piezas de temporada, hechos en casa desde las 4:00 a. m.</p>
+          <a href="#pickup" class="hero-btn-claro inline-block">Apartar para hoy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TALLER ABIERTO (3D realista con taller3d.js) -->
+    <section id="taller" class="max-w-6xl mx-auto px-4 py-14 border
