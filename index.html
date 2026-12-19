@@ -301,7 +301,7 @@
       </div>
     </section>
 
-   <!-- 5. PASTELES POR ENCARGO + SOBREPEDIDO + COTIZADOR -->
+  <!-- 5. PASTELES POR ENCARGO + SOBREPEDIDO + COTIZADOR -->
     <section id="pasteles" class="bg-[#ebe6dc]/70 dark:bg-stone-900/70 py-14 px-4 border-t border-stone-200 dark:border-stone-800">
       <div class="max-w-5xl mx-auto space-y-6">
         <div class="text-center max-w-2xl mx-auto">
@@ -375,14 +375,25 @@
                 Diseño especial, dedicatoria o porciones extra con 48 h de anticipación.
               </p>
             </div>
-            <a href="#form-pastel" class="mt-3 inline-flex items-center justify-center w-full text-xs font-semibold py-2 px-3 rounded-lg bg-[#f7f5f0] text-[#1c1611] hover:bg-[#ebe6dc] transition">
-              Ir al cotizador ↓
-            </a>
+            <button
+              type="button"
+              id="btn-abrir-pastel"
+              aria-expanded="false"
+              aria-controls="panel-form-pastel"
+              class="mt-3 inline-flex items-center justify-center w-full text-xs font-semibold py-2 px-3 rounded-lg bg-[#f7f5f0] text-[#1c1611] hover:bg-[#ebe6dc] transition"
+            >
+              Cotizar o pedir ↓
+            </button>
           </article>
         </div>
 
-        <!-- Formulario único y compacto -->
-        <div class="max-w-2xl mx-auto card-editorial rounded-2xl p-5 bg-white/95 dark:bg-stone-900">
+        <!-- Formulario único y compacto (oculto hasta hacer clic) -->
+        <div id="panel-form-pastel" class="hidden max-w-2xl mx-auto card-editorial rounded-2xl p-5 bg-white/95 dark:bg-stone-900">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-semibold text-stone-900 dark:text-white">Cotizar o hacer tu sobrepedido</h3>
+            <button type="button" id="btn-cerrar-pastel" class="text-xs font-medium text-stone-500 hover:underline">Cerrar ×</button>
+          </div>
+
           <form id="form-pastel" novalidate class="space-y-3">
             <div class="grid sm:grid-cols-2 gap-3">
               <div>
