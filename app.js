@@ -3,6 +3,7 @@ let catalogoProductos = [];
 let carritoPedido = [];
 let favoritos = new Set();
 let filtroFavs = false;
+let slotsRecoleccion = [];
 
 const HORARIOS_DEFAULT = {
   "1": { "dia": "Lunes", "abierto": true, "apertura": "07:00", "cierre": "21:00" },
@@ -27,9 +28,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   cargarFavoritos();
   activarNavidad();
   activarVaporHero();
+  activarReveal();
   configurarFavoritosYVisor();
   configurarCarritoPanel();
   await cargarDatos();
+  configurarComentarios();
   configurarFechaMinima();
   configurarFechaRecoleccionMinima();
   configurarFormulario();
@@ -56,11 +59,13 @@ async function cargarDatos() {
 
     datosNegocio = data.negocio || {};
     catalogoProductos = Array.isArray(data.productos) ? data.productos : [];
+    if (Array.isArray(data.comentarios) && data.comentarios.length) comentarios = data.comentarios;
 
     const telefono = String(datosNegocio.telefonoWhatsApp || datosNegocio.whatsapp || "527979760526").replace(/\D/g, "") || "527979760526";
     datosNegocio.telefonoWhatsApp = telefono;
 
     renderizarProductos(productosVisibles());
+    renderizarDestacados();
     actualizarFavsUI();
 
     const horariosActivos = datosNegocio.horarios || HORARIOS_DEFAULT;
@@ -157,6 +162,10 @@ function renderizarProductos(productos) {
     `;
   }).join("");
 
+  enlazarAcciones(contenedor);
+}
+
+function enlazarAcciones(contenedor) {
   contenedor.querySelectorAll("[data-add-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = Number(btn.getAttribute("data-add-id"));
@@ -387,6 +396,8 @@ function cargarHorariosRecoleccion(horarios = []) {
   if (!select) return;
 
   const lista = Array.isArray(horarios) && horarios.length ? horarios : HORARIOS_RECOLECCION_DEFAULT;
+  slotsRecoleccion = lista;
+  actualizarHornada();
   select.innerHTML = lista
     .map((h) => `<option value="${escaparHTML(h)}">${escaparHTML(h)}</option>`)
     .join("");
@@ -443,6 +454,10 @@ function actualizarEnlacesWhatsApp(telefono) {
   const footerWa = document.getElementById("footer-wa");
   if (flotante) flotante.href = url;
   if (footerWa) footerWa.href = url;
+  const resenaWa = document.getElementById("resena-wa");
+  if (resenaWa) resenaWa.href = `https://wa.me/${numeroLimpio}?text=${encodeURIComponent("Hola La Espiga Dorada, quiero dejar un comentario sobre mi experiencia:")}`;
+  const ctaWa = document.getElementById("cta-wa");
+  if (ctaWa) ctaWa.href = `https://wa.me/${numeroLimpio}?text=${encodeURIComponent("Hola La Espiga Dorada, me interesa un pedido semanal o para un evento.")}`;
 }
 
 // 9. Activar aparición suave de las tarjetas del taller al entrar en pantalla
@@ -844,4 +859,124 @@ function configurarFavoritosYVisor() {
     const r = foto.getBoundingClientRect();
     $("visor-img").style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
   });
+}
+
+
+// 16. Favoritos de la casa (arcos) + imagen del banner
+function renderizarDestacados() {
+  const cont = $("grid-destacados");
+  if (!cont || !catalogoProductos.length) return;
+  const marcados = catalogoProductos.filter((p) => p.destacado);
+  const lista = (marcados.length ? marcados : catalogoProductos).slice(0, 3);
+  cont.innerHTML = lista.map((prod) => {
+    const nombre = escaparHTML(prod.nombre);
+    const id = Number(prod.id);
+    return `
+      <article class="arco">
+        <div class="arco-foto">
+          <button type="button" class="foto-btn" data-ver-id="${id}" aria-label="Ver ${nombre} de cerca">
+            <img src="${escaparHTML(prod.imagen)}" alt="${nombre}" width="400" height="530" loading="lazy" referrerpolicy="no-referrer" class="foto-img" onerror="this.onerror=null;this.style.visibility='hidden'" />
+          </button>
+          <button type="button" class="btn-fav" data-fav-id="${id}" aria-pressed="${favoritos.has(id)}" aria-label="Favorito: ${nombre}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+        </div>
+        <h3>${nombre}</h3>
+        <p class="arco-precio">$${Number(prod.precio) || 0} MXN</p>
+        <button type="button" data-add-id="${id}" class="btn-minimal text-xs font-semibold px-4 py-2 rounded-full mt-2">+ Apartar</button>
+      </article>`;
+  }).join("");
+  enlazarAcciones(cont);
+
+  const banner = $("banner-pan");
+  const ref = catalogoProductos.find((p) => /masa madre/i.test(p.categoria || "")) || catalogoProductos[0];
+  if (banner && ref && ref.imagen) {
+    const url = String(ref.imagen).replace(/["\\\n\r]/g, "").replace(/([?&])w=\d+/, "$1w=1400");
+    banner.style.setProperty("--foto", `url("${url}")`);
+  }
+}
+
+// 17. Próximo horario para recoger (se calcula con tus horarios de recolección)
+function actualizarHornada() {
+  const el = $("hero-hornada");
+  if (!el || !slotsRecoleccion.length) return;
+  const ahora = new Date();
+  const min = ahora.getHours() * 60 + ahora.getMinutes();
+  const horas = slotsRecoleccion
+    .map((s) => { const m = /(\d{1,2}):(\d{2})/.exec(String(s)); return m ? { txt: String(s), min: Number(m[1]) * 60 + Number(m[2]) } : null; })
+    .filter(Boolean)
+    .sort((a, b) => a.min - b.min);
+  if (!horas.length) return;
+  const prox = horas.find((x) => x.min > min);
+  el.textContent = prox ? `Próximo horario para recoger hoy: ${prox.txt}` : `Siguiente horario: mañana desde las ${horas[0].txt.split(" ")[0]}`;
+  el.hidden = false;
+}
+
+// 18. Comentarios de clientes
+// ⚠️ ESTOS TRES SON EJEMPLOS. Reemplázalos por comentarios reales de tus clientes,
+// o agrégalos en productos.json como:  "comentarios": [{ "nombre": "Ana P.", "texto": "…", "estrellas": 5 }]
+let comentarios = [
+  { nombre: "Cliente de ejemplo 1", texto: "La hogaza de masa madre tiene una corteza increíble. Ya es mi parada de cada sábado.", estrellas: 5 },
+  { nombre: "Cliente de ejemplo 2", texto: "Apartar por WhatsApp y pasar sin filas es una maravilla. El pan sale calientito.", estrellas: 5 },
+  { nombre: "Cliente de ejemplo 3", texto: "Me encanta ver cómo trabajan la masa. Se nota el cariño en cada pieza.", estrellas: 5 }
+];
+let indiceResena = 0;
+let pausaResena = false;
+
+function pintarResena(i, animar) {
+  const n = comentarios.length;
+  indiceResena = (i + n) % n;
+  const c = comentarios[indiceResena];
+  const caja = $("resena");
+  const pintar = () => {
+    $("resena-texto").textContent = c.texto || "";
+    $("resena-nombre").textContent = c.nombre || "";
+    $("resena-avatar").textContent = String(c.nombre || "?").trim().charAt(0).toUpperCase();
+    const e = Math.max(0, Math.min(5, Number(c.estrellas) || 5));
+    $("resena-estrellas").textContent = "★".repeat(e) + "☆".repeat(5 - e);
+    $("resena-estrellas").setAttribute("aria-label", `${e} de 5 estrellas`);
+    document.querySelectorAll("#resena-puntos button").forEach((b, k) => b.setAttribute("aria-selected", String(k === indiceResena)));
+  };
+  const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (animar && !reducido && caja) {
+    caja.classList.add("cambia");
+    setTimeout(() => { pintar(); caja.classList.remove("cambia"); }, 300);
+  } else pintar();
+}
+
+function configurarComentarios() {
+  const caja = $("resena");
+  if (!caja || !comentarios.length) return;
+  const puntos = $("resena-puntos");
+  puntos.innerHTML = comentarios.map((_, k) => `<button type="button" aria-label="Comentario ${k + 1}" aria-selected="false"></button>`).join("");
+  puntos.querySelectorAll("button").forEach((b, k) => b.addEventListener("click", () => pintarResena(k, true)));
+  $("resena-prev")?.addEventListener("click", () => pintarResena(indiceResena - 1, true));
+  $("resena-sig")?.addEventListener("click", () => pintarResena(indiceResena + 1, true));
+  pintarResena(0, false);
+
+  let x0 = null;
+  caja.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+  caja.addEventListener("pointerup", (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) pintarResena(indiceResena + (dx < 0 ? 1 : -1), true);
+  });
+  const seccion = $("comentarios");
+  ["mouseenter", "focusin"].forEach((ev) => seccion.addEventListener(ev, () => { pausaResena = true; }));
+  ["mouseleave", "focusout"].forEach((ev) => seccion.addEventListener(ev, () => { pausaResena = false; }));
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && comentarios.length > 1) {
+    setInterval(() => { if (!pausaResena && !document.hidden) pintarResena(indiceResena + 1, true); }, 7000);
+  }
+}
+
+// 19. Aparición suave de las secciones al hacer scroll
+function activarReveal() {
+  const els = document.querySelectorAll(".reveal");
+  const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!("IntersectionObserver" in window) || reducido) { els.forEach((e) => e.classList.add("visible")); return; }
+  document.documentElement.classList.add("reveal-on");
+  const io = new IntersectionObserver((en) => en.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  els.forEach((e) => io.observe(e));
 }
