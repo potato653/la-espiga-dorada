@@ -1213,3 +1213,26 @@ function activarReveal() {
   }), { threshold: 0.12 });
   els.forEach((e) => io.observe(e));
 }
+(function activarHistoriaAlScroll() {
+  const caja = document.getElementById("historia-escena");
+  if (!caja) return;
+
+  if (!("IntersectionObserver" in window)) {
+    caja.classList.add("activa");
+    return;
+  }
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          caja.classList.add("activa");
+          obs.disconnect();
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  obs.observe(caja);
+})();
