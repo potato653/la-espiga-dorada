@@ -1,6 +1,8 @@
 let datosNegocio = null;
 let catalogoProductos = [];
 let carritoPedido = [];
+let favoritos = new Set();
+let filtroFavs = false;
 
 const HORARIOS_DEFAULT = {
   "1": { "dia": "Lunes", "abierto": true, "apertura": "07:00", "cierre": "21:00" },
@@ -21,7 +23,11 @@ const HORARIOS_RECOLECCION_DEFAULT = [
 ];
 
 document.addEventListener("DOMContentLoaded", async () => {
+  iniciarIntro();
+  cargarFavoritos();
   activarNavidad();
+  activarVaporHero();
+  configurarFavoritosYVisor();
   configurarCarritoPanel();
   await cargarDatos();
   configurarFechaMinima();
@@ -54,7 +60,8 @@ async function cargarDatos() {
     const telefono = String(datosNegocio.telefonoWhatsApp || datosNegocio.whatsapp || "527979760526").replace(/\D/g, "") || "527979760526";
     datosNegocio.telefonoWhatsApp = telefono;
 
-    renderizarProductos(catalogoProductos);
+    renderizarProductos(productosVisibles());
+    actualizarFavsUI();
 
     const horariosActivos = datosNegocio.horarios || HORARIOS_DEFAULT;
     const direccionActiva = datosNegocio.direccion || "Calle 71 Ote. 1413, Loma Linda, Puebla";
@@ -83,6 +90,13 @@ function renderizarProductos(productos) {
 
   const telefono = datosNegocio?.telefonoWhatsApp || "527979760526";
 
+  if (!productos.length) {
+    contenedor.innerHTML = filtroFavs
+      ? `<p class="col-span-full text-stone-500 py-10 text-center">Aún no tienes favoritos. Toca el ♥ de cualquier pan para guardarlo aquí.</p>`
+      : "";
+    return;
+  }
+
   contenedor.innerHTML = productos.map((prod) => {
     const nombreSeguro = escaparHTML(prod.nombre);
     const categoriaSegura = escaparHTML(prod.categoria);
@@ -95,15 +109,23 @@ function renderizarProductos(productos) {
 
     return `
       <article class="card-editorial bg-white dark:bg-stone-800 rounded-2xl shadow-sm border border-amber-100 dark:border-stone-700 overflow-hidden flex flex-col">
-        <img
+        <div class="foto-zoom">
+          <button type="button" class="foto-btn" data-ver-id="${Number(prod.id)}" aria-label="Ver ${nombreSeguro} de cerca">
+            <img
           src="${imagenSegura}"
           alt="${nombreSeguro}"
           width="600"
           height="400"
           referrerpolicy="no-referrer"
           onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23ebe6dc%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%234a3723%22 font-family=%22sans-serif%22 font-size=%2224%22>La Espiga Dorada</text></svg>';"
-          class="w-full h-48 object-cover"
+          class="foto-img w-full h-48 object-cover"
         />
+            <span class="foto-lupa" aria-hidden="true">🔍 Ver de cerca</span>
+          </button>
+          <button type="button" class="btn-fav" data-fav-id="${Number(prod.id)}" aria-pressed="${favoritos.has(Number(prod.id))}" aria-label="Favorito: ${nombreSeguro}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+        </div>
         <div class="p-5 flex-1 flex flex-col justify-between">
           <div>
             <span class="text-xs font-semibold text-trigo-700 dark:text-amber-400 uppercase tracking-wide">${categoriaSegura}</span>
@@ -141,6 +163,17 @@ function renderizarProductos(productos) {
       const producto = catalogoProductos.find((p) => Number(p.id) === id);
       if (producto) agregarAlCarritoPedido(producto, btn);
     });
+  });
+
+  contenedor.querySelectorAll("[data-ver-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const producto = catalogoProductos.find((p) => Number(p.id) === Number(btn.getAttribute("data-ver-id")));
+      if (producto) abrirVisor(producto, btn.querySelector("img"));
+    });
+  });
+
+  contenedor.querySelectorAll("[data-fav-id]").forEach((btn) => {
+    btn.addEventListener("click", () => alternarFavorito(btn.getAttribute("data-fav-id"), btn));
   });
 }
 
@@ -450,11 +483,6 @@ function activarNavidad() {
   const forzar = new URLSearchParams(location.search).get("navidad");
   const activo = forzar === "on" || (forzar !== "off" && esTemporadaNavidena());
   document.body.classList.toggle("navidad", activo);
-
-  const guirnalda = document.getElementById("guirnalda");
-  if (activo && guirnalda && !guirnalda.children.length) {
-    guirnalda.innerHTML = Array.from({ length: 48 }, () => "<span></span>").join("");
-  }
 }
 
 // 11. Carrito: botón flotante, panel lateral, vuelo del producto y aviso
@@ -593,4 +621,227 @@ function mostrarToast(texto) {
   t.classList.add("visible");
   clearTimeout(temporizadorToast);
   temporizadorToast = setTimeout(() => t.classList.remove("visible"), 2200);
+}
+
+
+// 12. Animación de entrada (una vez por visita)
+function iniciarIntro() {
+  const html = document.documentElement;
+  const intro = document.getElementById("intro");
+  if (!html.classList.contains("con-intro") || !intro) {
+    document.body.classList.add("hero-lista");
+    return;
+  }
+  try { sessionStorage.setItem("intro-vista", "1"); } catch (e) { /* sin almacenamiento */ }
+  let salio = false;
+  const salir = () => {
+    if (salio) return;
+    salio = true;
+    intro.classList.add("salir");
+    document.body.classList.add("hero-lista");
+    setTimeout(() => { html.classList.remove("con-intro"); intro.remove(); }, 950);
+  };
+  const inicio = performance.now();
+  const cuando = () => setTimeout(salir, Math.max(0, 1800 - (performance.now() - inicio)));
+  if (document.readyState === "complete") cuando();
+  else window.addEventListener("load", cuando, { once: true });
+  setTimeout(salir, 5000);
+}
+
+// 13. Vapor que sube sobre la portada
+function activarVaporHero() {
+  const cv = document.getElementById("vapor-hero");
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext("2d");
+  const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = 96;
+  const sg = sprite.getContext("2d");
+  for (let i = 0; i < 6; i++) {
+    const x = 48 + (Math.random() - 0.5) * 26, y = 48 + (Math.random() - 0.5) * 26, r = 22 + Math.random() * 18;
+    const g = sg.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, "rgba(255,255,255,.55)");
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    sg.fillStyle = g;
+    sg.fillRect(0, 0, 96, 96);
+  }
+
+  const fuentes = [[0.34, 0.66], [0.6, 0.55], [0.8, 0.7]];
+  let W = 0, H = 0, particulas = [], visible = true, ultimo = 0;
+
+  function medir() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function nueva(f, vida0) {
+    return { x: f[0] * W + (Math.random() - 0.5) * 50, y: f[1] * H, vida: vida0 || 0, dur: 3.2 + Math.random() * 2,
+      vx: (Math.random() - 0.5) * 8, vy: 22 + Math.random() * 16, tam: 50 + Math.random() * 40, semilla: Math.random() * 10 };
+  }
+  function pintar(t) {
+    ctx.clearRect(0, 0, W, H);
+    particulas.forEach((p) => {
+      const k = p.vida / p.dur;
+      const s = p.tam * (0.7 + k * 2.2);
+      const dx = Math.sin(p.vida * 1.3 + p.semilla) * 14 * k;
+      ctx.globalAlpha = Math.sin(Math.PI * k) * 0.34;
+      ctx.drawImage(sprite, p.x + dx - s / 2, p.y - s / 2, s, s);
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  medir();
+  window.addEventListener("resize", medir);
+  if (reducido) {
+    fuentes.forEach((f) => { for (let i = 0; i < 4; i++) { const p = nueva(f, 0.8 + i * 0.7); p.y -= p.vy * p.vida; particulas.push(p); } });
+    pintar(0);
+    return;
+  }
+  if ("IntersectionObserver" in window) new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(cv);
+
+  let acc = 0;
+  const bucle = (ms) => {
+    const t = ms / 1000, dt = Math.min(0.05, t - ultimo); ultimo = t;
+    if (visible) {
+      acc += dt;
+      if (acc > 0.32) { acc = 0; fuentes.forEach((f) => { if (particulas.length < 60) particulas.push(nueva(f)); }); }
+      particulas = particulas.filter((p) => {
+        p.vida += dt; p.x += p.vx * dt; p.y -= p.vy * dt;
+        return p.vida < p.dur;
+      });
+      pintar(t);
+    }
+    requestAnimationFrame(bucle);
+  };
+  requestAnimationFrame(bucle);
+}
+
+// 14. Favoritos (se guardan en el navegador de cada persona)
+function cargarFavoritos() {
+  try {
+    const guardados = JSON.parse(localStorage.getItem("espiga:favs") || "[]");
+    if (Array.isArray(guardados)) guardados.forEach((id) => favoritos.add(Number(id)));
+  } catch (e) { /* sin almacenamiento */ }
+}
+
+function guardarFavoritos() {
+  try { localStorage.setItem("espiga:favs", JSON.stringify([...favoritos])); } catch (e) { /* sin almacenamiento */ }
+}
+
+function productosVisibles() {
+  return filtroFavs ? catalogoProductos.filter((p) => favoritos.has(Number(p.id))) : catalogoProductos;
+}
+
+function actualizarFavsUI() {
+  const n = favoritos.size;
+  ["favs-count", "nav-favs-count"].forEach((id) => { const el = $(id); if (el) el.textContent = n; });
+  $("filtro-favs")?.setAttribute("aria-pressed", String(filtroFavs));
+  $("filtro-todos")?.setAttribute("aria-pressed", String(!filtroFavs));
+  $("filtro-favs")?.classList.toggle("activo", filtroFavs);
+  $("filtro-todos")?.classList.toggle("activo", !filtroFavs);
+  $("favs-agregar")?.classList.toggle("hidden", !(filtroFavs && n > 0));
+  document.querySelectorAll("[data-fav-id]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(favoritos.has(Number(b.getAttribute("data-fav-id")))));
+  });
+  const vf = $("visor-fav");
+  if (vf && visorActual) vf.setAttribute("aria-pressed", String(favoritos.has(Number(visorActual.id))));
+}
+
+function alternarFavorito(id, boton) {
+  id = Number(id);
+  const producto = catalogoProductos.find((p) => Number(p.id) === id);
+  const activo = !favoritos.has(id);
+  if (activo) favoritos.add(id); else favoritos.delete(id);
+  guardarFavoritos();
+  if (boton) { boton.classList.remove("pop"); void boton.offsetWidth; boton.classList.add("pop"); }
+  actualizarFavsUI();
+  if (producto) mostrarToast(activo ? `♥ ${producto.nombre} guardado en favoritos` : `${producto.nombre} quitado de favoritos`);
+  if (filtroFavs && !activo) {
+    setTimeout(() => { renderizarProductos(productosVisibles()); actualizarFavsUI(); }, 250);
+  }
+}
+
+// 15. Visor de producto con zoom
+let visorActual = null;
+let focoVisor = null;
+
+function abrirVisor(producto, imgOrigen) {
+  visorActual = producto;
+  focoVisor = document.activeElement;
+  const img = $("visor-img");
+  const foto = $("visor-foto");
+  img.alt = producto.nombre;
+  img.src = (imgOrigen && (imgOrigen.currentSrc || imgOrigen.src)) || producto.imagen;
+  const grande = String(producto.imagen || "").replace(/([?&])w=\d+/, "$1w=1400");
+  if (grande && grande !== producto.imagen) {
+    const hi = new Image();
+    hi.onload = () => { if (visorActual === producto) img.src = grande; };
+    hi.src = grande;
+  }
+  $("visor-cat").textContent = producto.categoria || "";
+  $("visor-nombre").textContent = producto.nombre;
+  $("visor-desc").textContent = producto.descripcion || "";
+  $("visor-precio").textContent = `$${Number(producto.precio) || 0} MXN`;
+  foto.classList.remove("acercada");
+  img.style.transformOrigin = "50% 50%";
+
+  const v = $("visor");
+  v.classList.add("abierto");
+  v.setAttribute("aria-hidden", "false");
+  document.body.classList.add("sin-scroll");
+  actualizarFavsUI();
+
+  const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (imgOrigen && !reducido && foto.animate) {
+    const a = imgOrigen.getBoundingClientRect(), b = foto.getBoundingClientRect();
+    if (a.width && b.width) {
+      foto.animate([
+        { transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})` },
+        { transform: "none" }
+      ], { duration: 480, easing: "cubic-bezier(.2,.8,.2,1)" });
+    }
+  }
+  $("visor-cerrar").focus();
+}
+
+function cerrarVisor() {
+  const v = $("visor");
+  if (!v || !v.classList.contains("abierto")) return;
+  v.classList.remove("abierto");
+  v.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("sin-scroll");
+  visorActual = null;
+  if (focoVisor && focoVisor.focus) focoVisor.focus();
+}
+
+function configurarFavoritosYVisor() {
+  const mostrar = (soloFavs) => {
+    filtroFavs = soloFavs;
+    renderizarProductos(productosVisibles());
+    actualizarFavsUI();
+  };
+  $("filtro-todos")?.addEventListener("click", () => mostrar(false));
+  $("filtro-favs")?.addEventListener("click", () => mostrar(true));
+  $("nav-favs")?.addEventListener("click", () => mostrar(true));
+  $("favs-agregar")?.addEventListener("click", () => {
+    catalogoProductos.filter((p) => favoritos.has(Number(p.id))).forEach((p) => agregarAlCarritoPedido(p));
+    mostrarToast("Tus favoritos se agregaron al pedido");
+    abrirCarrito();
+  });
+
+  $("visor-cerrar")?.addEventListener("click", cerrarVisor);
+  $("visor-fondo")?.addEventListener("click", cerrarVisor);
+  $("visor-add")?.addEventListener("click", () => { if (visorActual) agregarAlCarritoPedido(visorActual); });
+  $("visor-fav")?.addEventListener("click", () => { if (visorActual) alternarFavorito(visorActual.id, $("visor-fav")); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarVisor(); });
+
+  const foto = $("visor-foto");
+  foto?.addEventListener("click", () => foto.classList.toggle("acercada"));
+  foto?.addEventListener("pointermove", (e) => {
+    if (!foto.classList.contains("acercada")) return;
+    const r = foto.getBoundingClientRect();
+    $("visor-img").style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+  });
 }
