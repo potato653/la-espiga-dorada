@@ -482,52 +482,22 @@
     </section>
 
     <!-- 6. NOSOTROS -->
-    <!-- NUESTRA HISTORIA (animación automática al llegar con scroll) -->
+   <!-- NUESTRA HISTORIA (animación en bucle al llegar con scroll) -->
     <section id="nosotros" class="py-10 px-4">
       <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-8 items-center">
         <div class="md:col-span-5">
-          <div id="historia-escena" class="historia-anim-caja aspect-[4/3] max-w-sm mx-auto rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 shadow-sm">
-            <svg viewBox="0 0 400 300" class="w-full h-full block" role="img" aria-label="Animación de masa de pan espolvoreada con harina y vapor">
-              <defs>
-                <radialGradient id="luzHorno" cx="50%" cy="42%" r="60%">
-                  <stop offset="0%" stop-color="#3d2c1e" />
-                  <stop offset="100%" stop-color="#19130e" />
-                </radialGradient>
-                <linearGradient id="hogazaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#c9955b" />
-                  <stop offset="65%" stop-color="#8c5a2b" />
-                  <stop offset="100%" stop-color="#5c3818" />
-                </linearGradient>
-              </defs>
-
-              <rect width="400" height="300" fill="url(#luzHorno)" />
-              <rect x="0" y="226" width="400" height="74" fill="#2b2017" />
-
-              <!-- Vapor subiendo -->
-              <path class="vapor-hilo v1" d="M150 185 Q138 150 154 118 T148 58" fill="none" stroke="#f7f5f0" stroke-width="3" stroke-linecap="round" />
-              <path class="vapor-hilo v2" d="M200 180 Q218 142 198 110 T206 48" fill="none" stroke="#f7f5f0" stroke-width="3.5" stroke-linecap="round" />
-              <path class="vapor-hilo v3" d="M250 186 Q236 154 252 122 T246 66" fill="none" stroke="#f7f5f0" stroke-width="2.5" stroke-linecap="round" />
-
-              <!-- Hogaza que crece suavemente -->
-              <g class="hogaza-grupo">
-                <ellipse cx="200" cy="232" rx="108" ry="16" fill="#120d09" opacity="0.55" />
-                <path d="M98 228 C98 164 142 132 200 132 C258 132 302 164 302 228 Z" fill="url(#hogazaGrad)" />
-                <path class="corte-pan" d="M148 162 Q170 188 156 218" fill="none" stroke="#f5e6c8" stroke-width="4" stroke-linecap="round" opacity="0.7" />
-                <path class="corte-pan" d="M202 150 Q216 184 202 220" fill="none" stroke="#f5e6c8" stroke-width="4" stroke-linecap="round" opacity="0.75" />
-                <path class="corte-pan" d="M252 164 Q238 190 248 218" fill="none" stroke="#f5e6c8" stroke-width="4" stroke-linecap="round" opacity="0.65" />
-              </g>
-
-              <!-- Harina cayendo -->
-              <g class="harina-polvo">
-                <circle cx="135" cy="70" r="2.5" fill="#f7f5f0" />
-                <circle cx="172" cy="45" r="3" fill="#f7f5f0" />
-                <circle cx="205" cy="82" r="2" fill="#f7f5f0" />
-                <circle cx="238" cy="54" r="2.8" fill="#f7f5f0" />
-                <circle cx="272" cy="76" r="2.2" fill="#f7f5f0" />
-                <circle cx="158" cy="105" r="2" fill="#f7f5f0" />
-                <circle cx="222" cy="102" r="2.4" fill="#f7f5f0" />
-              </g>
-            </svg>
+          <div class="aspect-[4/3] max-w-sm mx-auto rounded-2xl overflow-hidden bg-stone-950 border border-stone-800/40 shadow-sm">
+            <video
+              id="video-historia"
+              src="historia.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Masa artesanal espolvoreada con harina en cámara lenta"
+              class="w-full h-full object-cover"
+            ></video>
           </div>
         </div>
 
