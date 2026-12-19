@@ -1293,7 +1293,17 @@ function configurarComentarios() {
 
   obs.observe(vid);
 })();
-// ===== Carrusel 3D de panes en portada (pegar al final de app.js) =====
+// ===== Carrusel 3D de panes en portada (reemplazar bloque anterior al final de app.js) =====
+function reanudarCarruselHero3D() {
+  const pista = document.querySelector(".hero-carrusel-pista");
+  if (!pista) return;
+  const activo = document.activeElement;
+  if (activo && activo.closest("#hero-tarjetas-3d")) {
+    activo.blur();
+  }
+  pista.style.animationPlayState = "running";
+}
+
 function renderizarCarruselHero3D() {
   const hero = document.querySelector(".hero");
   if (!hero) return;
@@ -1357,4 +1367,14 @@ function renderizarCarruselHero3D() {
       }
     });
   });
+}
+function cerrarVisor() {
+  const v = $("visor");
+  if (!v || !v.classList.contains("abierto")) return;
+  v.classList.remove("abierto");
+  v.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("sin-scroll");
+  visorActual = null;
+  if (focoVisor && focoVisor.focus) focoVisor.focus();
+  reanudarCarruselHero3D();
 }
