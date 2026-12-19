@@ -13,16 +13,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
 
-  <!-- Favicon SVG inline -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥐</text></svg>" />
 
-  <!-- Open Graph para compartir en WhatsApp / Facebook -->
   <meta property="og:title" content="Panadería La Espiga Dorada | Taller Abierto y Recolección" />
   <meta property="og:description" content="Proceso abierto, pan de masa madre y recolección por horario en Loma Linda, Puebla." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80&fm=webp" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -44,9 +41,8 @@
     }
   </script>
   <style>#intro{display:none}</style>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 
-  <!-- Datos Estructurados JSON-LD tipo Bakery -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -74,7 +70,6 @@
 </head>
 <body class="bg-[#f7f5f0] text-stone-900 dark:bg-stone-950 dark:text-stone-100 antialiased">
 
-  <!-- ANIMACIÓN DE ENTRADA (una vez por visita) -->
   <div id="intro" aria-hidden="true">
     <div class="intro-centro">
       <p class="intro-nombre">La Espiga Dorada</p>
@@ -83,28 +78,28 @@
     </div>
   </div>
 
-  <!-- Barra de Navegación -->
-  <header class="sticky top-0 z-40 bg-[#f7f5f0]/95 dark:bg-stone-950/95 backdrop-blur border-b border-stone-200 dark:border-stone-800">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="#inicio" class="flex items-center gap-2 font-semibold text-lg sm:text-xl tracking-tight text-stone-900 dark:text-stone-100">
-        <span class="sin-navidad" aria-hidden="true">🥐</span>
-        <span class="solo-navidad" aria-hidden="true">🎄</span>
-        <span>La Espiga Dorada</span>
-        <span class="chip-navidad">¡Felices fiestas!</span>
-      </a>
-
-      <!-- Indicador dinámico Abierto / Cerrado -->
-      <div id="estado-negocio" class="text-xs sm:text-sm font-semibold px-3 py-1 rounded-full bg-stone-200 dark:bg-stone-800" aria-live="polite">
-        Verificando horario...
+  <!-- Barra de Navegación compacta y estética -->
+  <header class="sticky top-0 z-40 bg-[#f7f5f0]/92 dark:bg-stone-950/92 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <a href="#inicio" class="flex items-center gap-2 font-semibold text-base sm:text-lg tracking-tight text-stone-900 dark:text-stone-100">
+          <span class="sin-navidad" aria-hidden="true">🥐</span>
+          <span class="solo-navidad" aria-hidden="true">🎄</span>
+          <span style="font-family:'Playfair Display',Georgia,serif;">La Espiga Dorada</span>
+          <span class="chip-navidad">¡Felices fiestas!</span>
+        </a>
+        <div id="estado-negocio" class="hidden sm:inline-flex text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-200/90 dark:bg-stone-800" aria-live="polite">
+          Verificando horario...
+        </div>
       </div>
 
-      <nav aria-label="Navegación principal" class="w-full sm:w-auto flex justify-around sm:gap-6 text-sm font-medium pt-2 sm:pt-0 border-t sm:border-0 border-stone-200 dark:border-stone-800">
+      <nav aria-label="Navegación principal" class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-300">
         <a href="#taller" class="hover:text-[#8c6a43] transition">Taller</a>
         <a href="#productos" class="hover:text-[#8c6a43] transition">Catálogo</a>
         <a href="#pickup" class="hover:text-[#8c6a43] transition">Recoger en barra</a>
         <a href="#pasteles" class="hover:text-[#8c6a43] transition">Pasteles</a>
-        <a href="#ubicacion" class="hover:text-[#8c6a43] transition">Ubicación</a>
-        <a href="#productos" id="nav-favs" class="hover:text-[#dc2626] transition" aria-label="Ver mis favoritos">♥ <span id="nav-favs-count">0</span></a>
+        <a href="#ubicacion" class="hidden md:inline hover:text-[#8c6a43] transition">Ubicación</a>
+        <a href="#productos" id="nav-favs" class="px-2.5 py-1 rounded-full bg-[#ebe6dc] dark:bg-stone-800 hover:text-[#dc2626] transition" aria-label="Ver mis favoritos">♥ <span id="nav-favs-count">0</span></a>
       </nav>
     </div>
   </header>
@@ -172,7 +167,7 @@
       </div>
     </section>
 
-    <!-- 2. TALLER ABIERTO -->
+    <!-- 2. TALLER ABIERTO (3D realista con taller3d.js) -->
     <section id="taller" class="max-w-6xl mx-auto px-4 py-14 border-t border-stone-200 dark:border-stone-800">
       <div class="max-w-2xl mb-10">
         <p class="text-xs uppercase tracking-[0.2em] text-stone-500 mb-2">Transparencia de cocina</p>
@@ -183,17 +178,12 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="card-editorial rounded-2xl p-6">
-          <div class="escena-wrap" data-escena="fermentacion" data-video="videos/masa.mp4" data-poster="videos/masa.jpg">
+          <div class="escena-wrap" data-escena="fermentacion">
             <svg class="escena" viewBox="0 0 240 160" role="img" aria-label="Masa creciendo lentamente dentro de un tazón">
               <rect width="240" height="160" fill="#e9dcc3"/>
               <rect y="126" width="240" height="34" fill="#c9b48f"/>
-              <g class="e-masa"><path d="M64 92C64 44 176 44 176 92Z" fill="#f8ecd0"/><path d="M84 72q10-8 22-4M128 64q12-4 22 6" stroke="#e8d3a6" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-              <circle class="e-burbuja b1" cx="98" cy="86" r="4" fill="#fff" opacity="0"/>
-              <circle class="e-burbuja b2" cx="124" cy="82" r="5" fill="#fff" opacity="0"/>
-              <circle class="e-burbuja b3" cx="150" cy="88" r="3.5" fill="#fff" opacity="0"/>
+              <g class="e-masa"><path d="M64 92C64 44 176 44 176 92Z" fill="#f8ecd0"/></g>
               <path d="M58 90H182C182 130 152 144 120 144C88 144 58 130 58 90Z" fill="#8c6a43"/>
-              <path d="M58 90H182" stroke="#6e5233" stroke-width="5" stroke-linecap="round"/>
-              <path d="M74 106q12 22 34 28" stroke="#a98458" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
             </svg>
           </div>
           <p class="text-xs uppercase tracking-widest text-[#8c6a43] font-semibold mb-1">01 · Fermentación</p>
@@ -204,16 +194,11 @@
         </div>
 
         <div class="card-editorial rounded-2xl p-6">
-          <div class="escena-wrap" data-escena="amasado" data-video="videos/formado.mp4">
-            <svg class="escena" viewBox="0 0 240 160" role="img" aria-label="Manos amasando y aplastando la masa sobre la mesa">
+          <div class="escena-wrap" data-escena="amasado">
+            <svg class="escena" viewBox="0 0 240 160" role="img" aria-label="Masa laminándose con rodillo sobre mesa de madera">
               <rect width="240" height="160" fill="#e9dcc3"/>
               <rect y="118" width="240" height="42" fill="#a07a4f"/>
-              <rect y="118" width="240" height="5" fill="#845f37"/>
-              <g class="e-polvo p1"><circle cx="92" cy="112" r="3" fill="#fff"/><circle cx="100" cy="108" r="2" fill="#fff"/></g>
-              <g class="e-polvo p2"><circle cx="146" cy="110" r="3" fill="#fff"/><circle cx="154" cy="114" r="2" fill="#fff"/></g>
               <ellipse class="e-aplastar" cx="120" cy="108" rx="30" ry="22" fill="#f8ecd0"/>
-              <g transform="translate(82 72) rotate(35)"><g class="e-mano"><rect x="-52" y="-10" width="34" height="20" fill="#6e5233"/><rect x="-22" y="-10" width="52" height="20" rx="10" fill="#e2b88f"/><ellipse cx="14" cy="-9" rx="12" ry="5" fill="#d9a87c"/></g></g>
-              <g transform="translate(158 72) rotate(145)"><g class="e-mano"><rect x="-52" y="-10" width="34" height="20" fill="#6e5233"/><rect x="-22" y="-10" width="52" height="20" rx="10" fill="#e2b88f"/><ellipse cx="14" cy="-9" rx="12" ry="5" fill="#d9a87c"/></g></g>
             </svg>
           </div>
           <p class="text-xs uppercase tracking-widest text-[#8c6a43] font-semibold mb-1">02 · Mesa a la vista</p>
@@ -224,23 +209,10 @@
         </div>
 
         <div class="card-editorial rounded-2xl p-6">
-          <div class="escena-wrap" data-escena="horno" data-video="videos/horneado.mp4">
+          <div class="escena-wrap" data-escena="horno">
             <svg class="escena" viewBox="0 0 240 160" role="img" aria-label="Charola de pan recién salido del horno, con vapor">
-              <defs><linearGradient id="brasa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#c2410c"/></linearGradient></defs>
               <rect width="240" height="160" fill="#e9dcc3"/>
-              <rect y="134" width="240" height="26" fill="#c9b48f"/>
               <rect x="12" y="24" width="130" height="112" rx="10" fill="#3b312a"/>
-              <rect x="22" y="36" width="110" height="72" rx="6" fill="url(#brasa)"/>
-              <rect class="e-brillo" x="22" y="36" width="110" height="72" rx="6" fill="#fff3c4"/>
-              <circle cx="40" cy="122" r="5" fill="#d6c7ae"/><circle cx="62" cy="122" r="5" fill="#d6c7ae"/><rect x="88" y="119" width="36" height="6" rx="3" fill="#d6c7ae"/>
-              <g class="e-bandeja">
-                <path class="e-vapor v1" d="M52 74c-7-9 7-14 0-24" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <path class="e-vapor v2" d="M84 70c-7-9 7-14 0-24" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <path class="e-vapor v3" d="M116 74c-7-9 7-14 0-24" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <g fill="#c8832f"><ellipse cx="52" cy="90" rx="17" ry="11"/><ellipse cx="84" cy="90" rx="17" ry="11"/><ellipse cx="116" cy="90" rx="17" ry="11"/></g>
-                <g stroke="#f0c27a" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M44 84l8 12M52 82l8 12"/><path d="M76 84l8 12M84 82l8 12"/><path d="M108 84l8 12M116 82l8 12"/></g>
-                <rect x="28" y="99" width="116" height="7" rx="3.5" fill="#8a8f98"/>
-              </g>
             </svg>
             <span class="e-etiqueta">¡Recién salido!</span>
           </div>
@@ -269,9 +241,7 @@
         <button type="button" id="favs-agregar" class="chip-filtro hidden">Apartar todos mis favoritos</button>
       </div>
 
-      <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Se llena dinámicamente con JS desde productos.json -->
-      </div>
+      <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
     <!-- 4. RECOGER EN BARRA -->
@@ -292,13 +262,11 @@
         <div class="grid sm:grid-cols-2 gap-4 mb-6">
           <div>
             <label for="fecha-pickup" class="block text-sm font-medium mb-1">Día para pasar</label>
-            <input type="date" id="fecha-pickup"
-              class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2" />
+            <input type="date" id="fecha-pickup" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2" />
           </div>
           <div>
             <label for="hora-pickup" class="block text-sm font-medium mb-1">Horario para pasar</label>
-            <select id="hora-pickup"
-              class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2"></select>
+            <select id="hora-pickup" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2"></select>
           </div>
         </div>
 
@@ -320,14 +288,11 @@
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label for="cliente-nombre" class="block text-sm font-semibold mb-1">Tu Nombre *</label>
-              <input type="text" id="cliente-nombre" required placeholder="Ej. María López"
-                class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2" />
+              <input type="text" id="cliente-nombre" required placeholder="Ej. María López" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2" />
             </div>
-
             <div>
               <label for="fecha-entrega" class="block text-sm font-semibold mb-1">Fecha y Hora de Entrega *</label>
-              <input type="datetime-local" id="fecha-entrega" required
-                class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2" />
+              <input type="datetime-local" id="fecha-entrega" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2" />
               <p class="text-xs text-stone-500 mt-1">Mínimo <strong>2 días de anticipación</strong>.</p>
             </div>
           </div>
@@ -335,8 +300,7 @@
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
               <label for="pastel-sabor" class="block text-sm font-semibold mb-1">Sabor del Pastel *</label>
-              <select id="pastel-sabor" required
-                class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2">
+              <select id="pastel-sabor" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2">
                 <option value="">Selecciona un sabor...</option>
                 <option value="Tres Leches Clásico ($320 - $580)">Tres Leches Clásico</option>
                 <option value="Chocolate Belga ($350 - $620)">Chocolate Belga</option>
@@ -344,11 +308,9 @@
                 <option value="Fresa con Crema ($330 - $590)">Fresa con Crema</option>
               </select>
             </div>
-
             <div>
               <label for="pastel-tamano" class="block text-sm font-semibold mb-1">Tamaño / Porciones *</label>
-              <select id="pastel-tamano" required
-                class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2">
+              <select id="pastel-tamano" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2">
                 <option value="">Selecciona un tamaño...</option>
                 <option value="Chico (10 personas)">Chico (10 personas)</option>
                 <option value="Mediano (20 personas)">Mediano (20 personas)</option>
@@ -359,29 +321,27 @@
 
           <div>
             <label for="pastel-notas" class="block text-sm font-semibold mb-1">Notas o dedicatoria (Opcional)</label>
-            <textarea id="pastel-notas" rows="2" placeholder="Ej. Que diga 'Feliz Cumpleaños Abuela', sin nuez..."
-              class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2"></textarea>
+            <textarea id="pastel-notas" rows="2" placeholder="Ej. Que diga 'Feliz Cumpleaños Abuela', sin nuez..." class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2"></textarea>
           </div>
 
           <div id="form-error" role="alert" class="hidden p-3 rounded-lg bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200 text-sm font-medium"></div>
 
-          <button type="submit"
-            class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-3 px-6 rounded-xl transition flex items-center justify-center gap-2">
+          <button type="submit" class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-3 px-6 rounded-xl transition flex items-center justify-center gap-2">
             <span>Enviar Pedido por WhatsApp</span>
           </button>
         </form>
       </div>
     </section>
 
-    <!-- 6. NOSOTROS -->
+    <!-- 6. NOSOTROS (sin persona) -->
     <section id="nosotros" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 md:gap-16 items-center reveal">
       <div>
         <img
           class="historia-foto"
-          src="img/historia.jpg"
-          alt="Panadero de La Espiga Dorada sosteniendo una charola de pan recién horneado"
+          src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=1000&q=80&fm=webp"
+          alt="Hogazas de pan artesanal recién horneadas sobre mesa de madera"
           width="800" height="1000" loading="lazy" referrerpolicy="no-referrer"
-          onerror="if(!this.dataset.f){this.dataset.f='1';this.src='https://images.pexels.com/photos/20063225/pexels-photo-20063225.jpeg?auto=compress&cs=tinysrgb&w=1000'}else{this.onerror=null;this.style.visibility='hidden'}"
+          onerror="if(!this.dataset.f){this.dataset.f='1';this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80&fm=webp'}else{this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%221000%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23ebe6dc%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%234a3723%22 font-family=%22sans-serif%22 font-size=%2228%22>La Espiga Dorada · 15 años</text></svg>';}"
         />
       </div>
       <div>
@@ -401,11 +361,14 @@
       </div>
     </section>
 
-    <!-- COMENTARIOS -->
-    <section id="comentarios" class="bg-[#ebe6dc]/60 dark:bg-stone-900/60 py-16 px-4 reveal">
-      <div class="max-w-3xl mx-auto text-center">
-        <p class="text-xs uppercase tracking-[0.2em] text-[#8c6a43] font-semibold mb-3">Opiniones</p>
-        <h2 class="text-3xl sm:text-4xl text-stone-900 dark:text-white">Lo que dicen <span class="font-semibold">de nosotros</span></h2>
+    <!-- COMENTARIOS (se publican ahí mismo en la página) -->
+    <section id="comentarios" class="bg-[#ebe6dc]/60 dark:bg-stone-900/60 py-14 px-4 reveal">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#8c6a43] font-semibold mb-2">Opiniones</p>
+          <h2 class="text-2xl sm:text-3xl text-stone-900 dark:text-white">Lo que dicen <span class="font-semibold">de nosotros</span></h2>
+        </div>
+
         <div id="resena" class="resena" aria-live="polite">
           <div class="resena-comilla" aria-hidden="true">“</div>
           <blockquote id="resena-texto"></blockquote>
@@ -414,12 +377,39 @@
             <div><p id="resena-nombre" class="font-semibold"></p><p id="resena-estrellas" class="estrellas"></p></div>
           </div>
         </div>
+
         <div class="flex items-center justify-center gap-3 mb-8">
           <button type="button" id="resena-prev" class="nav-res" aria-label="Comentario anterior">←</button>
           <div id="resena-puntos" class="puntos"></div>
           <button type="button" id="resena-sig" class="nav-res" aria-label="Comentario siguiente">→</button>
         </div>
-        <a id="resena-wa" href="#" target="_blank" rel="noopener noreferrer" class="chip-filtro inline-block">Deja tu comentario por WhatsApp</a>
+
+        <form id="form-comentario" class="card-editorial rounded-2xl p-5 sm:p-6 space-y-3 text-left" novalidate>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-semibold text-base text-stone-900 dark:text-white">Escribe tu comentario aquí</h3>
+            <span class="text-xs text-stone-500">Se guarda en tu navegador</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="comentario-nombre" class="block text-xs font-semibold mb-1">Nombre *</label>
+              <input type="text" id="comentario-nombre" required placeholder="Ej. Sofía M." class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="comentario-estrellas" class="block text-xs font-semibold mb-1">Calificación</label>
+              <select id="comentario-estrellas" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2 text-sm">
+                <option value="5">★★★★★ (5 estrellas)</option>
+                <option value="4">★★★★☆ (4 estrellas)</option>
+                <option value="3">★★★☆☆ (3 estrellas)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="comentario-texto" class="block text-xs font-semibold mb-1">Tu opinión *</label>
+            <textarea id="comentario-texto" rows="2" required placeholder="Cuéntanos qué pan o pastel te gustó más..." class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2 text-sm"></textarea>
+          </div>
+          <p id="comentario-error" class="hidden text-xs font-medium text-red-700 dark:text-red-300"></p>
+          <button type="submit" class="btn-minimal text-sm font-semibold px-5 py-2.5 rounded-xl">Publicar comentario</button>
+        </form>
       </div>
     </section>
 
@@ -428,9 +418,7 @@
       <div class="grid md:grid-cols-2 gap-8">
         <div>
           <h2 class="text-2xl font-light text-stone-900 dark:text-white mb-4">Horarios de <span class="font-semibold">Atención</span></h2>
-          <ul id="lista-horarios" class="divide-y divide-stone-200 dark:divide-stone-800 card-editorial rounded-xl p-4">
-            <!-- Se llena dinámicamente desde productos.json -->
-          </ul>
+          <ul id="lista-horarios" class="divide-y divide-stone-200 dark:divide-stone-800 card-editorial rounded-xl p-4"></ul>
           <p id="texto-direccion" class="mt-4 font-medium text-stone-700 dark:text-stone-300"></p>
         </div>
 
@@ -440,19 +428,15 @@
             <iframe
               title="Mapa de ubicación de Panadería La Espiga Dorada"
               src="https://maps.google.com/maps?q=Calle%2071%20Ote.%201413%2C%20Loma%20Linda%2C%20Puebla&t=&z=16&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="100%"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
+              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
             </iframe>
           </div>
         </div>
       </div>
     </section>
+
     <!-- CIERRE -->
-    <section class="max-w-6xl mx-auto px-4 pb-14 reveal">
+    <section class="max-w-6xl mx-auto px-4 pb-12 reveal">
       <div class="cta-final">
         <h2 class="text-3xl sm:text-4xl">Tu pan de la semana, <span class="font-semibold">sin pensarlo</span></h2>
         <p class="text-stone-300 mt-3 mb-7 max-w-xl mx-auto">Aparta hoy para pasar sin filas, o escríbenos para pedidos semanales y mesas de eventos.</p>
@@ -464,24 +448,44 @@
     </section>
   </main>
 
-  <!-- 8. PIE DE PÁGINA -->
-  <footer class="bg-stone-950 text-stone-300 py-8 px-4 mt-8 border-t border-stone-800">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
-      <p>© 2026 Panadería La Espiga Dorada. Todos los derechos reservados.</p>
-      <div class="flex gap-5">
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 underline">Facebook</a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 underline">Instagram</a>
-        <a id="footer-wa" href="https://wa.me/527979760526?text=Hola%20Panader%C3%ADa%20La%20Espiga%20Dorada%2C%20me%20gustar%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 underline">WhatsApp</a>
+  <!-- 8. PIE DE PÁGINA MEJORADO -->
+  <footer class="bg-[#1c1611] text-stone-300 pt-12 pb-8 px-4 mt-8 border-t border-stone-800">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 pb-8 border-b border-stone-800/90 text-sm">
+      <div>
+        <p class="text-white font-semibold text-base mb-2" style="font-family:'Playfair Display',Georgia,serif;">🥐 La Espiga Dorada</p>
+        <p class="text-stone-400">Taller abierto de panadería artesanal, masa madre de 36 h y pasteles por encargo.</p>
+        <p class="text-stone-400 mt-2">Calle 71 Ote. 1413, Loma Linda, Puebla</p>
       </div>
+      <div>
+        <p class="text-white font-semibold mb-2">Explorar</p>
+        <ul class="space-y-1.5 text-stone-400">
+          <li><a href="#taller" class="hover:text-amber-300 transition">Taller abierto</a></li>
+          <li><a href="#productos" class="hover:text-amber-300 transition">Catálogo</a></li>
+          <li><a href="#pickup" class="hover:text-amber-300 transition">Recoger en barra</a></li>
+          <li><a href="#pasteles" class="hover:text-amber-300 transition">Pasteles por encargo</a></li>
+          <li><a href="#comentarios" class="hover:text-amber-300 transition">Comentarios</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-2">Contacto directo</p>
+        <p class="text-stone-400 mb-3">Tel / WhatsApp: +52 797 976 0526</p>
+        <div class="flex flex-wrap gap-4">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 underline">Facebook</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 underline">Instagram</a>
+          <a id="footer-wa" href="https://wa.me/527979760526?text=Hola%20Panader%C3%ADa%20La%20Espiga%20Dorada%2C%20me%20gustar%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 underline">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
+      <p>© 2026 Panadería La Espiga Dorada. Todos los derechos reservados.</p>
+      <p>Horneado diario en Puebla</p>
     </div>
   </footer>
 
-  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
   <a
     id="btn-whatsapp-flotante"
     href="https://wa.me/527979760526?text=Hola%20Panader%C3%ADa%20La%20Espiga%20Dorada%2C%20me%20gustar%C3%ADa%20hacer%20una%20consulta."
-    target="_blank"
-    rel="noopener noreferrer"
+    target="_blank" rel="noopener noreferrer"
     aria-label="Chatear por WhatsApp con Panadería La Espiga Dorada"
     class="whatsapp-float fixed bottom-5 right-5 z-50 bg-green-700 hover:bg-green-800 text-white font-semibold px-4 py-3 rounded-full shadow-lg flex items-center gap-2 transition"
   >
@@ -489,7 +493,6 @@
     <span>WhatsApp</span>
   </a>
 
-  <!-- VISOR DE PRODUCTO (zoom) -->
   <div id="visor" class="visor" role="dialog" aria-modal="true" aria-labelledby="visor-nombre" aria-hidden="true">
     <div class="visor-fondo" id="visor-fondo"></div>
     <div class="visor-caja">
@@ -509,7 +512,6 @@
     </div>
   </div>
 
-  <!-- CARRITO: botón flotante + panel lateral -->
   <button type="button" id="btn-carrito" class="carrito-fab" aria-label="Abrir mi pedido" aria-haspopup="dialog">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
     <span id="carrito-total-fab">Mi pedido</span>
@@ -529,7 +531,7 @@
   </aside>
   <div id="toast-carrito" class="toast-carrito" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=3"></script>
-  <script src="taller3d.js?v=3" defer></script>
+  <script src="app.js?v=4"></script>
+  <script src="taller3d.js?v=4" defer></script>
 </body>
 </html>
