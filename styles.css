@@ -750,3 +750,20 @@ html.reveal-on .reveal.visible { opacity: 1; transform: none; }
     display: none;
   }
 }
+/* ===== Ocultar WhatsApp flotante cuando se abre el pedido o el visor ===== */
+body.pedido-abierto #btn-whatsapp-flotante,
+body.sin-scroll #btn-whatsapp-flotante,
+#carrito-drawer.abierto ~ #btn-whatsapp-flotante {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.92);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@media (max-width: 640px) {
+  #btn-whatsapp-flotante {
+    bottom: 5.25rem;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.85rem;
+  }
+}
