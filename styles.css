@@ -544,86 +544,101 @@ html.reveal-on .reveal.visible { opacity: 1; transform: none; }
   .carrito-drawer, .carrito-overlay, .foto-img, .visor-foto img, .resena { transition: none; }
   html.reveal-on .reveal { opacity: 1; transform: none; transition: none; }
 }
-/* ===== Carrusel 3D de panes en portada (pegar al final de styles.css) ===== */
+/* ===== Carrusel 3D de panes en portada (reemplazar bloque anterior) ===== */
+.hero {
+  background:
+    radial-gradient(circle at 76% 48%, rgba(217, 164, 65, 0.34) 0%, rgba(140, 106, 67, 0.16) 36%, transparent 68%),
+    linear-gradient(125deg, #1b130d 0%, #332215 48%, #593b22 100%);
+}
+
 .hero-tarjetas-3d {
   position: absolute;
   inset: 0 0 0 auto;
-  width: min(56%, 640px);
+  width: min(58%, 680px);
   z-index: -1;
-  pointer-events: auto;
   display: flex;
   align-items: center;
   overflow: hidden;
-  perspective: 1200px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 92%, transparent 100%);
+  perspective: 1100px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 92%, transparent 100%);
 }
 
 .hero-carrusel-pista {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
-  padding-inline: 1.5rem;
+  gap: 1.1rem;
+  padding-inline: 1.25rem;
   width: max-content;
   transform-style: preserve-3d;
-  animation: desfilarPanes3D 26s linear infinite;
+  animation: desfilarPanes3D 22s linear infinite;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
-.hero-tarjetas-3d:hover .hero-carrusel-pista,
-.hero-tarjetas-3d:focus-within .hero-carrusel-pista {
-  animation-play-state: paused;
+@media (hover: hover) {
+  .hero-tarjetas-3d:hover .hero-carrusel-pista {
+    animation-play-state: paused;
+  }
 }
 
 .tarjeta-pan-3d {
-  flex: 0 0 clamp(148px, 16vw, 196px);
+  flex: 0 0 clamp(150px, 16.5vw, 198px);
   aspect-ratio: 2 / 3;
-  border-radius: 1.05rem;
+  border-radius: 1.1rem;
   overflow: hidden;
   position: relative;
-  background: #f7f5f0;
+  background: #fdfaf5;
   color: #1c1917;
-  border: 1px solid rgba(247, 245, 240, 0.45);
-  box-shadow: 0 22px 42px rgba(12, 8, 5, 0.48);
-  transform-style: preserve-3d;
-  transform: rotateY(-18deg) rotateX(4deg) translateZ(0);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
-  animation: flotarTarjeta 4.6s ease-in-out var(--delay, 0s) infinite;
+  border: 1px solid rgba(241, 217, 168, 0.55);
+  box-shadow: 0 20px 38px rgba(10, 6, 3, 0.45);
   cursor: pointer;
+  transform: translate3d(0, 0, 0) rotateY(-14deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  animation: flotarTarjeta3D 4.2s ease-in-out var(--delay, 0s) infinite;
+  will-change: transform;
 }
 
 .tarjeta-pan-3d:nth-child(even) {
-  transform: rotateY(14deg) rotateX(-3deg) translateY(-10px);
+  --rot: 12deg;
+  --yBase: -8px;
 }
 
-.tarjeta-pan-3d:hover,
-.tarjeta-pan-3d:focus-visible {
-  transform: rotateY(0deg) rotateX(0deg) translateY(-14px) scale(1.06);
-  box-shadow: 0 28px 54px rgba(12, 8, 5, 0.65);
-  z-index: 5;
+.tarjeta-pan-3d:nth-child(odd) {
+  --rot: -14deg;
+  --yBase: 8px;
+}
+
+@media (hover: hover) {
+  .tarjeta-pan-3d:hover {
+    animation-play-state: paused;
+    transform: translate3d(0, -14px, 40px) rotateY(0deg) scale(1.05);
+    box-shadow: 0 28px 52px rgba(217, 164, 65, 0.35), 0 18px 34px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+  }
 }
 
 .tarjeta-pan-3d img {
   width: 100%;
-  height: 68%;
+  height: 67%;
   object-fit: cover;
   display: block;
 }
 
 .tarjeta-pan-3d__cuerpo {
-  height: 32%;
-  padding: 0.65rem 0.75rem;
+  height: 33%;
+  padding: 0.65rem 0.78rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: linear-gradient(180deg, #faf7f2 0%, #efe8da 100%);
+  background: linear-gradient(180deg, #fffdf9 0%, #f1e6d2 100%);
 }
 
 .tarjeta-pan-3d__cat {
   font-size: 0.62rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #8c6a43;
+  color: #9a6b35;
   font-weight: 700;
 }
 
@@ -642,24 +657,28 @@ html.reveal-on .reveal.visible { opacity: 1; transform: none; }
 }
 
 @keyframes desfilarPanes3D {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
-@keyframes flotarTarjeta {
-  0%, 100% { margin-top: 0; }
-  50% { margin-top: -10px; }
+@keyframes flotarTarjeta3D {
+  0%, 100% {
+    transform: translate3d(0, var(--yBase, 0px), 0) rotateY(var(--rot, -12deg));
+  }
+  50% {
+    transform: translate3d(0, calc(var(--yBase, 0px) - 10px), 16px) rotateY(calc(var(--rot, -12deg) * 0.5));
+  }
 }
 
 @media (max-width: 768px) {
   .hero-tarjetas-3d {
     width: 100%;
-    height: 54%;
+    height: 56%;
     top: 0;
     bottom: auto;
-    opacity: 0.42;
-    -webkit-mask-image: linear-gradient(180deg, #000 15%, transparent 95%);
-    mask-image: linear-gradient(180deg, #000 15%, transparent 95%);
+    opacity: 0.58;
+    -webkit-mask-image: linear-gradient(180deg, #000 18%, transparent 96%);
+    mask-image: linear-gradient(180deg, #000 18%, transparent 96%);
   }
 }
 
