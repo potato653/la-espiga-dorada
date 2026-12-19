@@ -1019,6 +1019,7 @@ function cerrarVisor() {
   document.body.classList.remove("sin-scroll");
   visorActual = null;
   if (focoVisor && focoVisor.focus) focoVisor.focus();
+  reanudarCarruselHero3D();
 }
 
 function configurarFavoritosYVisor() {
@@ -1367,14 +1368,4 @@ function renderizarCarruselHero3D() {
       }
     });
   });
-}
-function cerrarVisor() {
-  const v = $("visor");
-  if (!v || !v.classList.contains("abierto")) return;
-  v.classList.remove("abierto");
-  v.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("sin-scroll");
-  visorActual = null;
-  if (focoVisor && focoVisor.focus) focoVisor.focus();
-  reanudarCarruselHero3D();
 }
