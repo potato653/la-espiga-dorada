@@ -104,6 +104,7 @@ async function cargarDatos() {
 
     renderizarProductos(productosVisibles());
     renderizarDestacados();
+    renderizarCarruselHero3D();
     actualizarFavsUI();
 
     const horariosActivos = datosNegocio.horarios || HORARIOS_DEFAULT;
