@@ -329,3 +329,4 @@ html.reveal-on .reveal.visible { opacity: 1; transform: none; }
   html.reveal-on .reveal { opacity: 1; transform: none; transition: none; }
   .resena { transition: none; }
 }
+.resena { padding: 1.5rem 1.4rem; margin: 1.25rem 0 1rem; min-height: 11.5rem; }
