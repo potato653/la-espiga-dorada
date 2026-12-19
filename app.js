@@ -748,6 +748,7 @@ function actualizarCarritoUI() {
 
 function abrirCarrito() {
   ultimoFocoCarrito = document.activeElement;
+  document.body.classList.add("pedido-abierto");
   $("carrito-overlay").classList.add("abierto");
   $("carrito-drawer").classList.add("abierto");
   $("carrito-drawer").setAttribute("aria-hidden", "false");
@@ -755,6 +756,7 @@ function abrirCarrito() {
 }
 
 function cerrarCarrito() {
+  document.body.classList.remove("pedido-abierto");
   $("carrito-overlay").classList.remove("abierto");
   $("carrito-drawer").classList.remove("abierto");
   $("carrito-drawer").setAttribute("aria-hidden", "true");
