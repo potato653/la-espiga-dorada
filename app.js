@@ -1202,37 +1202,29 @@ function configurarComentarios() {
   }
 }
 
-// 19. Aparición suave de las secciones al hacer scroll
-function activarReveal() {
-  const els = document.querySelectorAll(".reveal");
-  const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!("IntersectionObserver" in window) || reducido) { els.forEach((e) => e.classList.add("visible")); return; }
-  document.documentElement.classList.add("reveal-on");
-  const io = new IntersectionObserver((en) => en.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
-  }), { threshold: 0.12 });
-  els.forEach((e) => io.observe(e));
-}
-(function activarHistoriaAlScroll() {
-  const caja = document.getElementById("historia-escena");
-  if (!caja) return;
+(function activarVideoHistoriaAuto() {
+  const vid = document.getElementById("video-historia");
+  if (!vid) return;
+
+  const intentarPlay = () => {
+    const p = vid.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  };
 
   if (!("IntersectionObserver" in window)) {
-    caja.classList.add("activa");
+    intentarPlay();
     return;
   }
 
   const obs = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          caja.classList.add("activa");
-          obs.disconnect();
-        }
+        if (entry.isIntersecting) intentarPlay();
+        else vid.pause();
       });
     },
     { threshold: 0.25 }
   );
 
-  obs.observe(caja);
+  obs.observe(vid);
 })();
