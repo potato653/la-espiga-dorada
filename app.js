@@ -5,6 +5,16 @@ let favoritos = new Set();
 let filtroFavs = false;
 let slotsRecoleccion = [];
 
+const COSTO_ENVIO_PASTEL = 45;
+const COSTO_ENVIO_PICKUP = 45;
+
+const PRECIOS_PASTEL = {
+  "tres-leches": { label: "Tres Leches Clásico", chico: 320, mediano: 460, grande: 580 },
+  "chocolate-belga": { label: "Chocolate Belga", chico: 350, mediano: 495, grande: 620 },
+  "zanahoria-nuez": { label: "Zanahoria con Nueces", chico: 340, mediano: 480, grande: 600 },
+  "fresa-crema": { label: "Fresa con Crema", chico: 330, mediano: 470, grande: 590 }
+};
+
 const HORARIOS_DEFAULT = {
   "1": { "dia": "Lunes", "abierto": true, "apertura": "07:00", "cierre": "21:00" },
   "2": { "dia": "Martes", "abierto": true, "apertura": "07:00", "cierre": "21:00" },
@@ -35,6 +45,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   configurarComentarios();
   configurarFechaMinima();
   configurarFechaRecoleccionMinima();
+  configurarCotizadorPasteles();
+  configurarEntregaPastel();
   configurarFormulario();
   configurarPedidoBarra();
   renderizarCarritoPedido();
@@ -245,7 +257,7 @@ function mostrarCerrado(elemento, texto) {
   elemento.className = "text-xs sm:text-sm font-semibold px-3 py-1 rounded-full bg-red-100 text-red-900 dark:bg-red-900/50 dark:text-red-200";
 }
 
-// 5. Configurar atributo min en el input de fecha (+48 horas / 2 días)
+// 5. Configurar fecha mínima (+48 horas / 2 días) para pasteles
 function configurarFechaMinima() {
   const inputFecha = document.getElementById("fecha-entrega");
   if (!inputFecha) return;
@@ -257,7 +269,7 @@ function configurarFechaMinima() {
   inputFecha.min = localISO;
 }
 
-// 5b. Configurar fecha mínima para recoger en barra (hoy)
+// 5b. Configurar fecha mínima para recoger/envío (hoy)
 function configurarFechaRecoleccionMinima() {
   const inputRecoleccion = document.getElementById("fecha-pickup");
   if (!inputRecoleccion) return;
@@ -267,6 +279,86 @@ function configurarFechaRecoleccionMinima() {
     .toISOString()
     .slice(0, 10);
   inputRecoleccion.min = hoyISO;
+}
+
+// 5c. Cotizador y tipo de entrega de pasteles
+function obtenerTipoEntregaPastel() {
+  const marcado = document.querySelector('input[name="tipo-entrega-pastel"]:checked');
+  return marcado?.value === "domicilio" ? "domicilio" : "tienda";
+}
+
+function calcularCotizacionPastel() {
+  const sabor = document.getElementById("pastel-sabor")?.value || "";
+  const tamano = document.getElementById("pastel-tamano")?.value || "";
+  const tipoEntrega = obtenerTipoEntregaPastel();
+  const precioEl = document.getElementById("cotizacion-precio");
+  const detalleEl = document.getElementById("cotizacion-detalle");
+  if (!precioEl || !detalleEl) return null;
+
+  const infoSabor = PRECIOS_PASTEL[sabor];
+  if (!infoSabor || !infoSabor[tamano]) {
+    precioEl.textContent = "Selecciona sabor y tamaño";
+    detalleEl.textContent = `Recoger en tienda: $0 · Envío a domicilio: +$${COSTO_ENVIO_PASTEL} MXN.`;
+    return null;
+  }
+
+  const base = infoSabor[tamano];
+  const envio = tipoEntrega === "domicilio" ? COSTO_ENVIO_PASTEL : 0;
+  const total = base + envio;
+  const etiquetasTam = {
+    chico: "Chico (10 personas)",
+    mediano: "Mediano (20 personas)",
+    grande: "Grande (30 personas)"
+  };
+  const etiquetaEntrega = tipoEntrega === "domicilio" ? `Envío a domicilio (+$${envio})` : "Recoger en tienda";
+
+  precioEl.textContent = `$${total} MXN`;
+  detalleEl.textContent = `${infoSabor.label} · ${etiquetasTam[tamano]} · ${etiquetaEntrega}`;
+  return { base, envio, total, tipoEntrega, labelSabor: infoSabor.label, labelTamano: etiquetasTam[tamano] };
+}
+
+function configurarCotizadorPasteles() {
+  document.getElementById("pastel-sabor")?.addEventListener("change", calcularCotizacionPastel);
+  document.getElementById("pastel-tamano")?.addEventListener("change", calcularCotizacionPastel);
+
+  document.querySelectorAll("[data-elegir-sabor]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sel = document.getElementById("pastel-sabor");
+      if (sel) sel.value = btn.getAttribute("data-elegir-sabor") || "";
+      calcularCotizacionPastel();
+      document.getElementById("form-pastel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+
+  document.getElementById("btn-cotizar-pastel")?.addEventListener("click", () => {
+    const err = document.getElementById("form-error");
+    const cot = calcularCotizacionPastel();
+    if (!cot) {
+      if (err) {
+        err.textContent = "Elige primero un sabor y un tamaño para cotizar el precio.";
+        err.classList.remove("hidden");
+      }
+      return;
+    }
+    if (err) err.classList.add("hidden");
+    mostrarToast(`Cotización: ${cot.labelSabor} (${cot.labelTamano}) → $${cot.total} MXN`);
+  });
+
+  calcularCotizacionPastel();
+}
+
+function configurarEntregaPastel() {
+  const campoDir = document.getElementById("campo-direccion-pastel");
+  const radios = document.querySelectorAll('input[name="tipo-entrega-pastel"]');
+
+  const sync = () => {
+    const esDomicilio = obtenerTipoEntregaPastel() === "domicilio";
+    campoDir?.classList.toggle("hidden", !esDomicilio);
+    calcularCotizacionPastel();
+  };
+
+  radios.forEach((r) => r.addEventListener("change", sync));
+  sync();
 }
 
 // 6. Validar formulario de pasteles y abrir WhatsApp
@@ -284,9 +376,16 @@ function configurarFormulario() {
     const sabor = document.getElementById("pastel-sabor")?.value || "";
     const tamano = document.getElementById("pastel-tamano")?.value || "";
     const notas = document.getElementById("pastel-notas")?.value.trim() || "";
+    const cot = calcularCotizacionPastel();
+    const direccion = document.getElementById("direccion-entrega-pastel")?.value.trim() || "";
 
     if (!nombre || !fechaStr || !sabor || !tamano) {
       mostrarError("Por favor completa todos los campos obligatorios (*).");
+      return;
+    }
+
+    if (cot?.tipoEntrega === "domicilio" && !direccion) {
+      mostrarError("Escribe la dirección para el envío a domicilio.");
       return;
     }
 
@@ -307,9 +406,12 @@ function configurarFormulario() {
     const mensaje = [
       "Hola *Panadería La Espiga Dorada*, quiero encargar un pastel:",
       `• *Nombre:* ${nombre}`,
-      `• *Entrega:* ${fechaFormateada}`,
-      `• *Sabor:* ${sabor}`,
-      `• *Tamaño:* ${tamano}`,
+      `• *Fecha:* ${fechaFormateada}`,
+      `• *Sabor:* ${cot ? cot.labelSabor : sabor}`,
+      `• *Tamaño:* ${cot ? cot.labelTamano : tamano}`,
+      cot ? `• *Entrega:* ${cot.tipoEntrega === "domicilio" ? `Envío a domicilio (+$${cot.envio} MXN)` : "Recoger en tienda ($0)"}` : null,
+      cot?.tipoEntrega === "domicilio" ? `• *Dirección:* ${direccion}` : null,
+      cot ? `• *Total estimado:* $${cot.total} MXN` : null,
       notas ? `• *Notas:* ${notas}` : null
     ].filter(Boolean).join("\n");
 
@@ -325,7 +427,12 @@ function configurarFormulario() {
   }
 }
 
-// 7. Carrito y confirmación para recoger en barra
+// 7. Carrito y confirmación (recoger en tienda o envío a domicilio)
+function obtenerTipoEntregaPickup() {
+  const marcado = document.querySelector('input[name="tipo-entrega-pickup"]:checked');
+  return marcado?.value === "domicilio" ? "domicilio" : "tienda";
+}
+
 function agregarAlCarritoPedido(producto, origen) {
   const existente = carritoPedido.find((item) => Number(item.id) === Number(producto.id));
   if (existente) {
@@ -355,7 +462,10 @@ function renderizarCarritoPedido() {
     return;
   }
 
-  const total = carritoPedido.reduce((sum, item) => sum + (Number(item.precio) || 0) * item.cantidad, 0);
+  const subtotal = carritoPedido.reduce((sum, item) => sum + (Number(item.precio) || 0) * item.cantidad, 0);
+  const esDomicilio = obtenerTipoEntregaPickup() === "domicilio";
+  const envio = esDomicilio ? COSTO_ENVIO_PICKUP : 0;
+  const total = subtotal + envio;
 
   contenedor.innerHTML = `
     <ul class="divide-y divide-stone-100 dark:divide-stone-700 mb-4">
@@ -376,9 +486,19 @@ function renderizarCarritoPedido() {
         `;
       }).join("")}
     </ul>
-    <div class="flex justify-between font-semibold text-base border-t border-stone-200 dark:border-stone-700 pt-3">
-      <span>Total estimado</span>
-      <span>$${total} MXN</span>
+    <div class="space-y-1 text-sm border-t border-stone-200 dark:border-stone-700 pt-3">
+      <div class="flex justify-between text-stone-600 dark:text-stone-300">
+        <span>Subtotal</span>
+        <span>$${subtotal} MXN</span>
+      </div>
+      <div class="flex justify-between text-stone-600 dark:text-stone-300">
+        <span>${esDomicilio ? "Envío a domicilio" : "Recoger en tienda"}</span>
+        <span>${envio ? `+$${envio} MXN` : "$0 MXN"}</span>
+      </div>
+      <div class="flex justify-between font-semibold text-base pt-1">
+        <span>Total estimado</span>
+        <span>$${total} MXN</span>
+      </div>
     </div>
   `;
 
@@ -404,36 +524,59 @@ function cargarHorariosRecoleccion(horarios = []) {
 }
 
 function configurarPedidoBarra() {
+  const campoDir = document.getElementById("campo-direccion-pickup");
+  const radios = document.querySelectorAll('input[name="tipo-entrega-pickup"]');
+
+  const sincronizarEntrega = () => {
+    const esDomicilio = obtenerTipoEntregaPickup() === "domicilio";
+    campoDir?.classList.toggle("hidden", !esDomicilio);
+    renderizarCarritoPedido();
+  };
+
+  radios.forEach((r) => r.addEventListener("change", sincronizarEntrega));
+  sincronizarEntrega();
+
   const btn = document.getElementById("btn-confirmar-pickup");
   if (!btn) return;
 
   btn.addEventListener("click", () => {
     const fecha = document.getElementById("fecha-pickup")?.value || "";
     const hora = document.getElementById("hora-pickup")?.value || "";
+    const esDomicilio = obtenerTipoEntregaPickup() === "domicilio";
+    const direccion = document.getElementById("direccion-entrega-pickup")?.value.trim() || "";
 
     if (carritoPedido.length === 0) {
       alert("Agrega al menos una pieza del catálogo para apartar tu pedido.");
       return;
     }
     if (!fecha) {
-      alert("Por favor elige el día en que pasarás a recoger tu pedido.");
+      alert("Por favor elige el día para tu pedido.");
+      return;
+    }
+    if (esDomicilio && !direccion) {
+      alert("Por favor escribe la dirección para el envío a domicilio.");
       return;
     }
 
-    const total = carritoPedido.reduce((sum, item) => sum + (Number(item.precio) || 0) * item.cantidad, 0);
+    const subtotal = carritoPedido.reduce((sum, item) => sum + (Number(item.precio) || 0) * item.cantidad, 0);
+    const envio = esDomicilio ? COSTO_ENVIO_PICKUP : 0;
+    const total = subtotal + envio;
     const detalle = carritoPedido
       .map((item) => `• ${item.cantidad}× ${item.nombre} ($${(Number(item.precio) || 0) * item.cantidad} MXN)`)
       .join("\n");
 
     const mensaje = [
-      "Hola *La Espiga Dorada*, quiero apartar un pedido para recoger en barra:",
+      "Hola *La Espiga Dorada*, quiero hacer un pedido:",
       "",
       detalle,
       "",
+      `*Subtotal:* $${subtotal} MXN`,
+      `*Entrega:* ${esDomicilio ? `Envío a domicilio (+$${envio} MXN)` : "Recoger en tienda ($0)"}`,
+      esDomicilio ? `*Dirección:* ${direccion}` : null,
       `*Total estimado:* $${total} MXN`,
-      `*Día para pasar:* ${fecha}`,
-      `*Horario para pasar:* ${hora}`
-    ].join("\n");
+      `*Día:* ${fecha}`,
+      `*Horario:* ${hora}`
+    ].filter(Boolean).join("\n");
 
     const telefono = datosNegocio?.telefonoWhatsApp || "527979760526";
     window.open(
@@ -454,8 +597,6 @@ function actualizarEnlacesWhatsApp(telefono) {
   const footerWa = document.getElementById("footer-wa");
   if (flotante) flotante.href = url;
   if (footerWa) footerWa.href = url;
-  const resenaWa = document.getElementById("resena-wa");
-  if (resenaWa) resenaWa.href = `https://wa.me/${numeroLimpio}?text=${encodeURIComponent("Hola La Espiga Dorada, quiero dejar un comentario sobre mi experiencia:")}`;
   const ctaWa = document.getElementById("cta-wa");
   if (ctaWa) ctaWa.href = `https://wa.me/${numeroLimpio}?text=${encodeURIComponent("Hola La Espiga Dorada, me interesa un pedido semanal o para un evento.")}`;
 }
@@ -485,9 +626,7 @@ function activarAnimacionesTaller() {
   piezas.forEach((el) => observer.observe(el));
 }
 
-
-// 10. Modo Navidad: se activa solo del 1 de diciembre al 6 de enero
-// (para probar: agrega ?navidad=on o ?navidad=off a la URL)
+// 10. Modo Navidad
 function esTemporadaNavidena(fecha = new Date()) {
   const mes = fecha.getMonth() + 1;
   const dia = fecha.getDate();
@@ -638,7 +777,6 @@ function mostrarToast(texto) {
   temporizadorToast = setTimeout(() => t.classList.remove("visible"), 2200);
 }
 
-
 // 12. Animación de entrada (una vez por visita)
 function iniciarIntro() {
   const html = document.documentElement;
@@ -695,7 +833,7 @@ function activarVaporHero() {
     return { x: f[0] * W + (Math.random() - 0.5) * 50, y: f[1] * H, vida: vida0 || 0, dur: 3.2 + Math.random() * 2,
       vx: (Math.random() - 0.5) * 8, vy: 22 + Math.random() * 16, tam: 50 + Math.random() * 40, semilla: Math.random() * 10 };
   }
-  function pintar(t) {
+  function pintar() {
     ctx.clearRect(0, 0, W, H);
     particulas.forEach((p) => {
       const k = p.vida / p.dur;
@@ -711,7 +849,7 @@ function activarVaporHero() {
   window.addEventListener("resize", medir);
   if (reducido) {
     fuentes.forEach((f) => { for (let i = 0; i < 4; i++) { const p = nueva(f, 0.8 + i * 0.7); p.y -= p.vy * p.vida; particulas.push(p); } });
-    pintar(0);
+    pintar();
     return;
   }
   if ("IntersectionObserver" in window) new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(cv);
@@ -726,14 +864,14 @@ function activarVaporHero() {
         p.vida += dt; p.x += p.vx * dt; p.y -= p.vy * dt;
         return p.vida < p.dur;
       });
-      pintar(t);
+      pintar();
     }
     requestAnimationFrame(bucle);
   };
   requestAnimationFrame(bucle);
 }
 
-// 14. Favoritos (se guardan en el navegador de cada persona)
+// 14. Favoritos
 function cargarFavoritos() {
   try {
     const guardados = JSON.parse(localStorage.getItem("espiga:favs") || "[]");
@@ -861,7 +999,6 @@ function configurarFavoritosYVisor() {
   });
 }
 
-
 // 16. Favoritos de la casa (arcos) + imagen del banner
 function renderizarDestacados() {
   const cont = $("grid-destacados");
@@ -896,7 +1033,7 @@ function renderizarDestacados() {
   }
 }
 
-// 17. Próximo horario para recoger (se calcula con tus horarios de recolección)
+// 17. Próximo horario para recoger
 function actualizarHornada() {
   const el = $("hero-hornada");
   if (!el || !slotsRecoleccion.length) return;
@@ -908,20 +1045,34 @@ function actualizarHornada() {
     .sort((a, b) => a.min - b.min);
   if (!horas.length) return;
   const prox = horas.find((x) => x.min > min);
-  el.textContent = prox ? `Próximo horario para recoger hoy: ${prox.txt}` : `Siguiente horario: mañana desde las ${horas[0].txt.split(" ")[0]}`;
+  el.textContent = prox ? `Próximo horario hoy: ${prox.txt}` : `Siguiente horario: mañana desde las ${horas[0].txt.split(" ")[0]}`;
   el.hidden = false;
 }
 
-// 18. Comentarios de clientes (con botón desplegable y guardado en navegador)
+// 18. Comentarios de clientes (botón desplegable + eliminar solo el tuyo)
 const STORAGE_COMENTARIOS = "espiga:comentarios";
+const STORAGE_AUTOR_ID = "espiga:autor_id";
 let comentarios = [
   { nombre: "Valeria R.", texto: "La hogaza de masa madre tiene una corteza increíble. Ya es mi parada de cada sábado.", estrellas: 5 },
-  { nombre: "Carlos M.", texto: "Apartar para recoger en barra y pasar sin filas es una maravilla. El pan sale calientito.", estrellas: 5 },
+  { nombre: "Carlos M.", texto: "Apartar para recoger en tienda y pasar sin filas es una maravilla. El pan sale calientito.", estrellas: 5 },
   { nombre: "Elena G.", texto: "Me encanta ver cómo trabajan la masa. Se nota el cariño en cada pieza.", estrellas: 5 }
 ];
 let indiceResena = 0;
 let pausaResena = false;
 let intervaloResena = null;
+
+function obtenerAutorId() {
+  try {
+    let id = localStorage.getItem(STORAGE_AUTOR_ID);
+    if (!id) {
+      id = "usr_" + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem(STORAGE_AUTOR_ID, id);
+    }
+    return id;
+  } catch {
+    return "local";
+  }
+}
 
 function cargarComentariosGuardados() {
   try {
@@ -929,15 +1080,14 @@ function cargarComentariosGuardados() {
     if (Array.isArray(guardados) && guardados.length) {
       comentarios = [...guardados, ...comentarios];
     }
-  } catch (e) { /* sin almacenamiento */ }
+  } catch { /* sin almacenamiento */ }
 }
 
-function guardarComentarioLocal(nuevo) {
+function guardarComentariosLocales() {
   try {
-    const actuales = JSON.parse(localStorage.getItem(STORAGE_COMENTARIOS) || "[]");
-    actuales.unshift(nuevo);
-    localStorage.setItem(STORAGE_COMENTARIOS, JSON.stringify(actuales.slice(0, 20)));
-  } catch (e) { /* sin almacenamiento */ }
+    const propios = comentarios.filter((c) => c.autorId && c.autorId === obtenerAutorId());
+    localStorage.setItem(STORAGE_COMENTARIOS, JSON.stringify(propios.slice(0, 20)));
+  } catch { /* sin almacenamiento */ }
 }
 
 function pintarResena(i, animar) {
@@ -957,6 +1107,23 @@ function pintarResena(i, animar) {
       est.setAttribute("aria-label", `${e} de 5 estrellas`);
     }
     document.querySelectorAll("#resena-puntos button").forEach((b, k) => b.setAttribute("aria-selected", String(k === indiceResena)));
+
+    const btnEliminar = $("btn-eliminar-comentario");
+    if (btnEliminar) {
+      const esMio = Boolean(c.autorId && c.autorId === obtenerAutorId());
+      btnEliminar.classList.toggle("hidden", !esMio);
+      btnEliminar.onclick = () => {
+        if (!esMio) return;
+        comentarios.splice(indiceResena, 1);
+        guardarComentariosLocales();
+        if (!comentarios.length) {
+          comentarios = [{ nombre: "La Espiga Dorada", texto: "Aún no hay comentarios. ¡Sé el primero en dejar uno!", estrellas: 5 }];
+        }
+        renderizarPuntosResenas();
+        pintarResena(0, true);
+        mostrarToast("Tu comentario fue eliminado.");
+      };
+    }
   };
   const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (animar && !reducido && caja) {
@@ -1011,9 +1178,15 @@ function configurarComentarios() {
       }
       return;
     }
-    const nuevo = { nombre, texto, estrellas };
+    const nuevo = {
+      id: "c_" + Date.now(),
+      autorId: obtenerAutorId(),
+      nombre,
+      texto,
+      estrellas
+    };
     comentarios.unshift(nuevo);
-    guardarComentarioLocal(nuevo);
+    guardarComentariosLocales();
     renderizarPuntosResenas();
     pintarResena(0, true);
     form.reset();
