@@ -330,9 +330,6 @@ html.reveal-on .reveal.visible { opacity: 1; transform: none; }
   .resena { transition: none; }
 }
 .resena { padding: 1.5rem 1.4rem; margin: 1.25rem 0 1rem; min-height: 11.5rem; }
-.resena { padding: 1.5rem 1.4rem; margin: 1.25rem 0 1rem; min-height: 11.5rem; }
-
-.resena { padding: 1.5rem 1.4rem; margin: 1.25rem 0 1rem; min-height: 11.5rem; }
 
 #btn-toggle-comentario[aria-expanded="true"] {
   background: #1c1917;
