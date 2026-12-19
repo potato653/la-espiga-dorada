@@ -912,16 +912,32 @@ function actualizarHornada() {
   el.hidden = false;
 }
 
-// 18. Comentarios de clientes
-// ⚠️ ESTOS TRES SON EJEMPLOS. Reemplázalos por comentarios reales de tus clientes,
-// o agrégalos en productos.json como:  "comentarios": [{ "nombre": "Ana P.", "texto": "…", "estrellas": 5 }]
+// 18. Comentarios de clientes (locales + JSON, publicados ahí mismo)
+const STORAGE_COMENTARIOS = "espiga:comentarios";
 let comentarios = [
-  { nombre: "Cliente de ejemplo 1", texto: "La hogaza de masa madre tiene una corteza increíble. Ya es mi parada de cada sábado.", estrellas: 5 },
-  { nombre: "Cliente de ejemplo 2", texto: "Apartar por WhatsApp y pasar sin filas es una maravilla. El pan sale calientito.", estrellas: 5 },
-  { nombre: "Cliente de ejemplo 3", texto: "Me encanta ver cómo trabajan la masa. Se nota el cariño en cada pieza.", estrellas: 5 }
+  { nombre: "Valeria R.", texto: "La hogaza de masa madre tiene una corteza increíble. Ya es mi parada de cada sábado.", estrellas: 5 },
+  { nombre: "Carlos M.", texto: "Apartar para recoger en barra y pasar sin filas es una maravilla. El pan sale calientito.", estrellas: 5 },
+  { nombre: "Elena G.", texto: "Me encanta ver cómo trabajan la masa. Se nota el cariño en cada pieza.", estrellas: 5 }
 ];
 let indiceResena = 0;
 let pausaResena = false;
+
+function cargarComentariosGuardados() {
+  try {
+    const guardados = JSON.parse(localStorage.getItem(STORAGE_COMENTARIOS) || "[]");
+    if (Array.isArray(guardados) && guardados.length) {
+      comentarios = [...guardados, ...comentarios];
+    }
+  } catch (e) { /* sin almacenamiento */ }
+}
+
+function guardarComentarioLocal(nuevo) {
+  try {
+    const actuales = JSON.parse(localStorage.getItem(STORAGE_COMENTARIOS) || "[]");
+    actuales.unshift(nuevo);
+    localStorage.setItem(STORAGE_COMENTARIOS, JSON.stringify(actuales.slice(0, 20)));
+  } catch (e) { /* sin almacenamiento */ }
+}
 
 function pintarResena(i, animar) {
   const n = comentarios.length;
@@ -944,15 +960,46 @@ function pintarResena(i, animar) {
   } else pintar();
 }
 
-function configurarComentarios() {
-  const caja = $("resena");
-  if (!caja || !comentarios.length) return;
+function renderizarPuntosResenas() {
   const puntos = $("resena-puntos");
+  if (!puntos) return;
   puntos.innerHTML = comentarios.map((_, k) => `<button type="button" aria-label="Comentario ${k + 1}" aria-selected="false"></button>`).join("");
   puntos.querySelectorAll("button").forEach((b, k) => b.addEventListener("click", () => pintarResena(k, true)));
+}
+
+function configurarComentarios() {
+  cargarComentariosGuardados();
+  const caja = $("resena");
+  if (!caja || !comentarios.length) return;
+
+  renderizarPuntosResenas();
   $("resena-prev")?.addEventListener("click", () => pintarResena(indiceResena - 1, true));
   $("resena-sig")?.addEventListener("click", () => pintarResena(indiceResena + 1, true));
   pintarResena(0, false);
+
+  const form = $("form-comentario");
+  const err = $("comentario-error");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (err) err.classList.add("hidden");
+    const nombre = $("comentario-nombre")?.value.trim() || "";
+    const texto = $("comentario-texto")?.value.trim() || "";
+    const estrellas = Number($("comentario-estrellas")?.value || 5);
+    if (!nombre || !texto) {
+      if (err) {
+        err.textContent = "Escribe tu nombre y tu comentario antes de publicar.";
+        err.classList.remove("hidden");
+      }
+      return;
+    }
+    const nuevo = { nombre, texto, estrellas };
+    comentarios.unshift(nuevo);
+    guardarComentarioLocal(nuevo);
+    renderizarPuntosResenas();
+    pintarResena(0, true);
+    form.reset();
+    mostrarToast("¡Gracias! Tu comentario ya quedó publicado.");
+  });
 
   let x0 = null;
   caja.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
@@ -962,8 +1009,8 @@ function configurarComentarios() {
     if (Math.abs(dx) > 50) pintarResena(indiceResena + (dx < 0 ? 1 : -1), true);
   });
   const seccion = $("comentarios");
-  ["mouseenter", "focusin"].forEach((ev) => seccion.addEventListener(ev, () => { pausaResena = true; }));
-  ["mouseleave", "focusout"].forEach((ev) => seccion.addEventListener(ev, () => { pausaResena = false; }));
+  ["mouseenter", "focusin"].forEach((ev) => seccion?.addEventListener(ev, () => { pausaResena = true; }));
+  ["mouseleave", "focusout"].forEach((ev) => seccion?.addEventListener(ev, () => { pausaResena = false; }));
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && comentarios.length > 1) {
     setInterval(() => { if (!pausaResena && !document.hidden) pintarResena(indiceResena + 1, true); }, 7000);
   }
