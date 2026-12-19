@@ -7,7 +7,7 @@
   <meta name="description" content="Taller abierto de panadería y masa madre con 15 años de oficio. Consulta el catálogo, aparta tu pedido para recoger en barra y haz encargos de pastel con 2 días de anticipación." />
 
   <script>
-    (function () { var d = document.documentElement; d.classList.add('js'); try { if (!sessionStorage.getItem('intro-vista') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('con-intro'); } catch (e) {} })();
+    (function () { var d = document.documentElement; d.classList.add('js'); try { if (!sessionStorage.getItem('intro-vista') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('con-intro'); } catch (e) {} setTimeout(function () { if (document.body) document.body.classList.add('hero-lista'); }, 6500); })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,7 +44,7 @@
     }
   </script>
   <style>#intro{display:none}</style>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 
   <!-- Datos Estructurados JSON-LD tipo Bakery -->
   <script type="application/ld+json">
@@ -131,6 +131,43 @@
             <a href="#pickup" class="hero-btn-claro">Apartar para recoger</a>
             <a href="#productos" class="hero-btn-borde">Explorar catálogo</a>
           </div>
+          <p id="hero-hornada" class="hero-hornada hero-anim" style="--d:.85s" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RASGOS -->
+    <section class="max-w-5xl mx-auto px-4 pt-12 pb-2 reveal" aria-label="Lo que nos distingue">
+      <ul class="rasgos">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="M12 9c-2.5-.6-3.5-2.6-3.5-5 2.5.6 3.5 2.6 3.5 5Z"/><path d="M12 9c2.5-.6 3.5-2.6 3.5-5-2.5.6-3.5 2.6-3.5 5Z"/><path d="M12 15c-2.5-.6-3.5-2.6-3.5-5"/><path d="M12 15c2.5-.6 3.5-2.6 3.5-5"/></svg><span>Masa madre de 36 h</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.2 1.8 1 2.8 2 3 .4-3-.8-5.2 1-8.8Z"/></svg><span>Horneado cada día</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 20 5c0 10-5 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></svg><span>Ingredientes sin atajos</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Taller a la vista</span></li>
+      </ul>
+    </section>
+
+    <!-- FAVORITOS DE LA CASA -->
+    <section id="destacados" class="max-w-6xl mx-auto px-4 py-14 reveal">
+      <div class="grid lg:grid-cols-[1fr_2.3fr] gap-10 items-center">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-[#8c6a43] font-semibold mb-3">Lo más pedido</p>
+          <h2 class="text-3xl sm:text-4xl text-stone-900 dark:text-white leading-tight">Favoritos <span class="font-semibold">de la casa</span></h2>
+          <p class="text-stone-600 dark:text-stone-300 mt-3 mb-6 max-w-sm">Tres piezas para empezar. Aparta la tuya y pasa por ella recién salida.</p>
+          <a href="#productos" class="btn-minimal inline-block font-medium px-6 py-3 rounded-full transition">Ver todo el catálogo →</a>
+        </div>
+        <div id="grid-destacados" class="grid grid-cols-3 gap-3 sm:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="max-w-6xl mx-auto px-4 pb-6 reveal">
+      <div id="banner-pan" class="banner-pan">
+        <div class="banner-texto">
+          <p class="text-xs uppercase tracking-[0.25em] text-[#f1d9a8] mb-3">Panes artesanales</p>
+          <h2 class="banner-titulo">Recién horneado,<br /><span class="font-semibold">todos los días</span></h2>
+          <span class="banner-linea" aria-hidden="true"></span>
+          <p class="banner-p">Masa madre, hojaldres y piezas de temporada, hechos en casa desde las 4:00 a. m.</p>
+          <a href="#pickup" class="hero-btn-claro inline-block">Apartar para hoy</a>
         </div>
       </div>
     </section>
@@ -146,7 +183,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="card-editorial rounded-2xl p-6">
-          <div class="escena-wrap">
+          <div class="escena-wrap" data-escena="fermentacion" data-video="videos/masa.mp4" data-poster="videos/masa.jpg">
             <svg class="escena" viewBox="0 0 240 160" role="img" aria-label="Masa creciendo lentamente dentro de un tazón">
               <rect width="240" height="160" fill="#e9dcc3"/>
               <rect y="126" width="240" height="34" fill="#c9b48f"/>
@@ -167,7 +204,7 @@
         </div>
 
         <div class="card-editorial rounded-2xl p-6">
-          <div class="escena-wrap">
+          <div class="escena-wrap" data-escena="amasado" data-video="videos/formado.mp4">
             <svg class="escena" viewBox="0 0 240 160" role="img" aria-label="Manos amasando y aplastando la masa sobre la mesa">
               <rect width="240" height="160" fill="#e9dcc3"/>
               <rect y="118" width="240" height="42" fill="#a07a4f"/>
@@ -187,7 +224,7 @@
         </div>
 
         <div class="card-editorial rounded-2xl p-6">
-          <div class="escena-wrap">
+          <div class="escena-wrap" data-escena="horno" data-video="videos/horneado.mp4">
             <svg class="escena" viewBox="0 0 240 160" role="img" aria-label="Charola de pan recién salido del horno, con vapor">
               <defs><linearGradient id="brasa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#c2410c"/></linearGradient></defs>
               <rect width="240" height="160" fill="#e9dcc3"/>
@@ -337,27 +374,52 @@
     </section>
 
     <!-- 6. NOSOTROS -->
-    <section id="nosotros" class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-8 items-center">
+    <section id="nosotros" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 md:gap-16 items-center reveal">
       <div>
         <img
-          src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80&fm=webp"
-          alt="Pan artesanal recién horneado en Panadería La Espiga Dorada"
-          width="800"
-          height="533"
-          referrerpolicy="no-referrer"
-          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22533%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23ebe6dc%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%234a3723%22 font-family=%22sans-serif%22 font-size=%2226%22>La Espiga Dorada · 15 años</text></svg>';"
-          class="rounded-2xl shadow-sm border border-stone-200 dark:border-stone-800 w-full h-64 object-cover"
+          class="historia-foto"
+          src="img/historia.jpg"
+          alt="Panadero de La Espiga Dorada sosteniendo una charola de pan recién horneado"
+          width="800" height="1000" loading="lazy" referrerpolicy="no-referrer"
+          onerror="if(!this.dataset.f){this.dataset.f='1';this.src='https://images.pexels.com/photos/20063225/pexels-photo-20063225.jpeg?auto=compress&cs=tinysrgb&w=1000'}else{this.onerror=null;this.style.visibility='hidden'}"
         />
       </div>
       <div>
-        <p class="text-xs uppercase tracking-[0.2em] text-stone-500 mb-2">Historia y oficio</p>
-        <h2 class="text-2xl sm:text-3xl font-light text-stone-900 dark:text-white mb-3">Nuestra <span class="font-semibold">Historia</span></h2>
+        <p class="text-xs uppercase tracking-[0.2em] text-[#8c6a43] font-semibold mb-3">Historia y oficio</p>
+        <h2 class="text-3xl sm:text-4xl text-stone-900 dark:text-white mb-4">Nuestra <span class="font-semibold">historia</span></h2>
         <p class="text-stone-600 dark:text-stone-300 mb-3">
           Desde hace <strong>15 años</strong>, en <em>Panadería La Espiga Dorada</em> iniciamos nuestras madrugadas a las 4:00 a. m. para que encuentres piezas honestas, frescas y con carácter.
         </p>
         <p class="text-stone-600 dark:text-stone-300">
           Combinamos el oficio familiar con un espacio sobrio y abierto para que disfrutes el proceso tanto como el primer bocado.
         </p>
+        <div class="cifras">
+          <div><strong>15</strong><span>años de oficio</span></div>
+          <div><strong>4:00</strong><span>primera hornada</span></div>
+          <div><strong>36 h</strong><span>de fermentación</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMENTARIOS -->
+    <section id="comentarios" class="bg-[#ebe6dc]/60 dark:bg-stone-900/60 py-16 px-4 reveal">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#8c6a43] font-semibold mb-3">Opiniones</p>
+        <h2 class="text-3xl sm:text-4xl text-stone-900 dark:text-white">Lo que dicen <span class="font-semibold">de nosotros</span></h2>
+        <div id="resena" class="resena" aria-live="polite">
+          <div class="resena-comilla" aria-hidden="true">“</div>
+          <blockquote id="resena-texto"></blockquote>
+          <div class="resena-autor">
+            <span id="resena-avatar" class="avatar" aria-hidden="true"></span>
+            <div><p id="resena-nombre" class="font-semibold"></p><p id="resena-estrellas" class="estrellas"></p></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-center gap-3 mb-8">
+          <button type="button" id="resena-prev" class="nav-res" aria-label="Comentario anterior">←</button>
+          <div id="resena-puntos" class="puntos"></div>
+          <button type="button" id="resena-sig" class="nav-res" aria-label="Comentario siguiente">→</button>
+        </div>
+        <a id="resena-wa" href="#" target="_blank" rel="noopener noreferrer" class="chip-filtro inline-block">Deja tu comentario por WhatsApp</a>
       </div>
     </section>
 
@@ -386,6 +448,17 @@
               referrerpolicy="no-referrer-when-downgrade">
             </iframe>
           </div>
+        </div>
+      </div>
+    </section>
+    <!-- CIERRE -->
+    <section class="max-w-6xl mx-auto px-4 pb-14 reveal">
+      <div class="cta-final">
+        <h2 class="text-3xl sm:text-4xl">Tu pan de la semana, <span class="font-semibold">sin pensarlo</span></h2>
+        <p class="text-stone-300 mt-3 mb-7 max-w-xl mx-auto">Aparta hoy para pasar sin filas, o escríbenos para pedidos semanales y mesas de eventos.</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="#pickup" class="hero-btn-claro">Apartar para hoy</a>
+          <a id="cta-wa" href="#" target="_blank" rel="noopener noreferrer" class="hero-btn-borde">Pedidos semanales y eventos</a>
         </div>
       </div>
     </section>
@@ -456,7 +529,7 @@
   </aside>
   <div id="toast-carrito" class="toast-carrito" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2"></script>
-  <script src="taller3d.js?v=2" defer></script>
+  <script src="app.js?v=3"></script>
+  <script src="taller3d.js?v=3" defer></script>
 </body>
 </html>
