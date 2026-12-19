@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Panadería La Espiga Dorada | Taller Abierto, Pan Artesanal y Pasteles</title>
-  <meta name="description" content="Taller abierto de panadería y masa madre con 15 años de oficio. Consulta el catálogo, aparta tu pedido para recoger en barra y haz encargos de pastel con 2 días de anticipación." />
+  <meta name="description" content="Taller abierto de panadería y masa madre con 15 años de oficio. Consulta el catálogo, aparta tu pedido para recoger en tienda o con envío a domicilio y cotiza pasteles por encargo." />
 
   <script>
     (function () { var d = document.documentElement; d.classList.add('js'); try { if (!sessionStorage.getItem('intro-vista') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('con-intro'); } catch (e) {} setTimeout(function () { if (document.body) document.body.classList.add('hero-lista'); }, 6500); })();
@@ -15,8 +15,8 @@
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥐</text></svg>" />
 
-  <meta property="og:title" content="Panadería La Espiga Dorada | Taller Abierto y Recolección" />
-  <meta property="og:description" content="Proceso abierto, pan de masa madre y recolección por horario en Loma Linda, Puebla." />
+  <meta property="og:title" content="Panadería La Espiga Dorada | Taller Abierto y Encargos" />
+  <meta property="og:description" content="Proceso abierto, pan de masa madre, envío a domicilio o recolección en tienda en Loma Linda, Puebla." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80&fm=webp" />
 
@@ -48,7 +48,7 @@
     "@context": "https://schema.org",
     "@type": "Bakery",
     "name": "Panadería La Espiga Dorada",
-    "description": "Taller abierto de panadería artesanal, masa madre, recolección programada y pasteles por encargo.",
+    "description": "Taller abierto de panadería artesanal, masa madre, recolección programada, envío a domicilio y pasteles por encargo.",
     "telephone": "+52-797-976-0526",
     "priceRange": "$$",
     "servesCuisine": "Panadería Artesanal",
@@ -78,7 +78,7 @@
     </div>
   </div>
 
-  <!-- Barra de Navegación compacta y estética -->
+  <!-- Barra de Navegación -->
   <header class="sticky top-0 z-40 bg-[#f7f5f0]/92 dark:bg-stone-950/92 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800">
     <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5">
@@ -96,7 +96,7 @@
       <nav aria-label="Navegación principal" class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-300">
         <a href="#taller" class="hover:text-[#8c6a43] transition">Taller</a>
         <a href="#productos" class="hover:text-[#8c6a43] transition">Catálogo</a>
-        <a href="#pickup" class="hover:text-[#8c6a43] transition">Recoger en barra</a>
+        <a href="#pickup" class="hover:text-[#8c6a43] transition">Apartar pedido</a>
         <a href="#pasteles" class="hover:text-[#8c6a43] transition">Pasteles</a>
         <a href="#ubicacion" class="hidden md:inline hover:text-[#8c6a43] transition">Ubicación</a>
         <a href="#productos" id="nav-favs" class="px-2.5 py-1 rounded-full bg-[#ebe6dc] dark:bg-stone-800 hover:text-[#dc2626] transition" aria-label="Ver mis favoritos">♥ <span id="nav-favs-count">0</span></a>
@@ -120,10 +120,10 @@
           <span class="hero-tag hero-anim" style="--d:.1s">Taller abierto · Loma Linda</span>
           <h1 class="hero-titulo hero-anim" style="--d:.25s">Recién horneado,<br /><em>servido caliente.</em></h1>
           <p class="hero-texto hero-anim" style="--d:.45s">
-            Fermentación lenta, ingredientes sin atajos y un taller a la vista. Elige tus piezas, aparta tu horario y pasa sin filas.
+            Fermentación lenta, ingredientes sin atajos y un taller a la vista. Elige tus piezas para recoger en tienda o con envío a domicilio.
           </p>
           <div class="hero-botones hero-anim" style="--d:.65s">
-            <a href="#pickup" class="hero-btn-claro">Apartar para recoger</a>
+            <a href="#pickup" class="hero-btn-claro">Apartar pedido</a>
             <a href="#productos" class="hero-btn-borde">Explorar catálogo</a>
           </div>
           <p id="hero-hornada" class="hero-hornada hero-anim" style="--d:.85s" hidden></p>
@@ -167,7 +167,7 @@
       </div>
     </section>
 
-    <!-- 2. TALLER ABIERTO (3D realista con taller3d.js) -->
+    <!-- 2. TALLER ABIERTO -->
     <section id="taller" class="max-w-6xl mx-auto px-4 py-14 border-t border-stone-200 dark:border-stone-800">
       <div class="max-w-2xl mb-10">
         <p class="text-xs uppercase tracking-[0.2em] text-stone-500 mb-2">Transparencia de cocina</p>
@@ -225,7 +225,7 @@
       </div>
     </section>
 
-    <!-- 3. CATÁLOGO DE 10 PRODUCTOS -->
+    <!-- 3. CATÁLOGO -->
     <section id="productos" class="max-w-6xl mx-auto px-4 py-14 border-t border-stone-200 dark:border-stone-800">
       <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
@@ -244,15 +244,15 @@
       <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- 4. RECOGER EN BARRA -->
+    <!-- 4. APARTAR PEDIDO (TIENDA O DOMICILIO) -->
     <section id="pickup" class="max-w-4xl mx-auto px-4 py-14 border-t border-stone-200 dark:border-stone-800">
       <div class="card-editorial rounded-2xl p-6 sm:p-8">
-        <p class="text-xs uppercase tracking-[0.2em] text-[#8c6a43] font-semibold mb-2">Recolección programada</p>
+        <p class="text-xs uppercase tracking-[0.2em] text-[#8c6a43] font-semibold mb-2">Pedido programado</p>
         <h2 class="text-2xl sm:text-3xl font-light text-stone-900 dark:text-white mb-2">
-          Aparta tu <span class="font-semibold">pedido</span> y pasa sin filas
+          Aparta tu <span class="font-semibold">pedido</span> sin filas
         </h2>
         <p class="text-sm text-stone-600 dark:text-stone-300 mb-6">
-          Elige tus piezas en el catálogo, selecciona el día y la hora para pasar y ten tu bolsa lista en barra.
+          Elige tus piezas en el catálogo, selecciona día y horario, y decide si pasas a recoger en tienda o prefieres envío a domicilio.
         </p>
 
         <div id="resumen-carrito" class="bg-[#f7f5f0] dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-5 mb-6">
@@ -261,12 +261,37 @@
 
         <div class="grid sm:grid-cols-2 gap-4 mb-6">
           <div>
-            <label for="fecha-pickup" class="block text-sm font-medium mb-1">Día para pasar</label>
+            <label for="fecha-pickup" class="block text-sm font-medium mb-1">Día para tu pedido</label>
             <input type="date" id="fecha-pickup" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2" />
           </div>
           <div>
-            <label for="hora-pickup" class="block text-sm font-medium mb-1">Horario para pasar</label>
+            <label for="hora-pickup" class="block text-sm font-medium mb-1">Horario</label>
             <select id="hora-pickup" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2"></select>
+          </div>
+        </div>
+
+        <!-- Entrega para apartados de pan: tienda o domicilio -->
+        <div class="rounded-xl border border-stone-200 dark:border-stone-700 bg-white/80 dark:bg-stone-950/70 p-4 space-y-3 mb-6">
+          <p class="text-sm font-semibold">Tipo de entrega *</p>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-2.5 p-3 rounded-lg border border-stone-300 dark:border-stone-700 cursor-pointer">
+              <input type="radio" name="tipo-entrega-pickup" value="tienda" checked class="accent-[#8c6a43]" />
+              <span class="text-sm"><strong>Recoger en tienda</strong> <span class="text-stone-500">($0)</span></span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 rounded-lg border border-stone-300 dark:border-stone-700 cursor-pointer">
+              <input type="radio" name="tipo-entrega-pickup" value="domicilio" class="accent-[#8c6a43]" />
+              <span class="text-sm"><strong>Envío a domicilio</strong> <span class="text-stone-500">(+$45)</span></span>
+            </label>
+          </div>
+
+          <div id="campo-direccion-pickup" class="hidden pt-1">
+            <label for="direccion-entrega-pickup" class="block text-xs font-semibold mb-1">Dirección de envío *</label>
+            <input
+              type="text"
+              id="direccion-entrega-pickup"
+              placeholder="Calle, número, colonia y referencias..."
+              class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2 text-sm"
+            />
           </div>
         </div>
 
@@ -276,64 +301,164 @@
       </div>
     </section>
 
-    <!-- 5. PASTELES POR ENCARGO -->
+    <!-- 5. PASTELES POR ENCARGO + GALERÍA + COTIZADOR + ENTREGA -->
     <section id="pasteles" class="bg-[#ebe6dc]/70 dark:bg-stone-900/70 py-14 px-4 border-t border-stone-200 dark:border-stone-800">
-      <div class="max-w-3xl mx-auto card-editorial rounded-2xl p-6 sm:p-8">
-        <h2 class="text-2xl sm:text-3xl font-light text-stone-900 dark:text-white">Pasteles por <span class="font-semibold">encargo</span></h2>
-        <p class="text-stone-600 dark:text-stone-300 mt-1 mb-6">
-          Arma tu pedido aquí y envíalo directo a nuestro WhatsApp. <strong>Nota:</strong> Pídelo con al menos <strong>2 días de anticipación</strong> para prepararlo con calma.
-        </p>
+      <div class="max-w-5xl mx-auto space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs uppercase tracking-[0.22em] text-[#8c6a43] font-semibold mb-2">Conoce nuestros productos sobre pedido</p>
+          <h2 class="text-2xl sm:text-3xl font-light text-stone-900 dark:text-white">Pasteles por <span class="font-semibold">encargo</span></h2>
+          <p class="text-stone-600 dark:text-stone-300 mt-2 text-sm sm:text-base">
+            Elige un estilo, cotiza el precio estimado antes de pedir y envíalo a WhatsApp. <strong>Nota:</strong> mínimo <strong>2 días de anticipación</strong>.
+          </p>
+        </div>
 
-        <form id="form-pastel" novalidate class="space-y-4">
-          <div class="grid sm:grid-cols-2 gap-4">
+        <div id="galeria-pasteles" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="card-editorial rounded-2xl p-3 flex flex-col justify-between bg-white dark:bg-stone-900">
             <div>
-              <label for="cliente-nombre" class="block text-sm font-semibold mb-1">Tu Nombre *</label>
-              <input type="text" id="cliente-nombre" required placeholder="Ej. María López" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2" />
+              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#f7f5f0] mb-3">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80&fm=webp" alt="Pastel tres leches clásico" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-[11px] uppercase tracking-wider text-[#8c6a43] font-semibold">Celebración</p>
+              <h3 class="font-semibold text-sm sm:text-base">Tres Leches Clásico</h3>
             </div>
+            <button type="button" data-elegir-sabor="tres-leches" class="mt-3 w-full text-xs font-semibold py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-900 hover:text-white transition">
+              Cotizar modelo
+            </button>
+          </article>
+
+          <article class="card-editorial rounded-2xl p-3 flex flex-col justify-between bg-white dark:bg-stone-900">
             <div>
-              <label for="fecha-entrega" class="block text-sm font-semibold mb-1">Fecha y Hora de Entrega *</label>
-              <input type="datetime-local" id="fecha-entrega" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2" />
-              <p class="text-xs text-stone-500 mt-1">Mínimo <strong>2 días de anticipación</strong>.</p>
+              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#f7f5f0] mb-3">
+                <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=700&q=80&fm=webp" alt="Pastel de chocolate belga" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-[11px] uppercase tracking-wider text-[#8c6a43] font-semibold">Cacao</p>
+              <h3 class="font-semibold text-sm sm:text-base">Chocolate Belga</h3>
             </div>
-          </div>
+            <button type="button" data-elegir-sabor="chocolate-belga" class="mt-3 w-full text-xs font-semibold py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-900 hover:text-white transition">
+              Cotizar modelo
+            </button>
+          </article>
 
-          <div class="grid sm:grid-cols-2 gap-4">
+          <article class="card-editorial rounded-2xl p-3 flex flex-col justify-between bg-white dark:bg-stone-900">
             <div>
-              <label for="pastel-sabor" class="block text-sm font-semibold mb-1">Sabor del Pastel *</label>
-              <select id="pastel-sabor" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2">
-                <option value="">Selecciona un sabor...</option>
-                <option value="Tres Leches Clásico ($320 - $580)">Tres Leches Clásico</option>
-                <option value="Chocolate Belga ($350 - $620)">Chocolate Belga</option>
-                <option value="Zanahoria con Nueces ($340 - $600)">Zanahoria con Nueces</option>
-                <option value="Fresa con Crema ($330 - $590)">Fresa con Crema</option>
-              </select>
+              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#f7f5f0] mb-3">
+                <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=700&q=80&fm=webp" alt="Pastel de zanahoria con nueces" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-[11px] uppercase tracking-wider text-[#8c6a43] font-semibold">Especiado</p>
+              <h3 class="font-semibold text-sm sm:text-base">Zanahoria y Nueces</h3>
             </div>
+            <button type="button" data-elegir-sabor="zanahoria-nuez" class="mt-3 w-full text-xs font-semibold py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-900 hover:text-white transition">
+              Cotizar modelo
+            </button>
+          </article>
+
+          <article class="card-editorial rounded-2xl p-3 flex flex-col justify-between bg-white dark:bg-stone-900">
             <div>
-              <label for="pastel-tamano" class="block text-sm font-semibold mb-1">Tamaño / Porciones *</label>
-              <select id="pastel-tamano" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2">
-                <option value="">Selecciona un tamaño...</option>
-                <option value="Chico (10 personas)">Chico (10 personas)</option>
-                <option value="Mediano (20 personas)">Mediano (20 personas)</option>
-                <option value="Grande (30 personas)">Grande (30 personas)</option>
-              </select>
+              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#f7f5f0] mb-3">
+                <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80&fm=webp" alt="Pastel de fresa con crema" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-[11px] uppercase tracking-wider text-[#8c6a43] font-semibold">Frutal</p>
+              <h3 class="font-semibold text-sm sm:text-base">Fresa con Crema</h3>
             </div>
-          </div>
+            <button type="button" data-elegir-sabor="fresa-crema" class="mt-3 w-full text-xs font-semibold py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-900 hover:text-white transition">
+              Cotizar modelo
+            </button>
+          </article>
+        </div>
 
-          <div>
-            <label for="pastel-notas" class="block text-sm font-semibold mb-1">Notas o dedicatoria (Opcional)</label>
-            <textarea id="pastel-notas" rows="2" placeholder="Ej. Que diga 'Feliz Cumpleaños Abuela', sin nuez..." class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2"></textarea>
-          </div>
+        <div class="max-w-3xl mx-auto card-editorial rounded-2xl p-6 sm:p-8 bg-white/95 dark:bg-stone-900">
+          <form id="form-pastel" novalidate class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cliente-nombre" class="block text-sm font-semibold mb-1">Tu Nombre *</label>
+                <input type="text" id="cliente-nombre" required placeholder="Ej. María López" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-2" />
+              </div>
+              <div>
+                <label for="fecha-entrega" class="block text-sm font-semibold mb-1">Fecha y Hora de Entrega *</label>
+                <input type="datetime-local" id="fecha-entrega" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-2" />
+                <p class="text-xs text-stone-500 mt-1">Mínimo <strong>2 días de anticipación</strong>.</p>
+              </div>
+            </div>
 
-          <div id="form-error" role="alert" class="hidden p-3 rounded-lg bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200 text-sm font-medium"></div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="pastel-sabor" class="block text-sm font-semibold mb-1">Sabor del Pastel *</label>
+                <select id="pastel-sabor" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-2">
+                  <option value="">Selecciona un sabor...</option>
+                  <option value="tres-leches">Tres Leches Clásico</option>
+                  <option value="chocolate-belga">Chocolate Belga</option>
+                  <option value="zanahoria-nuez">Zanahoria con Nueces</option>
+                  <option value="fresa-crema">Fresa con Crema</option>
+                </select>
+              </div>
+              <div>
+                <label for="pastel-tamano" class="block text-sm font-semibold mb-1">Tamaño / Porciones *</label>
+                <select id="pastel-tamano" required class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-2">
+                  <option value="">Selecciona un tamaño...</option>
+                  <option value="chico">Chico (10 personas)</option>
+                  <option value="mediano">Mediano (20 personas)</option>
+                  <option value="grande">Grande (30 personas)</option>
+                </select>
+              </div>
+            </div>
 
-          <button type="submit" class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-3 px-6 rounded-xl transition flex items-center justify-center gap-2">
-            <span>Enviar Pedido por WhatsApp</span>
-          </button>
-        </form>
+            <!-- Caja de cotización en vivo -->
+            <div id="cotizador-pastel" class="rounded-xl border border-amber-200 dark:border-stone-700 bg-[#f7f5f0] dark:bg-stone-950 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs uppercase tracking-wider font-semibold text-[#8c6a43]">Cotización estimada</span>
+                <strong id="cotizacion-precio" class="text-xl font-extrabold text-stone-900 dark:text-amber-300">Selecciona sabor y tamaño</strong>
+              </div>
+              <p id="cotizacion-detalle" class="text-xs text-stone-600 dark:text-stone-400 mt-1">
+                Recoger en tienda: $0 · Envío a domicilio: +$45 MXN.
+              </p>
+            </div>
+
+            <!-- Entrega: tienda o domicilio -->
+            <div class="rounded-xl border border-stone-200 dark:border-stone-700 bg-white/80 dark:bg-stone-950/70 p-4 space-y-3">
+              <p class="text-sm font-semibold">Tipo de entrega *</p>
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                <label class="flex items-center gap-2.5 p-3 rounded-lg border border-stone-300 dark:border-stone-700 cursor-pointer">
+                  <input type="radio" name="tipo-entrega-pastel" value="tienda" checked class="accent-[#8c6a43]" />
+                  <span class="text-sm"><strong>Recoger en tienda</strong> <span class="text-stone-500">($0)</span></span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-lg border border-stone-300 dark:border-stone-700 cursor-pointer">
+                  <input type="radio" name="tipo-entrega-pastel" value="domicilio" class="accent-[#8c6a43]" />
+                  <span class="text-sm"><strong>Envío a domicilio</strong> <span class="text-stone-500">(+$45)</span></span>
+                </label>
+              </div>
+
+              <div id="campo-direccion-pastel" class="hidden pt-1">
+                <label for="direccion-entrega-pastel" class="block text-xs font-semibold mb-1">Dirección de envío *</label>
+                <input
+                  type="text"
+                  id="direccion-entrega-pastel"
+                  placeholder="Calle, número, colonia y referencias..."
+                  class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2 text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="pastel-notas" class="block text-sm font-semibold mb-1">Notas o dedicatoria (Opcional)</label>
+              <textarea id="pastel-notas" rows="2" placeholder="Ej. Que diga 'Feliz Cumpleaños Abuela', sin nuez..." class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-2"></textarea>
+            </div>
+
+            <div id="form-error" role="alert" class="hidden p-3 rounded-lg bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200 text-sm font-medium"></div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <button type="button" id="btn-cotizar-pastel" class="btn-minimal font-semibold py-3 px-5 rounded-xl transition">
+                Solo cotizar precio
+              </button>
+              <button type="submit" class="bg-green-700 hover:bg-green-800 text-white font-semibold py-3 px-6 rounded-xl transition">
+                Enviar Pedido por WhatsApp
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
-    <!-- 6. NOSOTROS (sin persona) -->
+    <!-- 6. NOSOTROS -->
     <section id="nosotros" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 md:gap-16 items-center reveal">
       <div>
         <img
@@ -361,7 +486,7 @@
       </div>
     </section>
 
-    <!-- COMENTARIOS (botón desplegable) -->
+    <!-- COMENTARIOS (botón desplegable + eliminar solo el tuyo) -->
     <section id="comentarios" class="bg-[#ebe6dc]/60 dark:bg-stone-900/60 py-14 px-4 reveal">
       <div class="max-w-3xl mx-auto">
         <div class="text-center">
@@ -372,9 +497,19 @@
         <div id="resena" class="resena" aria-live="polite">
           <div class="resena-comilla" aria-hidden="true">“</div>
           <blockquote id="resena-texto"></blockquote>
-          <div class="resena-autor">
+          <div class="resena-autor flex items-center gap-3 w-full">
             <span id="resena-avatar" class="avatar" aria-hidden="true"></span>
-            <div><p id="resena-nombre" class="font-semibold"></p><p id="resena-estrellas" class="estrellas"></p></div>
+            <div>
+              <p id="resena-nombre" class="font-semibold"></p>
+              <p id="resena-estrellas" class="estrellas"></p>
+            </div>
+            <button
+              type="button"
+              id="btn-eliminar-comentario"
+              class="ml-auto hidden text-xs font-medium text-red-700 dark:text-red-300 hover:underline px-2.5 py-1 rounded-lg border border-red-200 dark:border-red-900/60"
+            >
+              Eliminar mi comentario
+            </button>
           </div>
         </div>
 
@@ -455,7 +590,7 @@
     <section class="max-w-6xl mx-auto px-4 pb-12 reveal">
       <div class="cta-final">
         <h2 class="text-3xl sm:text-4xl">Tu pan de la semana, <span class="font-semibold">sin pensarlo</span></h2>
-        <p class="text-stone-300 mt-3 mb-7 max-w-xl mx-auto">Aparta hoy para pasar sin filas, o escríbenos para pedidos semanales y mesas de eventos.</p>
+        <p class="text-stone-300 mt-3 mb-7 max-w-xl mx-auto">Aparta hoy para recoger en tienda o con envío a domicilio, o escríbenos para pedidos semanales y mesas de eventos.</p>
         <div class="flex flex-wrap justify-center gap-3">
           <a href="#pickup" class="hero-btn-claro">Apartar para hoy</a>
           <a id="cta-wa" href="#" target="_blank" rel="noopener noreferrer" class="hero-btn-borde">Pedidos semanales y eventos</a>
@@ -464,7 +599,7 @@
     </section>
   </main>
 
-  <!-- 8. PIE DE PÁGINA MEJORADO -->
+  <!-- 8. PIE DE PÁGINA CON ÍCONOS -->
   <footer class="bg-[#1c1611] text-stone-300 pt-12 pb-8 px-4 mt-8 border-t border-stone-800">
     <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 pb-8 border-b border-stone-800/90 text-sm">
       <div>
@@ -477,19 +612,64 @@
         <ul class="space-y-1.5 text-stone-400">
           <li><a href="#taller" class="hover:text-amber-300 transition">Taller abierto</a></li>
           <li><a href="#productos" class="hover:text-amber-300 transition">Catálogo</a></li>
-          <li><a href="#pickup" class="hover:text-amber-300 transition">Recoger en barra</a></li>
+          <li><a href="#pickup" class="hover:text-amber-300 transition">Apartar pedido</a></li>
           <li><a href="#pasteles" class="hover:text-amber-300 transition">Pasteles por encargo</a></li>
           <li><a href="#comentarios" class="hover:text-amber-300 transition">Comentarios</a></li>
         </ul>
       </div>
       <div>
-        <p class="text-white font-semibold mb-2">Contacto directo</p>
-        <p class="text-stone-400 mb-3">Tel / WhatsApp: +52 797 976 0526</p>
-        <div class="flex flex-wrap gap-4">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 underline">Facebook</a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 underline">Instagram</a>
-          <a id="footer-wa" href="https://wa.me/527979760526?text=Hola%20Panader%C3%ADa%20La%20Espiga%20Dorada%2C%20me%20gustar%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 underline">WhatsApp</a>
+        <p class="text-xs uppercase tracking-[0.2em] text-stone-400 font-semibold mb-3">Síguenos</p>
+        <div class="flex items-center gap-3">
+          <a
+            href="https://facebook.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook de La Espiga Dorada"
+            class="w-10 h-10 rounded-full border border-stone-700 hover:border-amber-300 hover:text-amber-300 flex items-center justify-center transition"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8v3.2h2.7V22h2.8z"/>
+            </svg>
+          </a>
+
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de La Espiga Dorada"
+            class="w-10 h-10 rounded-full border border-stone-700 hover:border-amber-300 hover:text-amber-300 flex items-center justify-center transition"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+            </svg>
+          </a>
+
+          <a
+            href="https://tiktok.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok de La Espiga Dorada"
+            class="w-10 h-10 rounded-full border border-stone-700 hover:border-amber-300 hover:text-amber-300 flex items-center justify-center transition"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.6 6.4a4.8 4.8 0 0 1-3.1-4.1V2h-3.3v13.9a2.9 2.9 0 1 1-2-2.8V9.7a6.2 6.2 0 1 0 5.3 6.1V9.3a8.1 8.1 0 0 0 4.8 1.5V7.5c-.6 0-1.2-.2-1.7-.5l-.7-.6z"/>
+            </svg>
+          </a>
+
+          <a
+            id="footer-wa"
+            href="https://wa.me/527979760526?text=Hola%20Panader%C3%ADa%20La%20Espiga%20Dorada%2C%20me%20gustar%C3%ADa%20hacer%20una%20consulta."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp de La Espiga Dorada"
+            class="w-10 h-10 rounded-full border border-stone-700 hover:border-amber-300 hover:text-amber-300 flex items-center justify-center transition"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.2-1.8 0-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.2.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.3.5-.2.2-.3.3-.5.5-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.4.1.2.1.8-.1 1.5z"/>
+            </svg>
+          </a>
         </div>
+        <p class="text-stone-400 text-xs mt-3">Tel / WhatsApp: +52 797 976 0526</p>
       </div>
     </div>
     <div class="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
@@ -542,7 +722,7 @@
     <div id="carrito-lineas" class="flex-1 overflow-y-auto px-5 py-3"></div>
     <div class="px-5 py-4 border-t border-stone-200 dark:border-stone-800">
       <div class="flex justify-between font-semibold mb-3"><span>Total estimado</span><span id="carrito-total">$0 MXN</span></div>
-      <button type="button" id="carrito-continuar" class="btn-minimal w-full font-semibold py-3 rounded-xl">Elegir día y horario</button>
+      <button type="button" id="carrito-continuar" class="btn-minimal w-full font-semibold py-3 rounded-xl">Elegir día, horario y entrega</button>
     </div>
   </aside>
   <div id="toast-carrito" class="toast-carrito" role="status" aria-live="polite"></div>
