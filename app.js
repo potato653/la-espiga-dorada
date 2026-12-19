@@ -33,6 +33,8 @@ const HORARIOS_RECOLECCION_DEFAULT = [
   "17:30 - 18:00"
 ];
 
+const $ = (id) => document.getElementById(id);
+
 document.addEventListener("DOMContentLoaded", async () => {
   iniciarIntro();
   cargarFavoritos();
@@ -41,8 +43,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   activarReveal();
   configurarFavoritosYVisor();
   configurarCarritoPanel();
-  await cargarDatos();
   configurarComentarios();
+  await cargarDatos();
   configurarFechaMinima();
   configurarFechaRecoleccionMinima();
   configurarCotizadorPasteles();
@@ -52,6 +54,25 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderizarCarritoPedido();
   activarAnimacionesTaller();
 });
+
+function activarReveal() {
+  const els = document.querySelectorAll(".reveal");
+  if (!els.length) return;
+  document.documentElement.classList.add("reveal-on");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach((el) => el.classList.add("visible"));
+    return;
+  }
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach((el) => obs.observe(el));
+}
 
 function escaparHTML(texto) {
   return String(texto ?? "")
@@ -65,13 +86,18 @@ function escaparHTML(texto) {
 // 1. Cargar productos, horarios y horarios de recolección desde el JSON
 async function cargarDatos() {
   try {
-    const respuesta = await fetch("productos.json");
+    const respuesta = await fetch("productos.json", { cache: "no-store" });
     if (!respuesta.ok) throw new Error("No se pudo cargar productos.json");
     const data = await respuesta.json();
 
     datosNegocio = data.negocio || {};
     catalogoProductos = Array.isArray(data.productos) ? data.productos : [];
-    if (Array.isArray(data.comentarios) && data.comentarios.length) comentarios = data.comentarios;
+    if (Array.isArray(data.comentarios) && data.comentarios.length) {
+      comentarios = data.comentarios;
+      cargarComentariosGuardados();
+      renderizarPuntosResenas();
+      pintarResena(0, false);
+    }
 
     const telefono = String(datosNegocio.telefonoWhatsApp || datosNegocio.whatsapp || "527979760526").replace(/\D/g, "") || "527979760526";
     datosNegocio.telefonoWhatsApp = telefono;
@@ -666,7 +692,6 @@ function activarNavidad() {
 }
 
 // 11. Carrito: botón flotante, panel lateral, vuelo del producto y aviso
-const $ = (id) => document.getElementById(id);
 let ultimoFocoCarrito = null;
 
 function totalCarrito() {
