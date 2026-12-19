@@ -1293,3 +1293,68 @@ function configurarComentarios() {
 
   obs.observe(vid);
 })();
+// ===== Carrusel 3D de panes en portada (pegar al final de app.js) =====
+function renderizarCarruselHero3D() {
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+
+  let capa = document.getElementById("hero-tarjetas-3d");
+  if (!capa) {
+    capa = document.createElement("div");
+    capa.id = "hero-tarjetas-3d";
+    capa.className = "hero-tarjetas-3d";
+    hero.insertBefore(capa, hero.querySelector(".hero-contenido"));
+  }
+
+  const base = (catalogoProductos.length ? catalogoProductos : [
+    { id: 1, nombre: "Hogaza Masa Madre", categoria: "Masa madre", precio: 95, imagen: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80" },
+    { id: 2, nombre: "Croissant", categoria: "Hojaldre", precio: 55, imagen: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80" },
+    { id: 3, nombre: "Concha Vainilla", categoria: "Pan dulce", precio: 32, imagen: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=700&q=80" }
+  ]).slice(0, 6);
+
+  const bucle = [...base, ...base];
+
+  capa.innerHTML = `
+    <div class="hero-carrusel-pista">
+      ${bucle.map((prod, idx) => `
+        <article
+          class="tarjeta-pan-3d"
+          style="--delay:${(idx % 6) * -0.65}s"
+          data-ver-carrusel-id="${Number(prod.id)}"
+          tabindex="0"
+          role="button"
+          aria-label="Ver ${escaparHTML(prod.nombre)} de cerca"
+        >
+          <img
+            src="${escaparHTML(prod.imagen)}"
+            alt="${escaparHTML(prod.nombre)}"
+            loading="eager"
+            referrerpolicy="no-referrer"
+          />
+          <div class="tarjeta-pan-3d__cuerpo">
+            <span class="tarjeta-pan-3d__cat">${escaparHTML(prod.categoria || "Taller")}</span>
+            <h3 class="tarjeta-pan-3d__titulo">${escaparHTML(prod.nombre)}</h3>
+            <span class="tarjeta-pan-3d__precio">$${Number(prod.precio) || 0} MXN</span>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+  `;
+
+  capa.querySelectorAll("[data-ver-carrusel-id]").forEach((tarjeta) => {
+    const abrir = () => {
+      const id = Number(tarjeta.getAttribute("data-ver-carrusel-id"));
+      const producto = catalogoProductos.find((p) => Number(p.id) === id) || base.find((p) => Number(p.id) === id);
+      if (producto && typeof abrirVisor === "function") {
+        abrirVisor(producto, tarjeta.querySelector("img"));
+      }
+    };
+    tarjeta.addEventListener("click", abrir);
+    tarjeta.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        abrir();
+      }
+    });
+  });
+}
