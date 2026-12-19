@@ -43,7 +43,8 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="styles.css" />
+  <style>#intro{display:none}</style>
+  <link rel="stylesheet" href="styles.css?v=2" />
 
   <!-- Datos Estructurados JSON-LD tipo Bakery -->
   <script type="application/ld+json">
@@ -76,14 +77,6 @@
   <!-- ANIMACIÓN DE ENTRADA (una vez por visita) -->
   <div id="intro" aria-hidden="true">
     <div class="intro-centro">
-      <svg class="intro-pan" viewBox="0 0 160 120" fill="none">
-        <defs><linearGradient id="ip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99a45"/><stop offset="1" stop-color="#8a4b19"/></linearGradient></defs>
-        <g class="intro-vapor" stroke="#f7f5f0" stroke-width="3" stroke-linecap="round" opacity=".7">
-          <path d="M60 46c-8-9 8-14 0-26"/><path d="M82 42c-8-9 8-14 0-26"/><path d="M104 46c-8-9 8-14 0-26"/>
-        </g>
-        <path d="M14 92C14 62 44 50 80 50s66 12 66 42c0 10-10 14-66 14S14 102 14 92Z" fill="url(#ip)"/>
-        <path d="M46 62c8 6 12 14 12 22M72 58c8 6 12 16 12 26M98 62c8 6 12 14 12 22" stroke="#f3d79c" stroke-width="5" stroke-linecap="round"/>
-      </svg>
       <p class="intro-nombre">La Espiga Dorada</p>
       <p class="intro-sub">Taller abierto · Loma Linda</p>
       <span class="intro-barra"><i></i></span>
@@ -463,7 +456,7 @@
   </aside>
   <div id="toast-carrito" class="toast-carrito" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
-  <script src="taller3d.js" defer></script>
+  <script src="app.js?v=2"></script>
+  <script src="taller3d.js?v=2" defer></script>
 </body>
 </html>
