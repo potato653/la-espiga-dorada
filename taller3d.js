@@ -5,16 +5,49 @@
   const seccion = document.getElementById('taller');
   if (!seccion) return;
   const wraps = Array.prototype.slice.call(seccion.querySelectorAll('.escena-wrap'));
-  if (wraps.length < 3) return;
+  if (!wraps.length) return;
+
+  /* Si existe el video de la tarjeta (data-video) se usa; si no, entra la escena 3D */
+  function intentarVideo(wrap) {
+    return new Promise((resolve) => {
+      const src = wrap.getAttribute('data-video');
+      if (!src) return resolve(false);
+      const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const v = document.createElement('video');
+      let listo = false;
+      v.className = 'escena-video'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('disablepictureinpicture', '');
+      const poster = wrap.getAttribute('data-poster'); if (poster) v.poster = poster;
+      const svg = wrap.querySelector('svg');
+      v.setAttribute('role', 'img'); v.setAttribute('aria-label', (svg && svg.getAttribute('aria-label')) || 'Video del taller');
+      const timer = setTimeout(() => fin(false), 7000);
+      const fin = (ok) => { if (listo) return; listo = true; clearTimeout(timer); resolve(ok); };
+      v.addEventListener('loadeddata', () => {
+        if (listo) return;
+        wrap.appendChild(v); wrap.classList.add('es-video');
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((en) => { if (en[0].isIntersecting && !quieto) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.25 }).observe(wrap);
+        } else if (!quieto) { v.play().catch(() => {}); }
+        fin(true);
+      }, { once: true });
+      v.addEventListener('error', () => fin(false), { once: true });
+      v.src = src;
+      v.play().catch(() => {});
+    });
+  }
 
   let iniciado = false;
   function iniciar() {
     if (iniciado) return;
     iniciado = true;
-    const s = document.createElement('script');
-    s.src = URL_THREE;
-    s.onload = construir;
-    document.head.appendChild(s);
+    Promise.all(wraps.map(intentarVideo)).then((ok) => {
+      const pend = wraps.filter((w, i) => !ok[i]);
+      if (!pend.length) return;
+      const s = document.createElement('script');
+      s.src = URL_THREE;
+      s.onload = () => construir(pend);
+      document.head.appendChild(s);
+    });
   }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((en, ob) => {
@@ -24,7 +57,7 @@
     iniciar();
   }
 
-  function construir() {
+  function construir(pend) {
     const T = window.THREE;
     if (!T) return;
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -483,9 +516,8 @@
       }
     }
 
-    montar(wraps[0], escenaFermentacion);
-    montar(wraps[1], escenaAmasado);
-    montar(wraps[2], escenaHorno);
+    const tipos = { fermentacion: escenaFermentacion, amasado: escenaAmasado, horno: escenaHorno };
+    (pend || wraps).forEach((w) => { const f = tipos[w.getAttribute('data-escena')]; if (f) montar(w, f); });
 
     if (!reducido && escenas.length) {
       const bucle = (ms) => {
