@@ -95,3 +95,93 @@ body {
     animation: none;
   }
 }
+
+/* ===== Escenas grandes del taller ===== */
+.escena-wrap { position: relative; aspect-ratio: 3 / 2; border-radius: 0.9rem; overflow: hidden; margin-bottom: 1.1rem; background: #e9dcc3; }
+.escena { width: 100%; height: 100%; display: block; }
+.escena * { transform-box: fill-box; }
+
+/* Fermentación: la masa crece y salen burbujas */
+.e-masa { transform-origin: 50% 100%; animation: crecer 6s ease-in-out infinite; }
+.e-burbuja { animation: burbuja 4s ease-in infinite; }
+.e-burbuja.b2 { animation-delay: 1.3s; }
+.e-burbuja.b3 { animation-delay: 2.5s; }
+@keyframes crecer { 0%, 100% { transform: scale(1, 0.8); } 50% { transform: scale(1.07, 1.14); } }
+@keyframes burbuja { 0% { transform: translateY(10px); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: translateY(-26px); opacity: 0; } }
+
+/* Formado: las manos presionan y aplastan la masa */
+.e-mano { animation: empujar 3s ease-in-out infinite; }
+.e-aplastar { transform-origin: 50% 100%; animation: aplastar 3s ease-in-out infinite; }
+.e-polvo { opacity: 0; animation: polvo 3s ease-out infinite; }
+.e-polvo.p2 { animation-delay: 0.15s; }
+@keyframes empujar { 0%, 100% { transform: translateX(-24px); } 40%, 60% { transform: translateX(0); } }
+@keyframes aplastar { 0%, 100% { transform: scale(1, 1); } 40%, 60% { transform: scale(1.28, 0.6); } }
+@keyframes polvo { 0%, 35%, 100% { opacity: 0; transform: translateY(0) scale(0.6); } 48% { opacity: 0.9; } 80% { opacity: 0; transform: translateY(-16px) scale(1.5); } }
+
+/* Horneado: la charola sale con pan y vapor */
+.e-bandeja { animation: bandeja 7s ease-in-out infinite; }
+.e-brillo { opacity: 0.15; animation: brillo 2.4s ease-in-out infinite; }
+.e-vapor { opacity: 0; animation: vapor 2.6s ease-in-out infinite; }
+.e-vapor.v2 { animation-delay: 0.5s; }
+.e-vapor.v3 { animation-delay: 1s; }
+.e-etiqueta { position: absolute; top: 10px; right: 10px; background: #1c1917; color: #f7f5f0; font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; opacity: 0; animation: etiqueta 7s ease-in-out infinite; }
+@keyframes bandeja { 0%, 8% { transform: translateX(0); } 40%, 78% { transform: translateX(64px); } 100% { transform: translateX(0); } }
+@keyframes brillo { 0%, 100% { opacity: 0.08; } 50% { opacity: 0.28; } }
+@keyframes vapor { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(-20px); } }
+@keyframes etiqueta { 0%, 38%, 82%, 100% { opacity: 0; transform: translateY(-4px); } 46%, 74% { opacity: 1; transform: none; } }
+
+/* ===== Carrito ===== */
+.carrito-fab { position: fixed; right: 1.25rem; bottom: 5.25rem; z-index: 50; display: flex; align-items: center; gap: 0.6rem; background: #6e5233; color: #fff; border-radius: 999px; padding: 0.7rem 1.1rem; font-weight: 600; box-shadow: 0 8px 24px rgba(28, 25, 23, 0.3); transition: transform 0.2s ease; }
+.carrito-fab:hover { transform: translateY(-2px); }
+.carrito-fab.bump { animation: bump 0.5s ease; }
+@keyframes bump { 0% { transform: scale(1); } 30% { transform: scale(1.18) rotate(-4deg); } 60% { transform: scale(0.95); } 100% { transform: scale(1); } }
+.carrito-badge { position: absolute; top: -7px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #b45309; color: #fff; font-size: 0.75rem; display: grid; place-items: center; border: 2px solid #f7f5f0; }
+.carrito-badge[hidden] { display: none; }
+.carrito-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(28, 25, 23, 0.5); opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s; }
+.carrito-overlay.abierto { opacity: 1; visibility: visible; }
+.carrito-drawer { position: fixed; top: 0; right: 0; z-index: 70; height: 100%; width: min(100%, 26rem); display: flex; flex-direction: column; background: #f7f5f0; color: #1c1917; transform: translateX(100%); visibility: hidden; transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.25, 1), visibility 0.35s; box-shadow: -12px 0 40px rgba(0, 0, 0, 0.2); }
+.carrito-drawer.abierto { transform: none; visibility: visible; }
+.carrito-linea { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.9rem 0; border-bottom: 1px solid #e7e2d9; }
+.carrito-qty { width: 1.75rem; height: 1.75rem; border-radius: 999px; border: 1px solid #c9bfae; font-weight: 700; line-height: 1; }
+.carrito-qty:hover { border-color: #8c6a43; background: #ebe6dc; }
+.vuelo-producto { position: fixed; z-index: 90; object-fit: cover; pointer-events: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+.toast-carrito { position: fixed; top: 5rem; left: 50%; z-index: 80; transform: translate(-50%, -12px); background: #1c1917; color: #f7f5f0; padding: 0.6rem 1.1rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; max-width: 90vw; text-align: center; }
+.toast-carrito.visible { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-color-scheme: dark) {
+  .carrito-drawer { background: #1c1917; color: #f5f5f4; }
+  .carrito-linea { border-color: #3a332d; }
+  .carrito-qty { border-color: #57534e; }
+  .carrito-qty:hover { background: #2a2420; }
+  .carrito-badge { border-color: #0c0a09; }
+  .toast-carrito { background: #f7f5f0; color: #1c1917; }
+}
+
+/* ===== Modo Navidad (se activa desde app.js del 1 dic al 6 ene) ===== */
+.solo-navidad, .chip-navidad, .guirnalda { display: none; }
+body.navidad .solo-navidad { display: inline; }
+body.navidad .sin-navidad { display: none; }
+body.navidad .chip-navidad { display: inline-block; background: #b91c1c; color: #fff; font-size: 0.7rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; transform: rotate(-3deg); }
+@media (max-width: 639px) { body.navidad .chip-navidad { display: none; } }
+body.navidad .guirnalda { display: flex; justify-content: space-between; position: absolute; left: 0; right: 0; top: 100%; height: 22px; padding: 0 6px; pointer-events: none; overflow: hidden; }
+body.navidad .guirnalda::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #3b4a3a; }
+.guirnalda span { width: 8px; height: 13px; margin-top: 2px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #dc2626; box-shadow: 0 0 8px 2px currentColor; color: #dc2626; animation: luces 1.8s ease-in-out infinite; }
+.guirnalda span:nth-child(4n+2) { background: #16a34a; color: #16a34a; animation-delay: 0.4s; }
+.guirnalda span:nth-child(4n+3) { background: #f59e0b; color: #f59e0b; animation-delay: 0.8s; }
+.guirnalda span:nth-child(4n+4) { background: #2563eb; color: #2563eb; animation-delay: 1.2s; }
+@keyframes luces { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .e-masa, .e-burbuja, .e-mano, .e-aplastar, .e-polvo, .e-bandeja, .e-brillo, .e-vapor, .guirnalda span, .carrito-fab.bump { animation: none; }
+  .e-vapor { opacity: 0.6; }
+  .e-bandeja { transform: translateX(64px); }
+  .e-etiqueta { animation: none; opacity: 1; }
+  .carrito-drawer, .carrito-overlay { transition: none; }
+}
+
+/* ===== Taller en 3D (taller3d.js) ===== */
+.escena-3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.escena-3d.arrastrando { cursor: grabbing; }
+.escena-wrap.es-3d .escena { visibility: hidden; }
+.e-hint { position: absolute; left: 10px; bottom: 8px; font-size: 0.7rem; background: rgba(28, 25, 23, 0.7); color: #fff; padding: 2px 8px; border-radius: 999px; pointer-events: none; }
+.escena-wrap.es-3d .e-etiqueta { animation: none; transition: opacity 0.4s ease; }
+.escena-wrap.es-3d.es-sale .e-etiqueta { opacity: 1; }
